@@ -1,0 +1,10 @@
+{
+  "rakip": {
+    "character_id": "rakip",
+    "name": "Sarı Rakip",
+    "mode": "2D",
+    "tree_name": "RacerAggressiveAI",
+    "tree_file": "behaviors/rakip.behavior.json",
+    "bound_at": "2026-11-22 22:10:30"
+  }
+}

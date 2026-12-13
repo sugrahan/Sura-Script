@@ -1,0 +1,16 @@
+{
+  "name": "yeni_macera",
+  "title": "Yeni Macera",
+  "author": "Geliştirici",
+  "engine_type": "3d",
+  "passcode_hash": "",
+  "version": "1.0.0",
+  "surascript_version": "2027.01",
+  "description": "Yeni Macera - SuraScript 3D SuraGL Oyunu",
+  "main_script": "main.ss",
+  "created_at": "2026-11-22",
+  "time_spent_seconds": 900,
+  "last_worked_at": "2026-12-07 18:43",
+  "runs_count": 2,
+  "edit_count": 2
+}

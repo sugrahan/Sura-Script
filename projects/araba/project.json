@@ -1,0 +1,16 @@
+{
+  "name": "araba",
+  "title": "araba",
+  "author": "Geliştirici",
+  "engine_type": "2d",
+  "passcode_hash": "",
+  "version": "1.0.0",
+  "surascript_version": "2027.01",
+  "description": "araba - SuraScript 2D Oyunu",
+  "main_script": "main.ss",
+  "created_at": "2026-11-15",
+  "time_spent_seconds": 1890,
+  "last_worked_at": "2026-12-08 18:25",
+  "edit_count": 6,
+  "runs_count": 5
+}

@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "tree_name": "RacerAggressiveAI",
+  "nodes": [
+    {
+      "id": "root_01",
+      "type": "PrioritySelector",
+      "name": "Yarışçı Karar Kökü",
+      "x": 200,
+      "y": 60,
+      "parent": null,
+      "children": [
+        "seq_nitro",
+        "seq_cruise"
+      ]
+    },
+    {
+      "id": "seq_nitro",
+      "type": "Sequence",
+      "name": "Nitro Atağı",
+      "x": 100,
+      "y": 170,
+      "parent": "root_01",
+      "children": []
+    },
+    {
+      "id": "seq_cruise",
+      "type": "Sequence",
+      "name": "Hızlı Sürüş & Şerit Takibi",
+      "x": 320,
+      "y": 170,
+      "parent": "root_01",
+      "children": []
+    }
+  ],
+  "blackboard": {
+    "speed": 120,
+    "nitro": 100,
+    "distance_to_player": 25.0
+  }
+}
