@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>SuraScript Test Engine 2.0 Raporu</title>
+    <style>
+        body {
+            background-color: #141416;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #18181c 0%, #202026 100%);
+            border: 1px solid #2f2f35;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 22px;
+            color: #00e5ff;
+        }
+        .header .meta {
+            color: #888888;
+            font-size: 13px;
+        }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: #1b1b1f;
+            border: 1px solid #2f2f35;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+        .kpi-num {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+        .kpi-lbl {
+            font-size: 12px;
+            color: #888888;
+            text-transform: uppercase;
+        }
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .cat-card {
+            background: #1b1b1f;
+            border: 1px solid #2f2f35;
+            border-radius: 6px;
+            padding: 12px 16px;
+        }
+        .cat-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .cat-rate {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .cat-sub {
+            font-size: 12px;
+            color: #888888;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1b1b1f;
+            border: 1px solid #2f2f35;
+            border-radius: 6px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #28282e;
+            text-align: left;
+        }
+        th {
+            background: #232329;
+            color: #cccccc;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #232328;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .badge-pass { background: #28a745; color: white; }
+        .badge-fail { background: #dc3545; color: white; }
+        .badge-skip { background: #ffaa00; color: black; }
+        .tag {
+            background: #2b3a4a;
+            color: #79c0ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        .subtext {
+            font-size: 11px;
+            color: #777777;
+        }
+        .error-box {
+            background: #2d1515;
+            color: #ff8888;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            margin-top: 6px;
+        }
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            color: #666666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🧪 SuraScript Test Engine 2.0 Raporu</h1>
+                <div class="meta">
+                    Mimar: <strong>Supra</strong> • Sürüm: <strong>2027.01 (Genesis Edition)</strong> • Tarih: 2026-10-24 17:53:02
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 24px; font-weight: bold; color: #28a745;">
+                    SUCCESS
+                </div>
+                <div class="meta">Toplam Süre: 1.11 sn</div>
+            </div>
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-lbl">Toplam Test</div>
+                <div class="kpi-num" style="color: #00e5ff;">13</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-lbl">Başarılı</div>
+                <div class="kpi-num" style="color: #28a745;">13</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-lbl">Başarısız / Hata</div>
+                <div class="kpi-num" style="color: #dc3545;">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-lbl">Başarı Oranı</div>
+                <div class="kpi-num" style="color: #ffaa00;">%100.0</div>
+            </div>
+        </div>
+
+        <h3 style="color: #9cdcfe; margin-bottom: 12px;">📊 Kategori Özetleri</h3>
+        <div class="cats-grid">
+            
+            <div class='cat-card'>
+                <div class='cat-title'>🛡️ Güvenlik & Shadow Memory</div>
+                <div class='cat-rate' style='color: #28a745;'>%100.0</div>
+                <div class='cat-sub'>13/13 Test Geçti • 1.11s</div>
+            </div>
+            
+        </div>
+
+        <h3 style="color: #9cdcfe; margin-bottom: 12px;">📋 Ayrıntılı Test Kayıtları</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 70px;">Durum</th>
+                    <th style="width: 280px;">Test Adı & Sınıfı</th>
+                    <th style="width: 170px;">Kategori</th>
+                    <th style="width: 80px; text-align: right;">Süre</th>
+                    <th>Açıklama / Teşhis</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_anti_theft_vault_sealing_and_in_memory_execution</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>181.4 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_authenticated_drm_v2_and_backward_compatibility</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>27.1 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_bug_engine_advanced_syntax_and_damerau_levenshtein</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>76.0 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_bug_engine_control_flow_and_3d_healing</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>0.3 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_bug_engine_security_healing</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>0.2 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_clipboard_privacy_sandbox</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>2.3 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_enhanced_chunk_system_and_biomes</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>788.6 ms</td>
+                <td>Verify the overhauled AAA chunk system, biome management, and diagnostics.</td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_network_ssrf_blocked</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>0.2 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_path_traversal_blocked</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>1.2 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_safe_eval_math_blocks_code_execution</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>0.3 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_security_sandbox_blocks_os_run_cmd</strong><br><span class='subtext'>TestSecurityVulnerabilityMitigations</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>3.0 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_project_security_drm</strong><br><span class='subtext'>TestShadowMemoryAndSecurity</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>29.5 ms</td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td><span class='badge badge-pass'>PASS</span></td>
+                <td><strong>test_shadow_memory_xor_obfuscation</strong><br><span class='subtext'>TestShadowMemoryAndSecurity</span></td>
+                <td><span class='tag'>🛡️ Güvenlik & Shadow Memory</span></td>
+                <td style='text-align: right;'>0.1 ms</td>
+                <td></td>
+            </tr>
+            
+            </tbody>
+        </table>
+
+        <div class="footer">
+            SuraScript 2027.01 Genesis Edition • Geliştirici & Mimar: Supra • (C) 2027 Supra. Tüm Hakları Saklıdır.
+        </div>
+    </div>
+</body>
+</html>

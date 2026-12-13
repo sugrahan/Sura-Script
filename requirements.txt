@@ -1,0 +1,13 @@
+# SuraScript Bağımlılıkları (Dependencies)
+# Temel motor saf Python ile çalışır; pygame ve colorama opsiyonel ses ve terminal zenginleştirmeleridir.
+
+pygame>=2.6.0
+colorama>=0.4.6
+# SuraGL 3D / Hibrit Donanım Hızlandırmalı Render Motoru
+pyglet>=2.0.0
+numpy>=1.24.0
+
+# Sura Shield (SSA v1.0) — Denetlenmiş Kriptografi Kütüphaneleri
+cryptography>=42.0.0
+argon2-cffi>=23.1.0
+

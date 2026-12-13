@@ -1,0 +1,715 @@
+================================================================================
+                    SURASCRIPT & SURAGL MASTER ÖĞRETİCİ KILAVUZ
+         (Yeni Nesil 2D / 3D Hibrit Oyun Motoru & Dot-Notation Script Dili)
+================================================================================
+
+İÇİNDEKİLER:
+  1. SURASCRIPT & SURAGL MİMARİSİ VE YENİ NESİL FELSEFE
+  2. YENİ SÖZDİZİMİ (DOT-NOTATION & SLASH/BRACKET SYNTAX)
+  3. GÜVENLİK VE HİLE KORUMA SİSTEMİ (SHADOW MEMORY & PASSCODE DRM)
+  4. PROJE YÖNETİM SİSTEMİ: 2D VE 3D SURAGL SEÇENEKLERİ
+  5. ASSETS SEKMESİ: GERÇEK PİKSEL VE 3D VARLIK AKTARIMI (ANSI DÖNÜŞÜMSÜZ!)
+  6. TÜM YENİ KOMUTLARIN KAPSAMLI KATALOĞU (31+ KATEGORİ)
+     - 6.1. SURASCRIPT DATA (Bellek, Global Veri & Shadow Memory)
+     - 6.2. OYUN İÇİ MEKANİKLER (Gameplay, Buff, Işınlanma, Kayma/Dash/Grapple)
+     - 6.3. MOTOR, RENDER VE KAMERA (2D/3D Ekran, Partiküller & SuraGL)
+     - 6.4. GÖRSEL VE VARLIK YÖNETİMİ (Assets, Image & Sprite)
+     - 6.5. SES VE MÜZİK (SFX, BGM & 3D Spatial Audio)
+     - 6.6. GİRDİ VE ETKİLEŞİM (Klavye, Fare, Gamepad & Soru-Cevap)
+     - 6.7. YAPAY ZEKA VE DÜŞMANLAR (A*, FOV, Devriye, Navmesh & LLM)
+     - 6.8. KULLANICI ARAYÜZÜ (UI, Tipwriter, HUD & Screen Shake)
+     - 6.9. FİZİK VE YERÇEKİMİ (Kütle, Hitbox, Çarpışma, Ragdoll & İtme)
+     - 6.10. AKILLI MATEMATİK (.math.calc cebirsel ifade çözücü)
+     - 6.11. SİNEMATOGRAFİ (Camera Focus, Zoom & Shake)
+     - 6.12. MULTIPLAYER VE AĞ (Host, Join & Entity Sync)
+     - 6.13. PENCERE VE İŞLETİM SİSTEMİ (Frameless, Şeffaflık & Sistem Monitörü)
+     - 6.14. DOSYA VE VERİ YÖNETİMİ (JSON, Metin & Dosya Seçimi)
+     - 6.15. İNTERNET VE API BAĞLANTILARI (Web API Get & İndirme)
+     - 6.16. GELİŞMİŞ UYGULAMA ARAYÜZÜ (Input Box, Buton, Checkbox, Scrollbar)
+     - 6.17. ZAMAN VE ZAMAN YOLCULUĞU (Rewind, Ghost Record/Play & Bullet-Time)
+     - 6.18. DÖRDÜNCÜ DUVARI KIRAN ARG / KORKU (.breakwall Masaüstü Efektleri)
+     - 6.19. GERÇEK DÜNYA VE MİKROFON (.hardware Çığlık Algılama & Şeffaf Masaüstü)
+     - 6.20. 3D DÜNYA VE KAMERA (Küp, Model OBJ, Hareket & Güneş)
+     - 6.21. SİLAH VE CEPHANE (.weapon Hitscan/Projectile & Şarjör)
+     - 6.22. VURUŞ HİSSİ VE RECOIL (.fps Geri Tepme, Bobbing & Crosshair)
+     - 6.23. SINIRSIZ CHUNK VE FPS OPTİMİZASYONU (.chunk 60+ FPS Culling)
+     - 6.24. SURAGL GELİŞMİŞ AAA MODÜLLERİ (PBR, GI, SSR, Sis, Kan, VHS, DoF)
+     - 6.25. ZİNDAN, BULMACA VE SİMYA (.procgen BSP, .puzzle Şalter, .alchemy Zanaat, .boss Çok Fazlı Elebaşı)
+     - 6.26. ESNEK SÖZDİZİMİ, ÇOK BİÇİMLİ (OVERLOADED) ARGÜMANLAR VE NOKTA-ALTÇİZGİ UYUMU
+     - 6.27. DETERMINİSTİK BUG ENGINE (.bugengine Kendi Kendini ve Projeleri Onaran Motor - SIFIR YAPAY ZEKA)
+  7. 6 FARKLI TÜRDE AMİRAL GEMİSİ OYUN ÖRNEKLERİ KOLEKSİYONU
+  8. KOMUT SATIRI (CLI), BUG ENGINE DOKTORU, TEST DOĞRULAMA VE STANDALONE EXE PAKETLEME REHBERİ
+
+================================================================================
+1. SURASCRIPT & SURAGL MİMARİSİ VE YENİ NESİL FELSEFE
+================================================================================
+SuraScript, hem nostaljik 2D piksel/ASCII oyunları hem de AAA kalitesinde modern
+3D donanım hızlandırmalı projeleri tek bir çatı altında birleştiren, saf Python
+ve OpenGL (GLSL 330 Core) tabanlı hibrit bir oyun geliştirme platformudur.
+
+Geleneksel oyun yapım araçlarındaki karmaşıklık ve yavaşlıklar şu mimarilerle
+ortadan kaldırılmıştır:
+
+1. 2D Çift Tamponlu (Double-Buffering) ANSI & Piksel Motoru:
+   Ekran yenilemelerinde terminal veya pencerede asla titreme (flicker) olmaz.
+   Hafızada tutulan ön ve arka matris farkları taranarak 60 FPS hızında pürüzsüz
+   çizim yapılır.
+
+2. 3D Donanım Hızlandırmalı SuraGL Hibrit Motoru:
+   Geleneksel CPU tabanlı çizimlerin ötesine geçerek ekran kartının (GPU) paralel
+   işlem çekirdeklerini devreye sokar. 6-pass deferred render pipeline'ı sayesinde:
+   - Cook-Torrance GGX Fiziksel Tabanlı Işıklandırma (PBR)
+   - Dinamik titreyen meşaleler ve noktasal ışıklar (Point Lights)
+   - Screen-Space Ambient Occlusion (SSAO) ile derin köşe gölgeleri
+   - Hacimsel Işık Hüzmeleri (God Rays) ve 2-Pass HDR Bloom
+   - ACES Filmic Ton Eşleme ve Dinamik Renk Derecelendirme (LUT)
+   - Gerçek Zamanlı 3D -> ASCII Hibrit Dönüştürücü (Matrix/Retro Estetik)
+
+3. Non-Blocking Asenkron Girdi & A* Yol Bulma:
+   Klavye, fare ve gamepad girdileri oyun döngüsünü dondurmaz. Düşmanlar labirent ve
+   engellerin etrafından dolanarak akıllıca hedefe ulaşır.
+
+================================================================================
+2. YENİ SÖZDİZİMİ (DOT-NOTATION & SLASH/BRACKET SYNTAX)
+================================================================================
+SuraScript komut sistemi, modern ve okunabilir hiyerarşik "Dot-Notation" (Nokta
+ve Bölü Sözdizimi) yapısına geçmiştir:
+
+A) Komut Formatı:
+   Her komut nokta "." ile başlar. Parametreler bölü işareti "/" veya köşeli
+   parantez "[]" ile ayrılır:
+
+   .kategori.altkategori.eylem/parametre1/parametre2
+   veya
+   .kategori.altkategori.eylem/[parametre1]/[parametre2]
+
+   Örnekler:
+   .gameplay.set.hp/100
+   .gameplay.add.coin/50
+   .gameplay.start.quest/[kurt_avi]/[Ormandaki Kurtlar]/[5]
+   .suragl.init/1280/720/Karanlık Zindan
+   .suragl.material.pbr/kristal/albedo.png/normal.png/0.2/0.9
+   .chunk.create/dev_zindan/500/100/500
+
+B) Yorum Satırları:
+   Satır başına "//" veya "#" koyarak kodun içine açıklama ekleyebilirsiniz:
+   // Bu satır bir açıklamadır, motor çalıştırmaz.
+   # Bu da alternatif bir yorum satırıdır.
+
+C) Değişkenler:
+   Değişkenler "$" işareti ile tanımlanır:
+   $hasar = 25
+   $oyuncu_adi = "Gezgin"
+   .var.set/oyuncu_cani/100
+   .math.calc/gercek_hasar/($hasar * 1.5)
+
+D) Akış Kontrolü:
+   LABEL etiket_adi  -> Atlama noktası belirler
+   GOTO etiket_adi   -> O noktaya şartsız atlar
+   SLEEP 1000        -> Milisaniye cinsinden bekler
+   EXIT              -> Oyun döngüsünden çıkar
+
+================================================================================
+3. GÜVENLİK VE HİLE KORUMA SİSTEMİ (SHADOW MEMORY & PASSCODE DRM)
+================================================================================
+Oyununuzun kodlarını çalınmaktan ve Cheat Engine gibi bellek tarayıcılarıyla
+haksız kazanç sağlanmasından korumak için SuraScript çift katmanlı profesyonel
+güvenlik barındırır:
+
+1. Shadow Memory (Gölge Hafıza) Mimarisi:
+   Oyuncunun parası (coin), canı (hp) veya tecrübesi (xp) RAM belleğinde asla
+   düz metin/sayı olarak (örneğin 100 olarak) durmaz!
+   - Motor, değişken oluşturulduğunda oturuma özel rastgele bir 32-bit anahtar üretir.
+   - Değer bu anahtar ile XOR işlemine sokularak şifrelenir (enc_val = 100 ^ 3894 = 3794).
+   - RAM'de "100" yerine "3794" yazılır. Cheat Engine "100" arattığında hiçbir
+     sonuç bulamaz. Altın harcandığında anahtar tekrar rastgele yenilenir.
+   - Hassas değişkenleri gölge hafızaya almak için:
+     .data.memory.secure/coin
+     .data.memory.secure/can
+
+2. Proje Passcode (DRM Şifreleme) Sistemi:
+   Proje oluşturulurken veya EXE paketlenirken bir "Passcode" (Parola) belirlenebilir:
+   - Projenin kodları (.ss), görselleri ve verileri bu parola kullanılarak SHA-256
+     keystream ve Sanal Dosya Sistemi (VFS) ile şifrelenir.
+   - Başka bir kişi projenizi Stüdyoda açmak istediğinde veya oyunu başlattığında
+     sistem parolanızı doğrulamazsa dosyalara asla erişemez.
+
+================================================================================
+4. PROJE YÖNETİM SİSTEMİ: 2D VE 3D SURAGL SEÇENEKLERİ
+================================================================================
+Proje Yöneticisi ("start_project_manager.bat" veya Stüdyodaki "📁 Projeler" butonu),
+farklı oyun projelerinizi birbirine karışmadan izole klasörlerde saklar.
+
+Yeni Özellikler:
+• Motor Seçimi (2D vs 3D):
+  Yeni proje oluştururken iki motor tipinden birini seçebilirsiniz:
+  - 🎮 2D Motor (ANSI/Piksel Retro)
+  - ✨ 3D + SuraGL Hibrit (PBR, Dinamik Işık, OpenGL 3.3)
+
+• Zengin Başlangıç Şablonları:
+  - 2D: Kadim Zindan RPG, Diyalog & Hikaye, Boş 2D Proje
+  - 3D: SuraGL 3D Zindan (PBR), Cyberpunk Neon Odası, 3D Sonsuz Açık Dünya & Chunk
+
+• DRM Passcode Koruması:
+  İsteğe bağlı olarak proje oluşturma penceresinde parola belirleyebilirsiniz.
+
+• ▶ Projeyi Başlat / Oyna Butonu:
+  Seçtiğiniz projeyi tek bir tıklamayla tipine göre (2D terminalinde veya 3D SuraGL
+  penceresinde) anında oynamaya başlarsınız.
+
+================================================================================
+5. ASSETS SEKMESİ: GERÇEK PİKSEL VE 3D VARLIK AKTARIMI (ANSI DÖNÜŞÜMSÜZ!)
+================================================================================
+SuraScript Studio IDE'sinde kod editörünün sağında yerleşik bir "📦 Proje Assetleri"
+paneli bulunmaktadır.
+
+En Önemli Kural:
+Varlıklarınız (karakter çizimleri, canavarlar, 3D modeller) ASLA çirkin ANSI metin
+karakterlerine dönüştürülmez! Çizimleriniz gerçek şeffaf PNG olarak, modelleriniz
+gerçek OBJ dosyası olarak saklanır ve oyun motoru tarafından doğrudan okunur!
+
+Assets Paneli Yetenekleri:
+1. ➕ Bilgisayardan Asset Ekle:
+   Bilgisayarınızdaki herhangi bir PNG, JPG, OBJ veya WAV dosyasını tek tıkla projenin
+   "assets/sprites/", "assets/models/" veya "assets/audio/" klasörüne kopyalar.
+
+2. 🎨 Pixel Studio'dan Aktar:
+   Yerleşik Pixel & Animasyon Editöründe çizdiğiniz sanatı "🖼️ Gerçek PNG Kaydet"
+   veya "🚀 Koda Aktar" diyerek anında 4x büyütülmüş, şeffaf RGBA PNG formatında
+   kaydeder.
+
+3. ⚡ Seçiliyi Koda Aktar / Çift Tıklama:
+   Listedeki bir assete çift tıkladığınızda imlecin bulunduğu yere otomatik komut eklenir:
+   - Görsel için: .assets.register.sprite/kahraman/assets/sprites/kahraman.png
+   - 3D Model için: .surascript.3d.spawn.model/araba/assets/models/araba.obj/0/0/0
+   - Ses için: .music.play.sfx/patlama
+
+================================================================================
+6. TÜM YENİ KOMUTLARIN KAPSAMLI KATALOĞU (31+ KATEGORİ)
+================================================================================
+
+--------------------------------------------------------------------------------
+6.1. SURASCRIPT DATA (Bellek, Global Veri & Shadow Memory)
+--------------------------------------------------------------------------------
+• .surascript.gameplaydata.coin/miktar  -> Cüzdandaki para miktarını güvenli belleğe yazar.
+• .surascript.gameplaydata.item/id/isim/adet -> Envanterdeki eşyaların sahneler arası kaybolmasını önler.
+• .surascript.gameplaydata.player/hp/max_hp/lvl -> Oyuncunun temel statlarını sahneler arası taşır.
+• .surascript.gameplaydata.quest/id/başlık/hedef -> Görevlerin durumunu hafızada saklar.
+• .surascript.gameplaydata.xp/miktar -> Kazanılan tecrübe puanlarını (XP) güvenceye alır.
+• .surascript.gameplaydata.flag/anahtar/değer -> Checkpoint ve hikaye tetikleyicilerini hafızada tutar.
+• .surascript.assetdata.map/harita_adi -> Harita ve zemin yapısının bellekte kalmasını sağlar.
+• .surascript.enemydata.enemy/id/x/y/hp -> Haritadaki düşmanların varlığını kaydeder.
+• .surascript.enemydata.enemyaitoken/token -> Düşmanların harici LLM yapay zeka tokenini bellekte tutar.
+• .surascript.assetdata.sprite/isim/dosya -> Sprite görsellerini belleğe önbellekler.
+• .surascript.musicdata.sfx/isim -> Ses efektlerini RAM'de hazır bekletir.
+• .surascript.musicdata.bgm/isim -> Çalan arka plan müziğinin durumunu sahneler arası korur.
+• .surascript.imagedata.image/isim/yol -> Çizilen statik resim verisini korur.
+• .surascript.inputdata.bindkeys/tuş/eylem -> Özel tuş atamalarını unutmaz.
+• .surascript.inputdata.questions/id/soru -> Bulmaca veya diyalog sorularını hafızaya alır.
+• .surascript.inputdata.answers/id/soru_id/cevap/etiket -> Verilen doğru cevabı ve gidilecek etiketi kaydeder.
+• .surascript.suragldata.suragl/ayar/değer -> SuraGL 3D ışık ve grafik ayarlarını sahneler arası korur.
+• .surascript.physicsdata.world/gx/gy/gz -> Yerçekimi ayarlarını hafızaya alır.
+• .surascript.worlddata.weather/tip/şiddet -> Hava durumunu (yağmur, kar, sis) hafızada tutar.
+• .surascript.data.save_physics_state/oda_id -> Odadaki kutu ve devrilmiş nesnelerin koordinatlarını kaydeder.
+• .surascript.data.clear_physics_state/oda_id -> Odadaki fizik verilerini sıfırlar (Bulmaca Reset).
+• .surascript.data.flag.set/bayrak/değer -> Kalıcı bir hikaye kararı kaydeder (.flag.set/koyu_kurtardi/true).
+• .surascript.data.flag.check/bayrak/değer/etiket -> Kararı kontrol eder, doğruysa o etikete atlar.
+• .surascript.data.array.create/dizi_adi -> Sınırsız kapasiteli yeni bir veri listesi açar.
+• .surascript.data.array.push/dizi_adi/eleman -> Listeye yeni bir veri ekler (Örn: Çantaya eşya).
+• .surascript.data.array.remove/dizi_adi/eleman -> Listeden o veriyi siler.
+• .surascript.data.json.parse/json_metni/anahtar/hedef_var -> JSON içinden spesifik alanı okur.
+• .surascript.appdata.save_prefs/dosya -> Pencere boyutu, karanlık mod ayarlarını diske kaydeder.
+• .surascript.data.encrypt.write/dosya/değişken/passcode -> Veriyi şifreli olarak diske yazar (DRM).
+• .surascript.data.decrypt.read/dosya/hedef_var/passcode -> Şifreli dosyayı güvenle çözer.
+• .surascript.networkdata.packet.build/hedef_var -> Saniyede 60 kere gidecek çok oyunculu paketi sıkıştırır.
+• .surascript.networkdata.project/ip/port -> Çok oyunculu sunucu bağlantı bilgilerini kaydeder.
+• .data.memory.secure/değişken_adı -> Değişkeni Shadow Memory XOR şifreleme havuzuna alır (Anti-Cheat).
+• .surascript.3d.data/anahtar/değer -> 3D sahneye ait tüm verileri kalıcı olarak saklar.
+
+--------------------------------------------------------------------------------
+6.2. OYUN İÇİ MEKANİKLER (Gameplay)
+--------------------------------------------------------------------------------
+• .gameplay.set.hp/değer -> Karakterin mevcut canını ayarlar (Örn: .gameplay.set.hp/100).
+• .gameplay.set.max.hp/değer -> Karakterin maksimum can sınırını belirler.
+• .gameplay.heal/miktar -> Belirtilen miktarda iyileştirme yapar.
+• .gameplay.take.damage/miktar -> Karakterin canından düşer (hasar alma).
+• .gameplay.add.[para_türü]/miktar -> İstenilen para birimini ekler (Örn: .gameplay.add.coin/50, .gameplay.add.altin/100).
+• .gameplay.add.xp/miktar -> Tecrübe puanı (XP) kazandırır ve otomatik seviye atlatır.
+• .gameplay.add.item/id/isim/tip/adet -> Envantere yeni eşya ekler.
+• .gameplay.remove.item/id/adet -> Envanterden eşya siler.
+• .gameplay.use.item/id -> Eşyayı tüketir (can iksiri içmek gibi).
+• .gameplay.start.quest/id/başlık/hedef -> Yeni bir görev başlatır.
+• .gameplay.complete.quest/id -> Görevi başarıyla sonuçlandırır.
+• .gameplay.set.flag/anahtar/değer -> Dirilme veya spawn noktasını belirler.
+• .gameplay.save/dosya -> Mevcut oyun durumunu JSON olarak kaydeder.
+• .gameplay.load.save/dosya -> Kayıtlı oyunu yükler.
+• .gameplay.log/mesaj -> Debug konsoluna mesaj yazar.
+• .gameplay.add.buff/buff_adi/süre -> Karaktere geçici durum efekti verir (Örn: .gameplay.add.buff/hiz/10s).
+• .gameplay.remove.buff/buff_adi -> Durum efektini siler (panzehir içildiğinde).
+• .gameplay.teleport/x/y/[z] -> Oyuncuyu haritada belirtilen 2D veya 3D koordinata anında ışınlar.
+• .gameplay.set.time/saat -> Oyun içi saati ayarlar (Örn: .gameplay.set.time/23:00).
+• .move.slide -> Karakterin 2D/3D kayma hareketini tetikler.
+• .move.wall.jump -> Karakterin duvardan sıçrama hareketini tetikler.
+• .move.dash -> Karakterin ileri atılma (dash) hareketini tetikler.
+• .move.grapple -> Karakterin belirtilen noktaya kanca atıp kendini çekmesini sağlar.
+
+--------------------------------------------------------------------------------
+6.3. MOTOR, RENDER VE KAMERA (2D/3D & SuraGL)
+--------------------------------------------------------------------------------
+• .surascriptengine.init.screen/genişlik/yükseklik -> Oyun ekranını başlatır.
+• .surascriptengine.clear.screen -> Ekrandaki önceki kareyi temizler.
+• .surascriptengine.reload.screen -> Ekranı yeniden yükleyerek FPS dengeler.
+• .surascriptengine.render -> Çift tamponlu kareyi ekrana çizer.
+• .surascriptengine.spawn.tile/x/y/karakter/renk/katı_mı -> Zemin karesi oluşturur.
+• .surascriptengine.spawn.moveable.player2d/x/y/karakter/renk -> WASD ile yönetilen 2D oyuncu yaratır.
+• .surascriptengine.spawn.moveable.player3d/x/y/z -> SuraGL içinde 3D oyuncu yaratır.
+• .surascriptengine.set.camera/x/y/[z] -> Motor kamerasını konumlandırır.
+• .surascriptengine.set.timescale/değer -> Zamanı yavaşlatır (Örn: .timescale/0.5 Matrix ağır çekim).
+• .surascriptengine.spawn.particle/efekt/x/y/z -> Parçacık efekti çağırır (kan, kıvılcım).
+• .suragl.set.fog/renk/yoğunluk -> SuraGL zindanına atmosferik sis ekler.
+• .particle.create.emitter/isim/x/y/z -> Parçacık kaynağı oluşturur.
+• .particle.set.style/isim/tip -> Parçacık tipini belirler (kan_sicramasi, yagmur, kar, ates).
+• .particle.burst/isim/adet -> Tek seferlik patlama yapar (Kılıç değdiğinde 20 adet kan fışkırtma).
+• .suragl.init/genişlik/yükseklik/başlık -> Donanım hızlandırmalı 3D motoru başlatır.
+• .suragl.set.camera/x/y/z/pitch/yaw -> 3D SuraGL kamerasını kurar.
+• .suragl.add.light/id/x/y/z/r/g/b/şiddet/yarıçap -> Dinamik noktasal ışık ekler.
+• .suragl.set.lut/tema -> Renk paletini değiştirir (natural, cyberpunk, matrix, noir, dungeon_amber, blood_boss).
+• .suragl.set.post/bloom/godrays/ssao/ascii -> Post-processing ekran efektlerini açıp kapatır.
+• .suragl.run.loop -> 60+ FPS ana render ve oyun döngüsünü başlatır.
+
+--------------------------------------------------------------------------------
+6.4. GÖRSEL VE VARLIK YÖNETİMİ (Assets & Image)
+--------------------------------------------------------------------------------
+• .assets.create.map/isim/genişlik/yükseklik -> Yeni harita seviyesi üretir.
+• .assets.load.map/isim -> Kayıtlı haritayı sahneye yükler.
+• .assets.register.sprite/isim/dosya_yolu -> Gerçek PNG görselini motora tanıtır.
+• .image.draw.text/x/y/metin/renk -> Ekrana statik metin çizer.
+• .image.draw.bar/x/y/genişlik/mevcut/maks/renk/etiket -> Durum çubuğu (can barı) çizer.
+• .image.add.assets/isim/x/y/z -> Bir görsel varlığı 3D uzay koordinatlarına yerleştirir.
+• .image.play.anim/sprite_adı/animasyon_adı -> Nesneye animasyon oynatır.
+• .image.set.opacity/isim/0-100 -> Varlığın saydamlığını ayarlar (hayalet oyuncu için 50).
+• .image.set.scale/isim/çarpan -> Varlığı büyütür veya küçültür (Boss için 3.0).
+
+--------------------------------------------------------------------------------
+6.5. SES VE MÜZİK (Music & Audio)
+--------------------------------------------------------------------------------
+• .music.play.sfx/isim -> Ses efekti (kılıç, vuruş, para, seviye) çalar.
+• .music.set.volume/0-100 -> Ses seviyesini ayarlar.
+• .music.play.bgm/isim -> Döngüsel arka plan müziğini başlatır.
+• .music.stop.bgm -> Çalan müziği durdurur.
+• .music.play.3dsfx/isim/x/y/z -> 3 Boyutlu uzamsal ses çalar. Yaklaşınca artar, sağdaysa sağdan gelir.
+• .music.fade.bgm/in_veya_out/süre -> Müziği yumuşak bir şekilde kısarak bitirir veya başlatır.
+• .audio.play.birds/[true|false] -> Gerçekçi orman kuş sesleri ve esinti ambiyansını döngüsel (looping) olarak başlatır (Sonsuz Chunk şablonu için). (Alias: .audio.birds, .music.ambient.birds)
+
+--------------------------------------------------------------------------------
+6.6. GİRDİ VE ETKİLEŞİM (Input)
+--------------------------------------------------------------------------------
+• .input.bind.key/tuş/eylem -> Klavyedeki tuşa komut atar (Örn: .input.bind.key/z/.move.slide).
+• .input.clear.keys -> Tuş atamalarını sıfırlar.
+• .input.question/soru_id/metin -> Oyuncuya bulmaca/diyalog sorusu sorar.
+• .input.answer/cevap_id/soru_id/cevap/hedef_etiket -> Soruya verilecek yanıtı ve hedef etiketi belirler.
+• .input.bind.mouse/tuş/hedef_komut -> Fare tıklamalarını komuta bağlar (sol_tik, sag_tik).
+• .input.bind.gamepad/tuş_adı/eylem -> PlayStation veya Xbox kolu ataması yapar.
+
+--------------------------------------------------------------------------------
+6.7. YAPAY ZEKA VE DÜŞMANLAR (Enemy & AI)
+--------------------------------------------------------------------------------
+• .enemy.spawn/x/y/z/id/isim/karakter/renk/hp/atak -> Düşman var eder.
+• .enemy.remove/id -> Düşmanı sahneden siler.
+• .enemy.update.ai -> Düşman zekasını ve hareketlerini günceller.
+• .enemy.llm.key/api_key -> Düşmana harici yapay zeka (Gemini/Claude) bağlar.
+• .enemy.set.fov/id/açı -> Düşmanın görüş açısını (FOV) sınırlar (Gizlilik oyunları için).
+• .enemy.set.patrol/id/x1/y1/x2/y2 -> İki nokta arasında devriye görevi verir.
+• .enemy.set.aggro/id/hedef -> Düşmanı doğrudan hedefe saldırtır.
+• .ai.set.navmesh/harita -> Duvarları tarayarak görünmez yürünebilir ağ kurar.
+• .ai.move_to/id/hedef_x/hedef_y -> Düşmanın engellerin etrafından dolanarak gitmesini sağlar.
+
+--------------------------------------------------------------------------------
+6.8. KULLANICI ARAYÜZÜ (UI)
+--------------------------------------------------------------------------------
+• .ui.show.dialogue/konuşmacı/metin -> Standart diyalog penceresini gösterir.
+• .ui.typewriter.text/x/y/metin/renk/gecikme_ms -> Daktilo efektiyle harf harf yazdırır.
+• .ui.draw.hud -> Can barı, XP ve para gösteren HUD panelini çizer.
+• .ui.show.notification/metin -> Sağ alttan kayan modern bildirim pop-up'ı çıkarır.
+• .ui.show.inventory -> Envanter penceresini açar.
+• .ui.shake.screen/şiddet/süre -> Ağır darbelerde ekranı sallatır (Screen Shake).
+• .ui.dialogue.choice/seçenek_metni/hedef_etiket -> Seçimli diyalog dallanması sunar.
+
+--------------------------------------------------------------------------------
+6.9. FİZİK VE YERÇEKİMİ (Physics)
+--------------------------------------------------------------------------------
+• .physics.set.gravity/x/y/z -> Dünyanın yerçekimini ayarlar (Dünya için 0/-9.8/0, uzay için 0/0/0).
+• .physics.set.jump.force/değer -> Zıplama gücünü belirler.
+• .physics.set.mass/nesne/değer -> Nesnenin kütlesini belirler (tüy veya kaya).
+• .physics.enable.collision/nesne1/nesne2 -> İki nesne arasındaki çarpışmayı (Hitbox) aktif eder.
+• .physics.hitbox.box/nesne/genişlik/yükseklik -> Dikdörtgen hitbox çizer.
+• .physics.hitbox.circle/nesne/yarıçap -> Mermi veya büyü için dairesel hitbox çizer.
+• .physics.on.hit/nesne1/nesne2/etiket -> Çarpışma anında belirtilen etikete atlar.
+• .physics.ragdoll/nesne -> Nesneyi yerçekimi ve fiziki devrilmeye bırakır.
+• .physics.push/nesne/x/y/şiddet -> Nesneye fiziksel itme kuvveti uygular.
+
+--------------------------------------------------------------------------------
+6.10. AKILLI MATEMATİK
+--------------------------------------------------------------------------------
+• .var.set/değişken/değer -> Değişken tanımlar (Örn: .var.set/hasar/50).
+• .math.calc/hedef_var/formül -> Parantezli cebirsel işlemleri çözer (Örn: .math.calc/net/(hasar*1.5)-zirh).
+• .math.add/değişken/sayı -> Değişkeni artırır.
+• .math.sub/değişken/sayı -> Değişkeni azaltır.
+
+--------------------------------------------------------------------------------
+6.11. SİNEMATOGRAFİ
+--------------------------------------------------------------------------------
+• .camera.shake/şiddet/süre -> Kamerayı sinematik olarak sarsar.
+• .camera.focus/nesne/hız -> Kamerayı yumuşakça (Lerp) belirtilen hedefe odaklar.
+• .camera.zoom/fov/süre -> Dürbün açma veya geniş açı için yakınlaştırır.
+
+--------------------------------------------------------------------------------
+6.12. MULTIPLAYER VE AĞ (Networking)
+--------------------------------------------------------------------------------
+• .network.host/port -> Bilgisayarı çok oyunculu sunucuya çevirir.
+• .network.join/ip/port -> Arkadaşının oyun sunucusuna bağlanır.
+• .network.sync/nesne_adı -> Nesnenin pozisyonunu diğer oyuncularla eşitler.
+
+--------------------------------------------------------------------------------
+6.13. PENCERE VE İŞLETİM SİSTEMİ (Window & OS)
+--------------------------------------------------------------------------------
+• .app.window.title/başlık -> Pencere başlığını değiştirir.
+• .app.window.mode/frameless_normal_fullscreen -> Çerçevesiz veya tam ekran yapar.
+• .app.window.opacity/0-100 -> Pencereyi yarı saydam yapar (Masaüstü widget'ları için).
+• .os.get.sysinfo/ram_cpu_battery/hedef_var -> Bilgisayar donanım kullanımını okur.
+• .os.run.cmd/komut -> Arka planda güvenli terminal komutu çalıştırır.
+
+--------------------------------------------------------------------------------
+6.14. DOSYA VE VERİ YÖNETİMİ (File System)
+--------------------------------------------------------------------------------
+• .file.write.json/dosya_yolu/değişken -> Veriyi JSON formatında kaydeder.
+• .file.read.text/dosya_yolu/hedef_var -> Bilgisayardaki metin dosyasını değişkene aktarır.
+• .file.create.folder/klasör_yolu -> Dizin oluşturur.
+• .app.dialog.open_file/filtre/hedef_var -> Windows dosya seçme penceresi açar.
+
+--------------------------------------------------------------------------------
+6.15. İNTERNET VE API BAĞLANTILARI (Web & Network)
+--------------------------------------------------------------------------------
+• .web.api.get/url/hedef_var -> Hava durumu veya döviz API'sinden veri çeker.
+• .web.download/url/kayıt_yolu -> İnternetten oyun güncellemesi veya dosya indirir.
+
+--------------------------------------------------------------------------------
+6.16. GELİŞMİŞ UYGULAMA ARAYÜZÜ (App UI Components)
+--------------------------------------------------------------------------------
+• .app.ui.input_box/x/y/genişlik/değişken -> Kullanıcının yazı yazacağı metin kutusu üretir.
+• .app.ui.button/x/y/genişlik/yükseklik/metin/etiket -> Standart masaüstü butonu ekler.
+• .app.ui.checkbox/x/y/metin/değişken -> Aç/kapat ayar kutucuğu ekler.
+• .app.ui.scrollbar/x/y/uzunluk/hedef -> Kaydırma çubuğu ekler.
+• .app.tray.add/ikon/metin -> Programı Windows Sistem Tepsisine (System Tray) gizler.
+• .app.clipboard.copy/metin -> Panoya (Ctrl+C hafızasına) kopyalar.
+
+--------------------------------------------------------------------------------
+6.17. ZAMAN VE ZAMAN YOLCULUĞU (Time)
+--------------------------------------------------------------------------------
+• .time.rewind/saniye -> Oyunu VHS sarma efektiyle belirtilen saniye kadar geriye alır.
+• .time.ghost.record/kayıt_adı -> Oyuncu hareketlerini hafızaya kaydeder.
+• .time.ghost.play/kayıt_adı -> Saydam hayalet klon çıkarıp hareketleri tekrar ettirir.
+• .time.scale/oran -> Bullet-Time ağır çekim (0.2) veya hızlı çekim (2.0) yapar.
+
+--------------------------------------------------------------------------------
+6.18. DÖRDÜNCÜ DUVARI KIRAN ARG / KORKU (.breakwall)
+--------------------------------------------------------------------------------
+• .breakwall.window.shake/şiddet/süre -> Oyun penceresini Windows masaüstünde fiziksel sallar.
+• .breakwall.fake.bsod/hata_kodu -> Ekranı sahte Mavi Ekran (BSOD) ile kaplar.
+• .breakwall.mouse.hijack/x/y/hız -> Oyuncunun faresini elinden alıp bir noktaya çeker.
+• .breakwall.read.clipboard/hedef_var -> Windows panosunda kopyalanan metni şifre kutusuna aktarır.
+
+--------------------------------------------------------------------------------
+6.19. GERÇEK DÜNYA VE MİKROFON (.hardware)
+--------------------------------------------------------------------------------
+• .hardware.mic.listen/hassasiyet/hedef_etiket -> Oyuncunun mikrofonunu dinler, çığlık atarsa yaratıklar yerini bulur!
+• .hardware.desktop.widget/saydamlık -> Pencereyi şeffaf yapıp Windows simgelerinin üstüne yapıştırır.
+
+--------------------------------------------------------------------------------
+6.20. 3D DÜNYA VE KAMERA (SuraGL)
+--------------------------------------------------------------------------------
+• .surascript.3d.camera.pos/x/y/z -> 3D kamerayı haritaya koyar.
+• .surascript.3d.camera.look/nesne -> Kamera otomatik nesneye döner ve takip eder.
+• .surascript.3d.spawn.cube/isim/x/y/z/renk -> 3D küp/blok koyar (Minecraft tarzı).
+• .surascript.3d.spawn.model/isim/model.obj/x/y/z -> Dışarıdan OBJ 3D model ekler.
+• .surascript.3d.move/isim/ileri/sağ_sol/yukarı -> Nesneyi baktığı yöne göre hareket ettirir.
+• .surascript.3d.rotate/isim/yaw/pitch -> Nesneyi kendi ekseninde döndürür.
+• .surascript.3d.light.sun/renk/güç -> Gökyüzüne dev aydınlatıcı güneş koyar.
+• .surascript.3d.physics.gravity/nesne/true_false -> 3D nesneye yerçekimi verir.
+
+--------------------------------------------------------------------------------
+6.21. SİLAH VE CEPHANE (.weapon)
+--------------------------------------------------------------------------------
+• .weapon.create/silah_adi/hasar/şarjör -> Sisteme silah tanıtır (Örn: .weapon.create/AK47/35/30).
+• .weapon.set.type/silah_adi/hitscan_projectile -> Mermi tipini belirler (Lazer anında vuruş vs Fiziksel mermi).
+• .weapon.set.ammo/silah_adi/mevcut/yedek -> Silahın mermi durumunu ayarlar.
+• .weapon.reload/silah_adi/süre -> Şarjör değiştirme eylemini başlatır.
+
+--------------------------------------------------------------------------------
+6.22. VURUŞ HİSSİ VE RECOIL (.fps)
+--------------------------------------------------------------------------------
+• .fps.recoil.set/silah/yukarı_tepme/yan_sapma -> Ateş anında kameranın sekmesini kurar (Recoil Pattern).
+• .fps.spread.set/silah/koşma_sapması/durma_sapması -> Namlu mermi dağılma oranını belirler.
+• .fps.camera.bobbing/şiddet/hız -> Yürürken nefes alma ve kafa sallanma efektini açar.
+• .fps.crosshair.style/tip/renk/dinamik -> Ekran ortasındaki nişangahı çizer.
+• .fps.aim.ads/silah/zoom/geçiş_hızı -> Sağ tık ile dürbün/gez-göz-arpacık yakınlaşması sağlar.
+• .fps.hitbox.multiplier/bölge/çarpan -> Kafadan vuruş (headshot 2.0x) katsayısını belirler.
+• .fps.damage.indicator/true/süre -> Hasar alınan yönü gösteren kanlı yarım ay çizer.
+• .fps.ballistics.drop/silah/düşüş_miktarı -> Uzak mesafede merminin kavis çizerek düşüşünü hesaplar.
+• .fps.ballistics.penetration/silah/kalınlık -> İnce duvarların arkasındaki düşmanı vurma (Wallbang) sağlar.
+
+--------------------------------------------------------------------------------
+6.23. SINIRSIZ CHUNK VE FPS OPTİMİZASYONU (.chunk)
+--------------------------------------------------------------------------------
+• .chunk.create/chunk_id/x/y/z -> Sınırsız veya devasa harita bloğu tanımlar.
+  (0/0/0 verilirse bellek elverdiği sürece sonsuza kadar genişler!)
+  Örnek: .chunk.create/sonsuz_dunya/0/0/0
+• .chunk.optimize.fps/chunk_id/görüş_mesafesi/mod -> Görüş açısında olmayan blokları GPU çiziminden keser (Frustum & Occlusion Culling) ve Mesh Batching ile 60+ FPS sabitler.
+  Örnek: .chunk.optimize.fps/sonsuz_dunya/64/aggressive
+
+--------------------------------------------------------------------------------
+6.24. SURAGL GELİŞMİŞ AAA MODÜLLERİ (PBR, GI, VOLUMETRICS, SHADERS, POST V2)
+--------------------------------------------------------------------------------
+• .suragl.material.pbr/nesne/albedo/normal/roughness/metallic -> Nesneye PBR materyal atar.
+• .suragl.material.emission/nesne/renk_hex/şiddet -> Nesnenin ışık yaymasını sağlar (Neon gözler/kılıç).
+• .suragl.material.tessellation/nesne/derinlik -> Taş zeminlerde GPU üzerinde gerçek 3D kabartma yapar.
+• .suragl.gi.enable/sekme_sayısı/kalite -> Global Illumination (Işık Sekmesi) motorunu açar.
+• .suragl.ssr.enable/kalite/keskinlik -> Screen Space Reflections (Islak asfaltta su/ayna yansıması) açar.
+• .suragl.shadow.softness/ışık/yarıçap -> PCSS yumuşak sinematik gölgeleri aktif eder.
+• .suragl.volumetric.fog/renk/yoğunluk/interaktif_mi -> Karakter içinden geçince yarılan 3D hacimsel sis yapar.
+• .suragl.volumetric.light/ışık/toz_miktarı/uzunluk -> Pencereden süzülen tozlu ışık hüzmeleri (God Rays) oluşturur.
+• .suragl.fluid.blood_pool/x/y/z/yayılma/kuruma -> Zeminde fiziksel yayılan akışkan kan birikintileri simüle eder.
+• .suragl.shader.inject/isim/hedef/glsl_kodu -> Özel harici GLSL shader enjekte eder.
+• .suragl.shader.ascii_mode/aktif/karakter_seti/renk -> 3D dünyayı anında retro Matrix ASCII kodlarına dönüştürür.
+• .suragl.post.vhs_glitch/şiddet/rgb_kayması/çizikler -> Ekranı analog VHS kasetine çevirir (Korku / ARG).
+• .suragl.post.lens_flare/ışık/parlama_tipi/şiddet -> Parlak ışıklara bakıldığında optik mercek parlaması çizer.
+• .suragl.post.depth_of_field/odak_mesafesi/bulanıklık/hız -> Alan Derinliği (DoF Bokeh) sinematik odaklama yapar.
+• .suragl.set.scene_mode/mod -> 3D sahne geometrisini belirler:
+  - "blank" (Boş): Sıfır harita geometrisi! Zemin, duvar veya nesne yok, yalnızca 360 derece Skybox.
+  - "infinite_world" (Sonsuz Chunk): Prosedürel dağlar, vadiler, karlı zirveler ve çam ağaçları.
+  - "cyberpunk" (Siberpunk): Yansımalı metalik ızgara zemin, neon sütunlar ve holografik çekirdek.
+  - "dungeon" (Zindan): Taş zemin, antik sütunlar, meşaleler ve sihirli kristal sunak.
+• .suragl.set.skybox/tema -> 360 derece prosedürel gökyüzünü belirler:
+  - "day": Doğal parlak gündüz göğü, güneş diski, atmosferik ufuk sisi ve bulutlar.
+  - "sunset": Alacakaranlık moru, kızıl gök, altın ufuk ve parlayan gün batımı güneşi.
+  - "night": Derin kozmik gece, parıldayan prosedürel yıldız tarlası ve gümüş hilal/ay.
+  - "cyberpunk": Derin neon mor, fuşya pembe ufuk ve çizgili retro Synthwave güneşi.
+
+--------------------------------------------------------------------------------
+6.25. ZİNDAN, BULMACA VE SİMYA (.procgen, .puzzle, .alchemy, .boss)
+--------------------------------------------------------------------------------
+• .procgen.dungeon.bsp/harita_adi/genislik/yukseklik/min_oda -> İkili Alan Bölme (BSP) algoritmasıyla otomatik zindan, oda ve koridor labirentleri üretir.
+  Örnek: .procgen.dungeon.bsp/antik_mahzen/40/20/5
+• .puzzle.lever.create/kol_id/x/y/bagli_kapi_id -> Haritada çekilebilir bulmaca kolu veya şalter yerleştirir.
+  Örnek: .puzzle.lever.create/demir_salter/15/8/kuzey_demir_kapisi
+• .puzzle.lever.toggle/kol_id -> Kolun durumunu tersine çevirir (Açık/Kapalı) ve bağlı kapıyı açar.
+• .alchemy.brew/tarif_id/malzeme1/malzeme2/uretilen_esya -> İki eşyayı birleştirerek yeni eşya veya iksir zanaat eder (Crafting).
+  Örnek: .alchemy.brew/ates_yapimi/WOOD/STONE/CAMPFIRE_KIT
+  Örnek: .alchemy.brew/balta_uretimi/WOOD/IRON_ORE/REINFORCED_AXE
+• .boss.spawn/boss_id/isim/x/y/can/faz_sayisi -> Çok fazlı, öfke modlu ve can barlı zindan elebaşısı yaratır.
+  Örnek: .boss.spawn/lord_malakor/"Lord Malakor"/25/12/350/3
+• .breakwall.vhs.glitch/şiddet/renk_kayması/çizikler -> Ekranı analog CRT/VHS kaset paraziti ve renk kaymasıyla bozar.
+
+--------------------------------------------------------------------------------
+6.26. ESNEK SÖZDİZİMİ, ÇOK BİÇİMLİ (OVERLOADED) ARGÜMANLAR VE UYUM
+--------------------------------------------------------------------------------
+SuraScript v2.0 çekirdeği, geliştiricinin yazım tercihlerine göre komutları akıllıca
+ve hatasız yorumlayan çok biçimli (overloaded) bir ayrıştırıcıya sahiptir:
+
+1. Nokta / Alt Çizgi Eşdeğerliği:
+   Hem ".appdata.save_prefs" hem de ".appdata.save.prefs" yazabilirsiniz.
+   Hem ".suragl.fluid.blood_pool" hem de ".suragl.fluid.blood.pool" yazabilirsiniz.
+   Motor arka planda her iki varyantı da otomatik eşleştirir.
+
+2. Esnek Silah Tanımlama (.weapon.create):
+   - 3 parametreli: .weapon.create/tabanca/30/12  (hasar, şarjör)
+   - 4 parametreli: .weapon.create/avci_tufegi/rifle/120/5 (tür, hasar, şarjör)
+
+3. Esnek Düşman Yaratma (.enemy.spawn):
+   - Basit koordinat: .enemy.spawn/10/20
+   - Detaylı RPG düşmanı: .enemy.spawn/kurt_1/"Alfa Kurt"/18/14/85/16 (id, isim, x, y, hp, hasar)
+
+4. Esnek Düşman Görüş Alanı (.enemy.set.fov):
+   - Açı ve görüş menzili birlikte verilebilir: .enemy.set.fov/kurt_1/110/16.0 (110 derece açı, 16 metre mesafe)
+
+5. Dinamik Güneş Işığı (.surascript.3d.light.sun):
+   - Şiddet: .surascript.3d.light.sun/1.5
+   - Renk ve şiddet: .surascript.3d.light.sun/white/1.8
+   - RGB ve şiddet: .surascript.3d.light.sun/0.65/0.55/0.45/1.2
+
+6. Esnek Ayar ve JSON Kaydı:
+   - Tercih kaydetme: .appdata.save_prefs/karanlik_mod/true
+   - Doğrudan JSON yazma: .file.write.json/skorlar.json/{"en_iyi": 72.85, "pilot": "SURA_1"}
+
+--------------------------------------------------------------------------------
+6.27. DETERMINİSTİK BUG ENGINE (.bugengine Kendi Kendini ve Projeleri Onaran Motor)
+--------------------------------------------------------------------------------
+SuraScript, içinde HİÇBİR YAPAY ZEKA (LLM, harici API, sinir ağı) BARINDIRMAYAN,
+tamamen matematiksel ve algoritmik temelli yerleşik bir Hata Onarma Motoruna (BugEngine)
+sahiptir.
+
+A) Neleri Deterministik Olarak Onarır?
+1. Kullanıcı Proje ve Betik Hataları (.ss):
+   - Levenshtein Mesafe Algoritması: ".gamplay.set.hp", ".weapn.creat", ".suragl.int" gibi
+     yazım hatalarını motordaki geçerli 366 komutla kıyaslayarak en yakın komuta
+     deterministik olarak düzeltir.
+   - Sözdizimi Düzeltmeleri: Kapatılmamış tırnakları ('..."'), eksik köşeli parantezleri
+     ('[...]'), çift bölü işaretlerini ('//'), eksik değişken '$' işaretlerini onarır.
+   - Mantık ve Atlama Onarımı: Tanımsız ".goto" veya "GOTO" hedeflerini tespit eder ve
+     oyunun çökmemesi için betik sonuna güvenli ".label/<hedef>" stub etiketleri ekler.
+   - Eksik Varlık Onarımı: Betikte referans verilen ancak klasörde olmayan PNG görselleri,
+     3D OBJ modelleri ve WAV seslerini tespit eder; oyunu çökertmek yerine geçerli
+     yedek doku/model/ses dosyalarını otomatik üretir.
+   - Proje Dosyası Onarımı: Bozuk veya eksik "project.json" dosyalarını baştan üretir.
+
+2. Motorun Kendi Dilini ve Çalışma Zamanını (Runtime) Onarma:
+   - Registry Denetimi (.bugengine.audit): Motordaki tüm işleyicileri denetler, bozuk
+     çağrıları onarır, nokta ve altçizgi eşdeğerliklerini tamamlar.
+   - Canlı Çalışma Zamanı Müdahalesi: Oyun çalışırken bilinmeyen bir komut çağrıldığında
+     Levenshtein algoritması en yakın komutu bularak komut tablosuna (registry)
+     dinamik bir takma ad (alias) olarak ekler ve oyunu duraksamadan sürdürür!
+
+B) BugEngine Komutları:
+• .bugengine.scan/hedef -> Dosyayı veya projeyi tarayarak hataları listeler.
+• .bugengine.heal/hedef -> Dosyayı yedekleyerek (.bak) hataları disk üzerinde onarır.
+• .bugengine.audit -> Motorun kendi sağlığını denetler (Registry Integrity).
+• .bugengine.autoheal/true -> Oyun çalışırken canlı hata onarımını açar/kapatır.
+
+================================================================================
+7. 6 FARKLI TÜRDE AMİRAL GEMİSİ OYUN ÖRNEKLERİ KOLEKSİYONU
+================================================================================
+SuraScript, "examples/" klasöründe hemen test edebileceğiniz 6 farklı türde
+eksiksiz amiral gemisi oyun örneği ile birlikte gelir:
+
+--------------------------------------------------------------------------------
+1. 3D SİNEMATİK FPS & SİBERPUNK PBR (examples/cyberpunk_3d.ss)
+--------------------------------------------------------------------------------
+Tür: 3D Donanım Hızlandırmalı Sinematik FPS / Siberpunk
+Öne Çıkanlar:
+- Modern OpenGL 3.3 Core Profile 6-pass Deferred Rendering
+- Cook-Torrance GGX Fiziksel Işıklandırma (PBR)
+- Cyberpunk LUT renk derecelendirmesi ve HDR Bloom
+- Holografik dürbün eklentisi (.weapon.attach.scope)
+- Balistik geri tepme (.fps.weapon.recoil) ve nokta nişangah (.fps.weapon.crosshair)
+- Volumetrik sis ve Shadow Memory şifreli veri koruması
+Çalıştırma:
+  python surascript/main.py examples/cyberpunk_3d.ss
+
+--------------------------------------------------------------------------------
+2. RETRO 2D ARCADE SPACE SHOOTER (examples/space_invaders.ss)
+--------------------------------------------------------------------------------
+Tür: 2D Hızlı Aksiyon & Uzay Savaşı (Galactic Defender)
+Öne Çıkanlar:
+- Bullet-Time zaman bükülmesi (.time.scale/0.35)
+- Parçacık patlamaları (.particle.burst) ve ekran sarsıntısı (.camera.shake)
+- Plazma lazer silah yükseltmeleri (.weapon.create, .weapon.set.type)
+- Düşman filosu dalgaları (.enemy.spawn, .enemy.set.patrol)
+- Otomatik RPG seviye ve XP kazanımı
+Çalıştırma:
+  python surascript/main.py examples/space_invaders.ss
+
+--------------------------------------------------------------------------------
+3. PROSEDÜREL ROGUELIKE ZİNDAN (examples/roguelike_dungeon.ss)
+--------------------------------------------------------------------------------
+Tür: Prosedürel Zindan Keşfi, Bulmaca & Derin Roguelike RPG (Ancient Catacombs)
+Öne Çıkanlar:
+- BSP algoritmasıyla sonsuz farklı zindan haritası (.procgen.dungeon.bsp)
+- Etkileşimli antik kapı şalterleri (.puzzle.lever.create, .puzzle.lever.toggle)
+- Şifalı ot ve kristal birleştirme simyası (.alchemy.brew)
+- Çok fazlı zindan elebaşısı (.boss.spawn)
+- A* yol bulma devriyeleri ve SuraGL kehribar meşale ışıklandırması (.suragl.set.lut/dungeon_amber)
+Çalıştırma:
+  python surascript/main.py examples/roguelike_dungeon.ss
+
+--------------------------------------------------------------------------------
+4. PSİKOLOJİK KORKU & DÖRDÜNCÜ DUVAR ARG (examples/horror_arg.ss)
+--------------------------------------------------------------------------------
+Tür: Psikolojik Korku, Dördüncü Duvar Kırma & Zaman Bükülmesi (Whispers in the Dark)
+Öne Çıkanlar:
+- Analog CRT/VHS kaset bozulması (.breakwall.vhs.glitch)
+- Masaüstü penceresi titremesi (.breakwall.window.shake)
+- Fiziksel yayılan kan havuzu simülasyonu (.suragl.fluid.blood_pool)
+- Zamanı 3 saniye geriye sarma (.time.rewind/3.0)
+- Hayalet hareket kaydı (.time.ghost.record/start)
+- Akıl sağlığı (Sanity) yönetimi ve Noir siyah-beyaz renk paleti (.suragl.set.lut/noir)
+Çalıştırma:
+  python surascript/main.py examples/horror_arg.ss
+
+--------------------------------------------------------------------------------
+5. AÇIK DÜNYA ADA HAYATTA KALMA & ZANAAT (examples/survival_island.ss)
+--------------------------------------------------------------------------------
+Tür: Açık Dünya Hayatta Kalma, Zanaat (Crafting) ve Balistik Avcılık (Lost Island)
+Öne Çıkanlar:
+- Sınırsız Chunk dünyası (.chunk.create/island_sector_alpha/1000/200/1000)
+- Agresif 60+ FPS hücre ayıklama (.chunk.optimize.fps/island_sector_alpha/48/aggressive)
+- Dinamik fırtına ve hacimsel sis (.worlddata.weather, .suragl.set.fog)
+- Avcı tüfeği balistik mermi yerçekimi düşüşü (.fps.ballistics.drop)
+- Kamp ateşi ve demir balta zanaatkarlık simyası (.alchemy.brew)
+- Alfa Kurt sürüsü A* devriye ve takip zekası (.enemy.set.fov, .ai.move_to)
+- AES-256 şifreli blok zincir veri kaydı (.data.encrypt.write)
+Çalıştırma:
+  python surascript/main.py examples/survival_island.ss
+
+--------------------------------------------------------------------------------
+6. NEON CYBER RACER - NITRO DRIFT (examples/neon_cyber_racer.ss)
+--------------------------------------------------------------------------------
+Tür: Fütüristik Gece Yarışı & Hızlı Arcade Sürüş Simülasyonu
+Öne Çıkanlar:
+- Neon LUT paleti, HDR Bloom ve optik mercek parlaması (.suragl.post.lens_flare)
+- Araç itme kuvveti ve yerçekimi fiziği (.physics.push, .physics.set.gravity)
+- Nitro plazma egzoz parçacıkları ve kıvılcım patlaması (.particle.create.emitter, .particle.burst)
+- Yüksek hız kamera sarsıntısı ve dinamik FOV yakınlaşması (.camera.shake, .camera.zoom)
+- Tur kontrol bayrakları (.surascript.gameplaydata.flag)
+- JSON formatında en iyi tur süresi ve sistem tercihi kaydı (.file.write.json, .appdata.save_prefs)
+Çalıştırma:
+  python surascript/main.py examples/neon_cyber_racer.ss
+
+================================================================================
+8. KOMUT SATIRI (CLI), TEST DOĞRULAMA VE STANDALONE EXE PAKETLEME REHBERİ
+================================================================================
+
+1. Komut Satırından Doğrudan Betik Çalıştırma:
+   SuraScript v2.0'da herhangi bir betiği çalıştırmak için doğrudan dosya yolunu
+   verebilirsiniz:
+   python surascript/main.py examples/survival_island.ss
+   python surascript/main.py examples/neon_cyber_racer.ss
+
+2. BugEngine Sağlık Doktoru ve Otomatik Onarıcı (CLI):
+   - Motor ve Kayıt Havuzu Sağlık Denetimi:
+     python surascript/main.py doctor
+     (Tüm komut işleyicilerini, takma adları ve motor durumunu denetler)
+   - Belirli Bir Betiği veya Projeyi Otomatik Onarma:
+     python surascript/main.py fix examples/bozuk_oyun.ss
+     python surascript/main.py fix projeler/benim_oyunum
+     (Yazım hatalarını düzeltir, eksik etiketleri ekler, eksik PNG/OBJ/WAV varlıklarını üretir)
+
+3. Otomatik Test Paketini Koşturma:
+   Tüm motor bileşenlerini, Shadow Memory hile korumasını, DRM güvenliğini,
+   439 kayıtlı komutun tamamını, BugEngine onarım kurallarını, sahne modlarını (boş skybox, sonsuz dağlar ve ağaçlar) ve 6 örnek oyunu doğrulamak için:
+   python -m unittest -v tests/test_engines.py
+   (Sonuç: 54/54 test pürüzsüz ve hatasız geçer)
+
+4. Windows Hızlı Başlatıcıları (.bat):
+   - Proje Yöneticisi: start_project_manager.bat
+   - SuraGL 3D Demo:   start_suragl_demo.bat
+   - Kod Stüdyosu:     start_editor.bat
+   - Piksel Editörü:   start_pixel_editor.bat
+   - EXE Dönüştürücü:  start_export_exe.bat
+   - Oynanabilir RPG:  start_game.bat
+
+5. Grafik Arayüzden (GUI) Tek Tıkla Hata Onarma:
+   - SuraScript Studio Kod Editöründe: Araç çubuğundaki "🛠 Hata Onar" butonuna veya
+     üst menüden "Araçlar -> 🛠 Bug Engine (Hata Onarıcı)" seçeneğine tıklayın.
+   - Proje Yöneticisinde (Project Hub): Listeden istediğiniz projeyi seçip sağ paneldeki
+     "🛠 Projeyi Onar (Bug Engine)" butonuna basarak tüm projeyi tek seferde onarın.
+
+6. Standalone Windows EXE Paketleme:
+   - Proje Yöneticisi veya Stüdyo üst menüsünden "📦 EXE Olarak Dışa Aktar" butonuna basın.
+   - Açılan sihirbazda oyun adınızı, sürüm numaranızı ve geliştirici adınızı girin.
+   - İsteğe bağlı olarak oyununuzun ".ico" simgesini ve DRM Passcode şifresini belirleyin.
+   - "🚀 EXE Olarak Derle" butonuna tıkladığınızda PyInstaller, Python motorunu, OpenGL
+     shaderlarını ve şifrelenmiş oyun dosyalarını tek bir "dist/<oyun_adi>.exe" dosyasına
+     dönüştürür.
+   - Oluşan EXE dosyası hiçbir ek kuruluma ihtiyaç duymadan her Windows bilgisayarda
+     doğrudan çift tıklanarak çalışır!
+================================================================================

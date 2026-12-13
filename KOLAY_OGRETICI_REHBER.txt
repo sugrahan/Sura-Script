@@ -1,0 +1,192 @@
+================================================================================
+   🍼 SURASCRIPT & SURAGL: BEBEĞE ANLATIR GİBİ EN KOLAY REHBER 🍼
+================================================================================
+Kafan hiç karışmasın! Bu dosyada hiçbir zor terim, karmaşık İngilizce kelime
+veya kafa bulandırıcı matematik yok. Her şey 1-2-3 kadar kolay!
+
+Hazırsan başlayalım! 🚀
+
+================================================================================
+1. BU OYUN MOTORU NEDİR? NE İŞE YARAR?
+================================================================================
+SuraScript'i sihirli bir LEGO kutusu gibi düşünebilirsin.
+Sen bir kağıda basitçe Türkçe/İngilizce emirler yazarsın:
+- "Kahramanın 100 canı olsun"
+- "Yere bir altın sandığı koy"
+- "Canavarlar kahramanı kovalasın"
+- "Sandığı açınca 'Çing!' diye ses çıksın"
+
+SuraScript bu yazdıklarını okur ve anında sana 60 FPS hızında yağ gibi akan,
+canavarlarla savaştığın gerçek bir oyun açar!
+
+================================================================================
+2. İLK ADIM: HANGİ DOSYAYA ÇİFT TIKLAYACAĞIM?
+================================================================================
+Hiçbir siyah ekran, terminal veya kod yazma ekranı açmak zorunda değilsin!
+Masaüstünde veya klasörde şu hazır dosyalara çift tıklaman yeterli:
+
+🎮 1. start_project_manager.bat  ---> PROJE MERKEZİ:
+   Yeni oyunlar açmak, eski oyunlarını görmek için buna tıkla.
+   (Oyunların birbirine karışmasın diye hepsini ayrı çekmecelere koyar).
+
+💻 2. start_editor.bat           ---> KOD YAZMA STÜDYOSU:
+   Oyununun kodlarını yazacağın, F5 tuşuna basıp hemen oynayacağın yer.
+
+🎨 3. start_pixel_editor.bat     ---> KARAKTER & RESİM ÇİZİCİ:
+   Kendi kahramanını, canavarını veya kılıcını boyama kitabı gibi
+   kare kare çizebileceğin ve yürüme animasyonu yapabileceğin yer.
+
+📦 4. start_export_exe.bat       ---> OYUNU .EXE YAPMA ARACI:
+   Yaptığın oyunu tek tıkla ".exe" programına çevirir. Arkadaşının
+   bilgisayarında Python olmasa bile oyunu açıp oynayabilir!
+
+⚔️ 5. start_game.bat             ---> HAZIR ÖRNEK OYUN:
+   Hazırladığımız zindan oyununu hemen tam ekranda oynamak için tıkla.
+
+✨ 6. start_suragl_demo.bat      ---> YENİ NESİL 3D GRAFİK MODU:
+   Meşalelerin yandığı, gölgelerin düştüğü, TAB tuşuyla anında
+   3D Matrix/Cyberpunk görünümüne geçen sinematik dünyayı açar!
+
+================================================================================
+3. KODLARIN MANTIĞI: BİR ROBOTA EMİR VERMEK GİBİ!
+================================================================================
+SuraScript'te her komut iki parçadan oluşur:
+[KİM YAPACAK] : [NE YAPACAK] [BİLGİLER]
+
+Örneğin:
+  GAMEPLAY:SET_HP 100
+  -> "Oyun motoru! Kahramanın canını 100 yap!"
+
+  MUSIC:PLAY_SFX COIN
+  -> "Müzik motoru! 'Çing!' diye altın sesi çal!"
+
+  ENEMY:SPAWN canavar1, "Kurt", 10, 5, "K", "bright_red", 30, 5
+  -> "Düşman motoru! 10'a 5 koordinatına 30 canı olan kırmızı bir Kurt koy!"
+
+Gördüğün gibi çok basit!
+
+================================================================================
+4. TÜM SİHİRLİ KOMUTLAR (TÜRKÇE AÇIKLAMALARIYLA)
+================================================================================
+
+❤️ A) CAN, ALTIN VE EŞYA İŞLERİ (GAMEPLAY MOTORU):
+- GAMEPLAY:SET_HP 100            -> Canını 100 yapar.
+- GAMEPLAY:HEAL 20               -> 20 can basar (iyileştirir).
+- GAMEPLAY:TAKE_DAMAGE 15        -> 15 hasar verir (canın azalır).
+- GAMEPLAY:ADD_GOLD 50           -> Cebine 50 altın koyar.
+- GAMEPLAY:ADD_ITEM iksir, "Şifa İksiri", potion, 3 -> Çantana 3 tane iksir verir.
+- GAMEPLAY:USE_ITEM iksir        -> Çantandaki iksiri içer, canın dolar!
+- GAMEPLAY:LOG "Mağaraya girdin" -> Ekranın altına yazı yazar.
+
+🎵 B) SES VE MÜZİK İŞLERİ (MUSIC MOTORU):
+- MUSIC:PLAY_SFX COIN            -> Altın alma sesi ("Çing!").
+- MUSIC:PLAY_SFX HIT             -> Kılıç vurma sesi ("Küt!").
+- MUSIC:PLAY_SFX LEVEL_UP        -> Seviye atlama zafer melodisi ("Düt-düt-düüt!").
+- MUSIC:PLAY_SFX DOOR            -> Kapı açılma sesi.
+- MUSIC:PLAY_SFX CHEST           -> Sandık açılma sesi.
+- MUSIC:PLAY_SFX GAME_OVER       -> Yenilgi sesi.
+- MUSIC:BEEP 440, 200            -> İstediğin tonda özel 'bip' sesi çıkarır.
+
+🖼️ C) EKRANA ŞEKİL VE KUTU ÇİZME (IMAGE MOTORU):
+- IMAGE:DRAW_BOX 5, 2, 50, 10, "BAŞLIK", "bright_cyan"
+  -> Ekrana etrafı çizgili şık bir kutu çizer.
+- IMAGE:DRAW_TEXT 8, 5, "Merhaba Kahraman!", "bright_yellow"
+  -> İstediğin renkte yazı yazar.
+- IMAGE:DRAW_BAR 8, 7, 20, 75, 100, "bright_green", "dark_gray"
+  -> Can çubuğu (Yeşil dolan bar) çizer.
+
+🗺️ D) HARİTA VE OYUN DÜNYASI (ASSETS & ENGINE2D MOTORU):
+Harita çizmek resim yapmak gibidir!
+- '#' = Geçilemeyen taş duvar
+- '·' = Yürünebilen zemin
+- '@' = Senin kahramanın!
+- 'g' = Düşman goblin
+- '$' = Hazine sandığı
+
+Örnek Harita:
+ASSETS:REGISTER_MAP oda, "######\n#@··$#\n######"
+ASSETS:LOAD_MAP oda
+-> Bunu yazdığında anında etrafı duvarla kaplı küçük bir oda açılır ve
+   WASD tuşlarıyla kahramanını (@) duvarlara çarpmadan yürütürsün!
+
+👾 E) CANAVARLAR VE YAPAY ZEKA (ENEMY MOTORU):
+- ENEMY:SPAWN gob1, "Goblin", 15, 8, "g", "bright_green", 25, 4
+  -> Haritaya 25 canı olan yeşil bir goblin koyar.
+- ENEMY:UPDATE_AI
+  -> Canavarların beynini çalıştırır! Canavar A* zekasıyla duvarların
+     arkasından dolanarak seni kovalamaya başlar. Yakalarsa sana vurur!
+
+💬 F) DİYALOG VE KONUŞMA KUTULARI (UI MOTORU):
+- UI:SHOW_DIALOGUE "Kral", "Bize yardım etmelisin yabancı!"
+  -> Ekranın altında RPG oyunlarındaki gibi şık bir diyalog penceresi açar.
+- UI:TYPEWRITER_TEXT 10, 5, "Karanlık bir geceydi...", "white", 30
+  -> Daktilo gibi tık-tık-tık harf harf animasyonlu yazı yazar.
+- UI:DRAW_HUD
+  -> Ekranın altına otomatik Can Çubuğunu, Altınını ve Seviyeni dizer.
+
+================================================================================
+5. ADIM ADIM İLK OYUNUNU YAP: SADECE 8 SATIR!
+================================================================================
+1. "start_editor.bat" dosyasına çift tıkla. Kod editörü açılacak.
+2. Editörün içindeki her şeyi sil ve şu 8 satırı yapıştır:
+
+// BENİM İLK OYUNUM
+GAMEPLAY:SET_HP 100
+GAMEPLAY:ADD_GOLD 50
+MUSIC:PLAY_SFX LEVEL_UP
+UI:SHOW_DIALOGUE "Büyücü", "Hoş geldin! Sandığı bul ve altını kap!"
+ASSETS:REGISTER_MAP zindan, "####################\n#··@··············$#\n####################"
+ASSETS:LOAD_MAP zindan
+UI:DRAW_HUD
+
+3. Klavyenden "F5" tuşuna bas (veya üstteki yeşil ▶ Çalıştır butonuna bas).
+4. TEBRİKLER! Oyunun açıldı! W, A, S, D tuşlarıyla yürüyüp sandığı alabilirsin!
+
+================================================================================
+6. KENDİ KARAKTERİNİ VE CANAVARINI ÇİZMEK (PİKSEL EDİTÖRÜ)
+================================================================================
+Karakterini boyama kitabı gibi kendin çizmek istiyorsan:
+1. "start_pixel_editor.bat" dosyasına çift tıkla.
+2. Karşına kare kare bir ızgara gelecek.
+3. Rengini seç (Örn: Sarı), '█' bloğunu seç ve kalemle kahramanını çiz!
+4. Eğer kahramanın yürüsün istiyorsan:
+   - Alttaki "📋 Kareyi Çoğalt" butonuna bas.
+   - Bacağını 1 kare yana kaydır.
+   - Sağdaki ekranda karakterinin canlı canlı koştuğunu göreceksin!
+5. "🚀 Projeye Ekle / Koda Aktar" butonuna basınca çizdiğin karakter
+   anında oyun kodunun içine eklenir!
+
+================================================================================
+7. OYUNUNU GERÇEK BİR PROGRAM (.EXE) YAPIP ARKADAŞINA GÖNDERMEK
+================================================================================
+Yaptığın oyunu arkadaşına hava atmak için göndermek çok kolay:
+1. "start_export_exe.bat" dosyasına çift tıkla.
+2. Oyununa bir isim ver (Örn: SüperZindan).
+3. Varsa kendi resmini/logonu seç (Yoksa program kendisi havalı bir kılıç ikonu koyar).
+4. "🚀 Gerçek EXE Olarak Derle" butonuna bas.
+5. 15-20 saniye bekle.
+6. "dist/" klasöründe tek parça, taşınabilir "SüperZindan.exe" hazır!
+   Bunu flash belleğe atıp Python yüklü olmayan herhangi bir bilgisayarda açabilirsin!
+
+================================================================================
+8. ✨ VE O HAVALI 3D / SİNEMATİK MOD (SURAGL) NEDİR?
+================================================================================
+Eğer 2D harita sana yetmiyorsa:
+1. "start_suragl_demo.bat" dosyasına çift tıkla.
+2. Karşına meşalelerin yandığı, ortasında parlayan mavi bir sihirli kristalin
+   döndüğü gerçek bir 3D zindan gelecek!
+3. W, A, S, D ile zindanda yürü, fareyle etrafa bak.
+4. Klavyenden [TAB] tuşuna bas:
+   - Bir basışında oyun sinematik 3D bir film gibi görünür!
+   - Tekrar basışında tüm 3D oda yeşil/amber renkli retro MATRIX karakterlerine dönüşür!
+5. [1], [2], [3], [4], [5], [6] tuşlarına basarak Cyberpunk, Kan Kırmızı,
+   Matrix Yeşili veya Meşale Sarısı renk temalarına tek tuşla geçebilirsin!
+
+================================================================================
+ÖZET: KAFAN KARIŞTIĞINDA BU 3 KURALI HATIRLA:
+================================================================================
+1. Oyun açmak/yönetmek için: "start_project_manager.bat"
+2. Kod yazmak ve çalıştırmak için: "start_editor.bat" (F5 tuşu çalıştırır)
+3. Komut yazarken hep [MOTOR]:[KOMUT] kuralını hatırla (Örn: GAMEPLAY:HEAL 50)
+
+Artık hazırsın! İstediğin gibi zindanlar, maceralar ve hikayeler yaratabilirsin! 🎮

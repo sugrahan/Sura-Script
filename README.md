@@ -1,51 +1,117 @@
-# Sura-Script
-# Sura Script
+# SuraScript: Pure Python 2D Text-Based Game Engine & Scripting Language
 
-**Sura Script is an independent programming language and development ecosystem designed to make software development more flexible, accessible, and powerful.**
+Metin tabanlı 2D oyun geliştirmede kullanılan mevcut dillerin (Twine, Inform 7, ChoiceScript veya curses/rich) kronik eksikliklerini (ekran titremesi, bloke eden girdi, ses eksikliği, zor yol bulma) gideren, **tamamen saf Python** tabanlı modüler oyun motoru ve script dilidir.
 
-Sura Script is a programming language project that aims to provide its own syntax, development tools, project structure, and execution environment.
+---
 
-Originally developed as a terminal-based engine, Sura Script has evolved into a broader software development vision, with support for multiple platforms and an expanding ecosystem.
+## 🚀 Temel Yenilikler ve Mimari Avantajlar
 
-## Core Vision
+| Özellik | Geleneksel Diller (Curses, Twine vb.) | SuraScript Çözümü |
+| --- | --- | --- |
+| **Görüntüleme** | `cls`/`clear` kaynaklı ekran titremesi (flicker) ve düşük FPS | **Double-Buffering ANSI Renderer:** Bellekte iki tampon (ön ve arka) tutulur, yalnızca değişen hücreler basılır. **60 FPS** pürüzsüz çizim. |
+| **Giriş Yönetimi** | `input()` veya `read()` ile bloke olan oyun döngüsü | **Asenkron Non-Blocking Input:** Klavye ve eylem olayları arka plan iş parçacığı üzerinden gerçek zamanlı kuyruğa alınır. |
+| **Ses & Müzik** | Harici araç bağımlılığı veya ses olmaması | **Entegre 8-Bit Sentezleyici:** Windows `winsound.Beep` ile retro ses efektleri ve `pygame.mixer` ile BGM desteği. |
+| **Yapay Zeka** | Karmaşık kodlanan ızgara düşman devriyeleri | **A* Pathfinding & FSM:** Düşmanlar engellerin etrafından dolanır; `IDLE`, `PATROL`, `CHASE`, `ATTACK`, `FLEE` durum makinelerine sahiptir. |
+| **Grafik & Asset** | Zor karakter renklendirme ve katmanlama | **ANSI Renk Paleti, Şeffaflık Maskeleme ve Katman Desteği.** |
 
-Sura Script aims to provide developers with a unified environment for creating applications, tools, interactive systems, and complex software projects.
+---
 
-## Language & Ecosystem
+## 📁 Proje Dizin Yapısı
 
-The Sura Script ecosystem is planned to include:
+```text
+surascript_project/
+│
+├── surascript/
+│   ├── __init__.py
+│   ├── editor/
+│   │   ├── __init__.py
+│   │   └── code_editor.py        # SuraScript Studio (Tkinter GUI Editör)
+│   ├── engine/
+│   │   ├── __init__.py
+│   │   ├── commands.py           # 8 Motor Başlığında Modüler Komut Kayıt Merkezi
+│   │   ├── runner.py             # Lexer, Parser, Yorumlayıcı & 60 FPS Game Loop
+│   │   ├── renderer.py           # Çift Tamponlu ANSI / ASCII Render Motoru
+│   │   ├── input_engine.py       # Asenkron Non-Blocking Tuş Dinleyicisi
+│   │   ├── audio_engine.py       # 8-Bit Sentezleyici & Ses Motoru
+│   │   ├── asset_engine.py       # ASCII Sprite & Tilemap Yöneticisi
+│   │   ├── enemy_engine.py       # A* Pathfinding & FSM Düşman YZ Motoru
+│   │   └── gameplay_engine.py    # Envanter, RPG İstatistik & Kayıt Motoru
+│   └── main.py                   # CLI Çalıştırma Giriş Noktası
+├── examples/
+│   └── game.ss                   # Oynanabilir Zindan RPG Demosu
+├── tests/
+│   └── test_engines.py           # Birim ve Entegrasyon Testleri
+├── requirements.txt              # Proje Bağımlılıkları
+└── README.md                     # Dokümantasyon
+```
 
-- **`.ss`** – Native Sura Script source files.
-- **`.sproj`** – Project configuration and management.
-- **`.sart`** – Visual behavior tree system.
-- **`.sreplay`** – Execution and session recordings.
-- **`.sprof`** – Performance profiling.
-- **`.strace`** – Execution tracing.
-- **`.sdiag`** – Diagnostic reports.
-- **`.sbench`** – Benchmarking.
-- **`.sassert`** – Testing and validation.
-- **`.ssnap`** – Project and execution snapshots.
+---
 
-## Development Philosophy
+## 🎮 Nasıl Çalıştırılır?
 
-- Independent language architecture.
-- Custom syntax and execution environment.
-- Extensible development ecosystem.
-- Cross-platform ambitions.
-- Developer-focused tooling.
-- Long-term scalability.
+### 1. SuraScript Game Studio (GUI Editör)
+Sözdizimi renklendirmeli, satır numaralı ve F5 ile çalıştırma özellikli stüdyo editörünü açmak için:
+```bash
+python surascript/main.py editor
+```
 
-## Development Roadmap
+### 2. Oynanabilir Zindan Demosu (Interactive RPG)
+Dahili harita, canavarlar, A* takip YZ'si ve 60 FPS terminal çizimi ile demoyu başlatmak için:
+```bash
+python surascript/main.py demo
+```
 
-Sura Script is evolving through multiple generations:
+**Kontroller:**
+- `W / A / S / D` veya `Ok Tuşları`: Oyuncu hareketi ve düşmana doğru yürüyerek saldırı
+- `H` veya `1`: Şifa iksiri içme
+- `Q` veya `ESC`: Oyundan çıkış
 
-- **Sura Script 1:** Python-based foundation.
-- **Sura Script 2:** Swift-based next-generation architecture.
+### 3. Özel Bir Script Çalıştırma
+```bash
+python surascript/main.py run examples/game.ss
+```
 
-The transition represents a major architectural evolution rather than simply a syntax update.
+### 4. Testleri Koşturma
+```bash
+python surascript/main.py test
+```
 
-## Vision
+---
 
-Sura Script aims to become more than a programming language. It is intended to grow into a complete development ecosystem with its own tools, frameworks, testing environment, and deployment capabilities.
+## 📜 SuraScript Komut Mimarisi (Örnekler)
 
-**Build beyond the ordinary. Build with Sura.**
+SuraScript komutları `CATEGORY:COMMAND arg1, arg2...` formatındadır:
+
+```text
+// 1. GAMEPLAY
+GAMEPLAY:SET_HP 100
+GAMEPLAY:ADD_GOLD 50
+GAMEPLAY:ADD_ITEM potion_hp, "Şifa İksiri", potion, 2
+GAMEPLAY:START_QUEST quest_1, "Zindan Muhafızı", 1
+
+// 2. ASSETS
+ASSETS:REGISTER_MAP zindan, "###\n#@#\n###"
+ASSETS:LOAD_MAP zindan
+
+// 3. MUSIC
+MUSIC:PLAY_SFX COIN
+MUSIC:PLAY_SFX LEVEL_UP
+MUSIC:BEEP 440, 200
+
+// 4. IMAGE
+IMAGE:DRAW_BOX 5, 2, 40, 10, "BAŞLIK", "bright_cyan"
+IMAGE:DRAW_TEXT 8, 4, "Metin mesajı", "yellow"
+IMAGE:DRAW_BAR 8, 6, 20, 75, 100, "bright_green"
+
+// 5. ENGINE2D
+ENGINE2D:INIT_SCREEN 80, 24
+ENGINE2D:RENDER
+
+// 6. ENEMY
+ENEMY:SPAWN goblin_1, "Goblin", 15, 8, "g", "bright_green", 25, 5
+
+// 7. UI
+UI:SHOW_DIALOGUE "Muhafız", "Geçemezsin yabancı!"
+UI:TYPEWRITER_TEXT 5, 5, "Kadim rüzgar uğulduyor...", "white", 25
+UI:DRAW_HUD
+```

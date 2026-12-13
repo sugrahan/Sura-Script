@@ -1,0 +1,1767 @@
+================================================================================
+           SURASCRIPT 2027.01 (GENESIS EDITION) - RESMİ KOMUT ÖĞRETİCİ REHBERİ
+         Sadece ve Sadece Komutları, Sözdizimini ve Kullanımlarını Öğretir
+                            Mimari & Tasarım: Supra
+================================================================================
+
+Bu rehber, SuraScript betik motorunda kullanabileceğiniz TÜM nokta-notasyonlu
+(.dot-notation) komutları, parametrelerini, kurallarını ve çalışma biçimlerini
+adım adım, en sade ve en kapsamlı biçimde öğretmek amacıyla hazırlanmıştır.
+
+
+================================================================================
+BÖLÜM 1: TEMEL SÖZDİZİMİ (SYNTAX) VE ÇALIŞMA KURALLARI
+================================================================================
+
+1.1. NOKTA NOTASYONU (.category.action)
+SuraScript 2027.01'de tüm çağdaş komutlar bir nokta (.) ile başlar.
+Ardından kategori adı, eylem adı ve bölü işareti (/) ile parametreler gelir.
+
+  Standart Biçim:
+    .kategori.eylem/parametre1/parametre2/parametre3
+
+  Köşeli Parantezli Biçim (İsteğe Bağlı):
+    .kategori.eylem/[parametre1]/[parametre2]
+
+  Boşluk ve Virgüllü Biçim:
+    .kategori.eylem parametre1, parametre2
+
+  Geleneksel Büyük Harf Biçimi (Geriye Dönük Uyumluluk):
+    KATEGORI:EYLEM parametre1, parametre2
+
+NOT: En temiz, modern ve önerilen standart ".kategori.eylem/param1/param2" formatıdır.
+
+1.2. DEĞİŞKENLER VE HESAPLAMALAR
+Değişken tanımlamak veya değer atamak için "$" ön eki kullanılır:
+    $can = 100
+    $ad = "Savaşçı"
+    $altin = 50
+
+Değişkenler üzerinde güvenli matematiksel hesaplama yapabilirsiniz:
+    $hasar = 25
+    $zirh = 10
+    $net_hasar = $hasar - $zirh
+    $yeni_can = $can - $net_hasar
+
+Değişkenleri herhangi bir komut parametresinde doğrudan kullanabilirsiniz:
+    .gameplay.set.hp/$yeni_can
+    .gameplay.add.coin/$altin
+    .ui.show.notification/Seviye/$ad Seviye Atladi!/3
+
+1.3. ETİKETLER (LABELS) VE AKIŞ KONTROLÜ (FLOW CONTROL)
+Kodun belirli noktalarına sıçramak ve döngüler oluşturmak için etiketler kullanılır:
+  Etiket Tanımlama:
+    :savas_alani
+    veya
+    .label/savas_alani
+
+  Koşulsuz Atlama:
+    GOTO :savas_alani
+
+  Koşullu Atlama (IF Mantığı):
+    IF $can <= 0 GOTO :oyun_bitti
+    IF $altin >= 100 GOTO :kapiyi_ac
+    IF $anahtar == 1 GOTO :sandik_acildi
+
+  Alt Yordam Çağrısı (Subroutine Call & Return):
+    CALL :iksir_ic
+    // Kod buraya geri döner
+    GOTO :ana_dongu
+
+    :iksir_ic
+    .gameplay.heal/50
+    .music.play.sfx/heal_sound/80
+    RETURN
+
+1.4. YORUM SATIRLARI (COMMENTS)
+Kodunuza açıklama eklemek için satır başına "//" veya "#" koyabilirsiniz:
+    // Bu satır motor tarafından çalıştırılmaz, sadece nottur
+    # Bu da geçerli bir açıklama satırıdır
+
+1.5. KATEGORİ HİYERARŞİSİ VE SIRALAMA KURALI (ZORUNLU KURAL)
+SuraScript mimarisinde komutlar rastgele sıralarla yazılamaz. Kod blokları
+ve ana script gövdesi kesin bir "Kategori Boru Hattı Hiyerarşisi"ne (Pipeline Hierarchy)
+uymak ZORUNDADIR. Bu kurala uyulmadığı müddetçe motor "SuraCategoryOrderError"
+hatası vererek programı durdurur.
+
+  RESMİ KATEGORİ KADEME SIRASI (TIERS 1 - 10):
+  ----------------------------------------------------------------------------
+  1. KADEME: DATA (En Üstte Olmak Zorundadır!)
+     Komutlar: .data.*, .encrypt.*, .decrypt.*, .json.*, .array.*
+     Açıklama: Bellek güvenliği (Shadow Memory), şifreli kayıtlar ve veri alanları.
+
+  2. KADEME: GAMEPLAY (Data Komutlarının Altında Yer Alır!)
+     Komutlar: .gameplay.*, .quest.*, .needs.*, .alchemy.*
+     Açıklama: Oyuncu canı, seviyesi, para, envanter eşyaları ve aktif görevler.
+
+  3. KADEME: ASSETS (Varlık ve Harita Kayıtları)
+     Komutlar: .assets.*
+
+  4. KADEME: WORLD & 3D MOTOR (SuraGL, Voksel, Çevre, Modeller)
+     Komutlar: .suragl.*, .engine2d.*, .surascriptengine.*, .3d.*, .model.*,
+               .chunk.*, .weather.*, .procgen.*, .room.*
+
+  5. KADEME: SES VE MÜZİK
+     Komutlar: .audio.*, .music.*
+
+  6. KADEME: GİRDİ VE MOBİL KONTROLLER
+     Komutlar: .input.*, .mobile.*
+
+  7. KADEME: FİZİK, MEKANİKLER VE SİLAHLAR
+     Komutlar: .physics.*, .move.*, .weapon.*, .fps.*
+
+  8. KADEME: DÜŞMANLAR VE YAPAY ZEKA
+     Komutlar: .enemy.*, .ai.*, .boss.*, .unit.*
+
+  9. KADEME: KULLANICI ARAYÜZÜ (UI) VE EKRAN ÇİZİMİ
+     Komutlar: .ui.*, .dialogue.*, .app.*, .image.*
+
+  10. KADEME: ÇALIŞMA ZAMANI, ZAMAN, AĞ VE SİSTEM
+      Komutlar: .time.*, .sleep, .network.*, .breakwall.*, .hardware.*, .bugengine.*
+
+  SIRALAMA HATASI ÖRNEĞİ (PROGRAM ERROR VERİR):
+    .gameplay.set.hp/100
+    .data.memory.secure/player_hp
+    --> HATA! '.data' komutu (Kademe 1), '.gameplay' (Kademe 2) komutundan sonra
+        yazılamaz! Program SuraCategoryOrderError fırlatır ve çöker.
+
+  DOĞRU SIRALAMA ÖRNEĞİ (BAŞARIYLA ÇALIŞIR):
+    // 1. DATA (En Üstte)
+    .data.memory.secure/player_hp
+
+    // 2. GAMEPLAY (Data'nın Altında)
+    .gameplay.set.hp/100
+    .gameplay.add.coin/50
+
+    // 3. WORLD & SURAGL
+    .suragl.init/1280/720/Oyun
+
+    // 4. MUSIC
+    .music.play.bgm/theme/true
+
+    // 5. INPUT
+    .input.bind.key/SPACE/:zipla
+
+    // 6. UI
+    .ui.show.inventory
+
+  NOT: Etiketler (:etiket veya .label/etiket) alt yordam (subroutine) blok sınırıdır.
+  Her blok kendi içinde bu kademe hiyerarşisine uymak zorundadır.
+
+
+================================================================================
+BÖLÜM 2: TÜM KOMUTLARIN KAPSAMLI ÖĞRETİCİ REHBERİ
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1. OYUN İÇİ VE KARAKTER KOMUTLARI (.gameplay.* & .quest.*)
+Karakterin canı, parası, tecrübesi, envanteri, durum etkileri ve görevleri.
+--------------------------------------------------------------------------------
+
+1. .gameplay.set.hp/<miktar>
+   Açıklama: Karakterin mevcut can puanını (HP) doğrudan belirtilen değere eşitler.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.set.hp/100
+     .gameplay.set.hp/$yeni_can
+
+2. .gameplay.set.max_hp/<miktar>
+   Açıklama: Karakterin maksimum can sınırını belirler.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.set.max_hp/250
+
+3. .gameplay.heal/<miktar>
+   Açıklama: Karakterin canını belirtilen miktar kadar artırır. Maksimum canı aşmaz.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.heal/35
+
+4. .gameplay.take.damage/<miktar>
+   Açıklama: Karakterden belirtilen miktar kadar hasar düşer. Zırh veya kalkan varsa
+             otomatik hesaplanır.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.take.damage/20
+
+5. .gameplay.add.coin/<miktar>
+   Açıklama: Karakterin cüzdanına altın/para ekler. Eksi değer verilirse para düşer.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.add.coin/150
+
+6. .gameplay.add.currency/<para_adi>/<miktar>
+   Açıklama: Özelleştirilmiş çoklu para birimlerinden birine (elmas, kristal vb.) miktar ekler.
+   Parametreler: <para_adi> (Metin), <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.add.currency/Elmas/10
+
+7. .gameplay.add.xp/<miktar>
+   Açıklama: Karaktere tecrübe puanı (XP) kazandırır. XP barı dolunca otomatik seviye atlar.
+   Parametre: <miktar> (Tamsayı)
+   Örnek:
+     .gameplay.add.xp/500
+
+8. .gameplay.add.item/<item_id>/<isim>/<tur>/<adet>
+   Açıklama: Envantere belirtilen eşyadan belirtilen miktarda ekler.
+   Parametreler: <item_id> (Metin), <isim> (Metin), <tur> (Metin: weapon/armor/potion/misc), <adet> (Tamsayı)
+   Örnek:
+     .gameplay.add.item/demir_kilic/Demir Kilic/weapon/1
+     .gameplay.add.item/saglik_iksiri/Kucuk Can Iksiri/potion/5
+
+9. .gameplay.remove.item/<item_id>/<adet>
+   Açıklama: Envanterden belirtilen miktarda eşyayı eksiltir.
+   Parametreler: <item_id> (Metin), <adet> (Tamsayı, varsayılan: 1)
+   Örnek:
+     .gameplay.remove.item/saglik_iksiri/1
+
+10. .gameplay.use.item/<item_id>
+    Açıklama: Envanterdeki eşyayı kullanır ve etkisini tetikler.
+    Parametre: <item_id> (Metin)
+    Örnek:
+      .gameplay.use.item/saglik_iksiri
+
+11. .gameplay.set.flag/<bayrak_adi>/<deger>
+    Açıklama: Oyun hafızasında bir mantıksal bayrak (flag) ayarlar.
+    Parametreler: <bayrak_adi> (Metin), <deger> (Herhangi bir değer)
+    Örnek:
+      .gameplay.set.flag/boss_yenildi/1
+      .gameplay.set.flag/kapi_kilitli/false
+
+12. .gameplay.teleport/<x>/<y>
+    Açıklama: Karakteri doğrudan belirtilen (X, Y) koordinatlarına ışınlar.
+    Parametreler: <x> (Sayı), <y> (Sayı)
+    Örnek:
+      .gameplay.teleport/450/300
+
+13. .gameplay.add.buff/<buff_adi>/<sure>
+    Açıklama: Karaktere geçici bir güçlendirme veya zayıflatma (buff/debuff) ekler.
+    Parametreler: <buff_adi> (Metin), <sure> (Saniye metni, örn: "15s")
+    Örnek:
+      .gameplay.add.buff/Hizlanma/10s
+      .gameplay.add.buff/Ates_Korumasi/30s
+
+14. .gameplay.remove.buff/<buff_adi>
+    Açıklama: Aktif bir buff'ı süresi bitmeden iptal eder.
+    Parametre: <buff_adi> (Metin)
+    Örnek:
+      .gameplay.remove.buff/Hizlanma
+
+15. .gameplay.save/<slot_adi>
+    Açıklama: Oyunun mevcut durumunu (karakter, envanter, pozisyon) belirtilen kaydetme yuvasına yazar.
+    Parametre: <slot_adi> (Metin)
+    Örnek:
+      .gameplay.save/slot_otomatik_kayit
+
+16. .gameplay.load_save/<slot_adi>
+    Açıklama: Daha önce kaydedilmiş olan oyun durumunu yükler.
+    Parametre: <slot_adi> (Metin)
+    Örnek:
+      .gameplay.load_save/slot_otomatik_kayit
+
+17. .gameplay.log/<mesaj>
+    Açıklama: Oyun içi geliştirici günlüğüne veya konsola mesaj yazdırır.
+    Parametre: <mesaj> (Metin)
+    Örnek:
+      .gameplay.log/Zindan kapisi basariyla acildi.
+
+18. .quest.start/<gorev_id>
+    Açıklama: Belirtilen görevi aktif görevler listesine alır.
+    Parametre: <gorev_id> (Metin)
+    Örnek:
+      .quest.start/goblin_magarasi
+
+19. .quest.complete/<gorev_id>
+    Açıklama: Belirtilen görevi tamamlandı olarak işaretler ve ödülünü verir.
+    Parametre: <gorev_id> (Metin)
+    Örnek:
+      .quest.complete/goblin_magarasi
+
+
+--------------------------------------------------------------------------------
+2.2. 3D DÜNYA, MODEL VE KAMERA KOMUTLARI (.surascript.3d.* & .model.*)
+Üç boyutlu sahne yönetimi, kamera açıları, ışık ve 3D modeller (.obj).
+--------------------------------------------------------------------------------
+
+1. .surascript.3d.camera.pos/<x>/<y>/<z>
+   Açıklama: 3D kameranın dünyadaki koordinatlarını belirler.
+   Parametreler: <x> (Sayı), <y> (Sayı), <z> (Sayı)
+   Örnek:
+     .surascript.3d.camera.pos/0/5/-12
+
+2. .surascript.3d.camera.look/<hedef>
+   Açıklama: Kameranın bakış yönünü belirli bir nesneye veya noktaya odaklar.
+   Parametre: <hedef> (Metin: nesne adı)
+   Örnek:
+     .surascript.3d.camera.look/oyuncu_modeli
+
+3. .surascript.3d.spawn.cube/<isim>/<x>/<y>/<z>/<boyut>/<renk>
+   Açıklama: 3D sahnede belirtilen koordinatlarda renkli bir küp nesnesi oluşturur.
+   Parametreler: <isim>, <x>, <y>, <z>, <boyut>, <renk>
+   Örnek:
+     .surascript.3d.spawn.cube/kutu1/0/0/0/2/#3498db
+
+4. .surascript.3d.spawn.model/<isim>/<obj_yolu>/<x>/<y>/<z>/<olcek>
+   Açıklama: Gerçek bir .OBJ 3D model dosyasını sahneye yükler ve yerleştirir.
+   Parametreler: <isim>, <obj_yolu>, <x>, <y>, <z>, <olcek>
+   Örnek:
+     .surascript.3d.spawn.model/ejderha/assets/models/dragon.obj/10/0/5/1.5
+
+5. .surascript.3d.light.sun/<x>/<y>/<z>/<isik_siddeti>
+   Açıklama: Sahneye yönsel güneş ışığı ekler ve açısını ayarlar.
+   Parametreler: <x>, <y>, <z>, <isik_siddeti>
+   Örnek:
+     .surascript.3d.light.sun/1.0/-1.0/0.5/3.0
+
+6. .surascript.3d.move/<nesne>/<ileri>/<yana>/<yukari>
+   Açıklama: 3D nesneyi eksenlerde yerel doğrultusunda hareket ettirir.
+   Parametreler: <nesne>, <ileri>, <yana>, <yukari>
+   Örnek:
+     .surascript.3d.move/kutu1/5/0/0
+
+7. .surascript.3d.rotate/<nesne>/<yaw>/<pitch>
+   Açıklama: 3D nesneyi yatay (yaw) ve dikey (pitch) açılarda döndürür.
+   Parametreler: <nesne>, <yaw>, <pitch>
+   Örnek:
+     .surascript.3d.rotate/kutu1/45/0
+
+8. .surascript.3d.physics.gravity/<nesne>/<aktif_mi>
+   Açıklama: 3D nesneye yerçekimi fiziği uygular veya kapatır.
+   Parametreler: <nesne>, <aktif_mi> (true/false)
+   Örnek:
+     .surascript.3d.physics.gravity/kutu1/true
+
+9. .model.import/<model_id>/<dosya_yolu>
+   Açıklama: Bir 3D modeli hafızaya önbelleğe alır.
+   Parametreler: <model_id>, <dosya_yolu>
+   Örnek:
+     .model.import/karakter_mesh/assets/models/hero.obj
+
+10. .model.spawn/<model_id>/<x>/<y>/<z>
+    Açıklama: Önbelleğe alınmış modeli sahnede instantiate eder (oluşturur).
+    Parametreler: <model_id>, <x>, <y>, <z>
+    Örnek:
+      .model.spawn/karakter_mesh/0/0/0
+
+11. .model.scale/<model_id>/<sx>/<sy>/<sz>
+    Açıklama: Modelin boyutlarını X, Y, Z eksenlerinde ölçeklendirir.
+    Parametreler: <model_id>, <sx>, <sy>, <sz>
+    Örnek:
+      .model.scale/karakter_mesh/1.2/1.2/1.2
+
+12. .model.position/<model_id>/<x>/<y>/<z>
+    Açıklama: Modelin konumunu doğrudan günceller.
+    Parametreler: <model_id>, <x>, <y>, <z>
+    Örnek:
+      .model.position/karakter_mesh/15/2/-5
+
+13. .model.set.color/<model_id>/<renk_hex>
+    Açıklama: Modelin yüzey temel rengini (albedo tint) ayarlar.
+    Parametreler: <model_id>, <renk_hex>
+    Örnek:
+      .model.set.color/karakter_mesh/#e74c3c
+
+14. .model.set.material/<model_id>/<materyal_id>
+    Açıklama: Modele önceden tanımlanmış bir PBR materyal atar.
+    Parametreler: <model_id>, <materyal_id>
+    Örnek:
+      .model.set.material/karakter_mesh/krom_metal
+
+15. .model.anim.play/<model_id>/<anim_adi>/<dongu>
+    Açıklama: Modelin iskelet animasyonunu oynatır.
+    Parametreler: <model_id>, <anim_adi>, <dongu> (true/false)
+    Örnek:
+      .model.anim.play/karakter_mesh/run/true
+
+16. .model.anim.stop/<model_id>
+    Açıklama: Oynatılan iskelet animasyonunu durdurur.
+    Parametre: <model_id>
+    Örnek:
+      .model.anim.stop/karakter_mesh
+
+17. .model.anim.speed/<model_id>/<hiz_carpani>
+    Açıklama: Animasyonun oynatma hızını çarpar (0.5x, 1.0x, 2.0x vb.).
+    Parametreler: <model_id>, <hiz_carpani>
+    Örnek:
+      .model.anim.speed/karakter_mesh/1.5
+
+18. .model.anim.crossfade/<model_id>/<yeni_anim>/<gecis_suresi>
+    Açıklama: İki animasyon arasında yumuşak geçiş (blend/crossfade) sağlar.
+    Parametreler: <model_id>, <yeni_anim>, <gecis_suresi> (saniye)
+    Örnek:
+      .model.anim.crossfade/karakter_mesh/attack/0.25
+
+19. .model.texture.set/<model_id>/<doku_yolu>
+    Açıklama: Modelin kaplama (texture) resmini değiştirir.
+    Parametreler: <model_id>, <doku_yolu>
+    Örnek:
+      .model.texture.set/karakter_mesh/assets/textures/hero_gold.png
+
+20. .model.destroy/<model_id>
+    Açıklama: Modeli sahneden tamamen siler ve belleği serbest bırakır.
+    Parametre: <model_id>
+    Örnek:
+      .model.destroy/karakter_mesh
+
+
+--------------------------------------------------------------------------------
+2.3. SURAGL YENİ NESİL GRAFİK VE SHADING MOTORU (.suragl.*)
+Işın izleme (Ray-tracing), PBR gölgelendirici, SSAO, Godrays, Bloom ve Post-FX.
+--------------------------------------------------------------------------------
+
+1. .suragl.init/<genislik>/<yukseklik>/<baslik>
+   Açıklama: SuraGL 3D donanım hızlandırmalı grafik penceresini başlatır.
+   Parametreler: <genislik>, <yukseklik>, <baslik>
+   Örnek:
+     .suragl.init/1280/720/SuraGL 3D Proje
+
+2. .suragl.set.scene_mode/<mod>
+   Açıklama: Görsel render stilini değiştirir.
+   Seçenekler: pbr, cyberpunk, retro_crt, lowpoly, ascii, cel_shading
+   Örnek:
+     .suragl.set.scene_mode/pbr
+     .suragl.set.scene_mode/cyberpunk
+
+3. .suragl.set.skybox/<gokyuzu_adi>
+   Açıklama: 3D sahnenin arka plan gökyüzü (Skybox/HDRI) küresini ayarlar.
+   Seçenekler: day, night, sunset, scifi, void, overcast
+   Örnek:
+     .suragl.set.skybox/sunset
+
+4. .suragl.material.pbr/<materyal_id>/<roughness>/<metallic>/<albedo_hex>
+   Açıklama: Fiziksel tabanlı (PBR) gerçekçi materyal oluşturur.
+   Parametreler: <materyal_id>, <roughness: 0.0-1.0>, <metallic: 0.0-1.0>, <albedo_hex>
+   Örnek:
+     .suragl.material.pbr/parlak_altin/0.2/0.95/#ffd700
+     .suragl.material.pbr/mat_tas/0.85/0.05/#7f8c8d
+
+5. .suragl.material.emission/<nesne_adi>/<renk_hex>/<isima_siddeti>
+   Açıklama: Nesneye kendiliğinden parlayan neon (emissive) ışık özelliği kazandırır.
+   Parametreler: <nesne_adi>, <renk_hex>, <isima_siddeti>
+   Örnek:
+     .suragl.material.emission/lazer_kilici/#00e5ff/5.0
+
+6. .suragl.material.tessellation/<nesne_adi>/<seviye>
+   Açıklama: Nesnenin poligon yoğunluğunu donanımsal mozaikleme ile artırır.
+   Parametreler: <nesne_adi>, <seviye: 1-8>
+   Örnek:
+     .suragl.material.tessellation/arazi_zemin/4
+
+7. .suragl.add.light/<isik_id>/<x>/<y>/<z>/<r>/<g>/<b>/<siddet>/<yaricap>
+   Açıklama: Sahneye dinamik noktasal ışık (point light) ekler.
+   Parametreler: <isik_id>, <x>, <y>, <z>, <r>, <g>, <b>, <siddet>, <yaricap>
+   Örnek:
+     .suragl.add.light/mesale1/10/3/5/1.0/0.6/0.2/4.0/15.0
+
+8. .suragl.light.set.color/<isik_id>/<r>/<g>/<b>
+   Açıklama: Mevcut bir ışığın RGB renk değerlerini günceller.
+   Parametreler: <isik_id>, <r>, <g>, <b> (0.0 - 1.0 arası)
+   Örnek:
+     .suragl.light.set.color/mesale1/0.2/0.8/1.0
+
+9. .suragl.set.bloom/<esik>/<yogunluk>/<yaricap>
+   Açıklama: Parlak alanların etrafında ışık yayılması (Glow/Bloom) filtresi açar.
+   Parametreler: <esik>, <yogunluk>, <yaricap>
+   Örnek:
+     .suragl.set.bloom/0.8/1.5/4.0
+
+10. .suragl.set.ssao/<ornek_sayisi>/<yaricap>/<guc>
+    Açıklama: Ekran uzayında ortam örtmesi (Screen-Space Ambient Occlusion) ile derinlik gölgeleri ekler.
+    Parametreler: <ornek_sayisi>, <yaricap>, <guc>
+    Örnek:
+      .suragl.set.ssao/16/0.5/2.0
+
+11. .suragl.set.godrays/<yogunluk>/<bozulma>
+    Açıklama: Güneş ışık huzmeleri ve atmosferik parıltı (Godrays) efektini açar.
+    Parametreler: <yogunluk>, <bozulma>
+    Örnek:
+      .suragl.set.godrays/1.2/0.4
+
+12. .suragl.set.fog/<yogunluk>/<baslangic>/<bitis>/<renk_hex>
+    Açıklama: Sahneye mesafe tabanlı atmosferik sis ekler.
+    Parametreler: <yogunluk>, <baslangic_mesafe>, <bitis_mesafe>, <renk_hex>
+    Örnek:
+      .suragl.set.fog/0.03/10/80/#34495e
+
+13. .suragl.volumetric.fog/<yogunluk>/<sacilma>/<yukseklik>
+    Açıklama: Işığı kıran gerçek hacimsel (volumetric) 3D sis simülasyonu uygular.
+    Parametreler: <yogunluk>, <sacilma>, <yukseklik>
+    Örnek:
+      .suragl.volumetric.fog/0.5/0.8/12.0
+
+14. .suragl.volumetric.light/<isik_id>/<yogunluk>/<adim_sayisi>
+    Açıklama: Belirtilen ışık kaynağına hacimsel ışık demeti efekti ekler.
+    Parametreler: <isik_id>, <yogunluk>, <adim_sayisi>
+    Örnek:
+      .suragl.volumetric.light/mesale1/1.0/32
+
+15. .suragl.ssr.enable/<adim_sayisi>/<maks_mesafe>
+    Açıklama: Islak veya parlak yüzeylerde gerçek zamanlı ekran yansıması (Screen-Space Reflections) açar.
+    Parametreler: <adim_sayisi>, <maks_mesafe>
+    Örnek:
+      .suragl.ssr.enable/64/50.0
+
+16. .suragl.gi.enable/<sektirme_sayisi>/<kalite>
+    Açıklama: Gerçek zamanlı dolaylı küresel ışıklandırma (Global Illumination) açar.
+    Parametreler: <sektirme_sayisi>, <kalite: low|medium|high>
+    Örnek:
+      .suragl.gi.enable/2/high
+
+17. .suragl.shadow.softness/<yumusaklik>
+    Açıklama: Gölge kenarlarının yumuşaklık derecesini (PCSS filtresi) belirler.
+    Parametre: <yumusaklik: 0.0 - 5.0>
+    Örnek:
+      .suragl.shadow.softness/2.5
+
+18. .suragl.post.vhs_glitch/<yogunluk>/<cizgi_hizi>
+    Açıklama: 90'lar VHS kaset bozulması, RGB ayrışması ve scanline efekti uygular.
+    Parametreler: <yogunluk>, <cizgi_hizi>
+    Örnek:
+      .suragl.post.vhs_glitch/0.4/1.2
+
+19. .suragl.post.lens_flare/<parlama_boyutu>
+    Açıklama: Kameranın lense doğrudan ışık geldiğinde oluşan mercek parlamasını yönetir.
+    Parametre: <parlama_boyutu>
+    Örnek:
+      .suragl.post.lens_flare/1.0
+
+20. .suragl.post.depth_of_field/<odak_mesafesi>/<fluluk>
+    Açıklama: Sinematik alan derinliği (Bokeh / DoF) uygular.
+    Parametreler: <odak_mesafesi>, <fluluk>
+    Örnek:
+      .suragl.post.depth_of_field/15.0/0.8
+
+21. .suragl.set.lut/<lut_profili>
+    Açıklama: Sinematik renk derecelendirme profili (Color LUT) uygular.
+    Seçenekler: cinematic_teal_orange, horror_cold, retro_warm, noir_bw
+    Örnek:
+      .suragl.set.lut/cinematic_teal_orange
+
+22. .suragl.fluid.blood_pool/<x>/<y>/<z>/<yayilma_hizi>/<kuruma_suresi>
+    Açıklama: Yerde fiziksel olarak yayılan ve kuruyan sıvı/kan efekti oluşturur.
+    Parametreler: <x>, <y>, <z>, <yayilma_hizi>, <kuruma_suresi>
+    Örnek:
+      .suragl.fluid.blood_pool/5/0/2/1.2/45.0
+
+23. .suragl.shader.ascii_mode/<karakter_seti>/<font_boyutu>
+    Açıklama: Tüm 3D sahneyi gerçek zamanlı dinamik ASCII piksel sanatına dönüştürür.
+    Parametreler: <karakter_seti>, <font_boyutu>
+    Örnek:
+      .suragl.shader.ascii_mode/@%#*+=-:. /12
+
+24. .suragl.shader.inject/<glsl_kodu>
+    Açıklama: SuraGL render ardışık düzenine özel GLSL piksel gölgelendirici enjekte eder.
+    Parametre: <glsl_kodu>
+    Örnek:
+      .suragl.shader.inject/fragColor.rgb *= vec3(1.2, 0.9, 0.8);
+
+25. .suragl.set.render_scale/<olcek>
+    Açıklama: Dahili çözünürlük ölçeğini değiştirir (Performans için 0.75, Supersampling için 1.5).
+    Parametre: <olcek: 0.5 - 2.0>
+    Örnek:
+      .suragl.set.render_scale/1.0
+
+26. .suragl.set.quality/<kalite>
+    Açıklama: Tüm grafik ayarlarını tek seferde hazır profile göre optimize eder.
+    Seçenekler: low, medium, high, ultra
+    Örnek:
+      .suragl.set.quality/high
+
+27. .suragl.render_frame
+    Açıklama: Tek bir SuraGL karesi çizer ve ekrana basar.
+    Örnek:
+      .suragl.render_frame
+
+28. .suragl.run_loop/<fps>
+    Açıklama: SuraGL ana döngüsünü belirtilen hedef kare hızında başlatır.
+    Parametre: <fps: varsayılan 60>
+    Örnek:
+      .suragl.run_loop/60
+
+
+--------------------------------------------------------------------------------
+2.4. 2D MOTOR, PİKSEL VE EKRAN KOMUTLARI (.engine2d.* & .surascriptengine.*)
+Klasik 2D render, karo haritalar (tilemap), ekran temizleme ve kamera takibi.
+--------------------------------------------------------------------------------
+
+1. .engine2d.init_screen/<genislik>/<yukseklik>
+   Açıklama: 2D oyun ekranını piksel veya metin çözünürlüğünde başlatır.
+   Parametreler: <genislik>, <yukseklik>
+   Örnek:
+     .engine2d.init_screen/80/24
+
+2. .engine2d.clear_screen
+   Açıklama: 2D çizim tamponunu temizler.
+   Örnek:
+     .engine2d.clear_screen
+
+3. .engine2d.render
+   Açıklama: Tampondaki 2D pikselleri ve karakterleri ekrana basar.
+   Örnek:
+     .engine2d.render
+
+4. .engine2d.set_camera/<x>/<y>
+   Açıklama: 2D kamerayı harita üzerindeki (X, Y) koordinatına ortalar.
+   Parametreler: <x>, <y>
+   Örnek:
+     .engine2d.set_camera/120/80
+
+5. .engine2d.spawn_tile/<x>/<y>/<karakter>/<renk>
+   Açıklama: Belirtilen koordinata statik bir zemin veya engel karosu yerleştirir.
+   Parametreler: <x>, <y>, <karakter>, <renk>
+   Örnek:
+     .engine2d.spawn_tile/10/5/#/green
+
+6. .surascriptengine.spawn.moveable.player2d/<x>/<y>/<sprite_id>
+   Açıklama: Klavyeyle hareket ettirilebilir 2D oyuncu birimi oluşturur.
+   Parametreler: <x>, <y>, <sprite_id>
+   Örnek:
+     .surascriptengine.spawn.moveable.player2d/40/12/kahraman_sprite
+
+7. .surascriptengine.spawn.particle/<x>/<y>/<tur>/<adet>/<omur>
+   Açıklama: Belirtilen noktada 2D partikül patlaması oluşturur.
+   Parametreler: <x>, <y>, <tur: fire|smoke|spark|blood>, <adet>, <omur>
+   Örnek:
+     .surascriptengine.spawn.particle/40/12/spark/25/1.5
+
+8. .surascriptengine.set.timescale/<carpan>
+   Açıklama: 2D fizik ve hareket hız çarpanını belirler.
+   Parametre: <carpan> (1.0 = normal)
+   Örnek:
+     .surascriptengine.set.timescale/0.5
+
+9. .surascriptengine.reload.screen
+   Açıklama: 2D ekran boyutunu ve arabelleğini sıfırlayıp yeniden yükler.
+   Örnek:
+     .surascriptengine.reload.screen
+
+10. .camera.shake/<siddet>/<sure>
+    Açıklama: Kamerayı sarsarak patlama veya darbe hissi verir.
+    Parametreler: <siddet>, <sure_saniye>
+    Örnek:
+      .camera.shake/8.0/0.4
+
+11. .camera.zoom/<carpan>/<gecis_hizi>
+    Açıklama: Kameranın yakınlaştırma oranını dinamik olarak değiştirir.
+    Parametreler: <carpan>, <gecis_hizi>
+    Örnek:
+      .camera.zoom/1.5/0.3
+
+12. .camera.focus/<hedef_id>
+    Açıklama: Kamerayı belirtilen nesneye veya karaktere kilitler.
+    Parametre: <hedef_id>
+    Örnek:
+      .camera.focus/oyuncu_1
+
+
+--------------------------------------------------------------------------------
+2.5. VARLIK (ASSET) VE GÖRSEL YÖNETİMİ (.assets.* & .image.*)
+Sprite tanımlama, animasyon şablonları, harita yükleme ve arayüz çizimi.
+--------------------------------------------------------------------------------
+
+1. .assets.register.sprite/<ad>/<dosya_yolu>/<renk>
+   Açıklama: Bir sprite görselini sisteme kaydeder.
+   Parametreler: <ad>, <dosya_yolu>, <renk>
+   Örnek:
+     .assets.register.sprite/kahraman/assets/sprites/hero.png/white
+
+2. .assets.register.animation/<ad>/<kareler_json>/<fps_ticks>/<renk>
+   Açıklama: Çok kareli 2D sprite animasyonunu kaydeder.
+   Parametreler: <ad>, <kareler_json>, <fps_ticks>, <renk>
+   Örnek:
+     .assets.register.animation/yurume/["frame1","frame2","frame3"]/8/white
+
+3. .assets.create.map/<harita_adi>/<genislik>/<yukseklik>
+   Açıklama: Boş bir harita matrisi oluşturur.
+   Parametreler: <harita_adi>, <genislik>, <yukseklik>
+   Örnek:
+     .assets.create.map/zindan_kat1/60/30
+
+4. .assets.register.map/<ad>/<harita_metni>
+   Açıklama: Çok satırlı metin tabanlı harita şablonunu kaydeder.
+   Parametreler: <ad>, <harita_metni>
+   Örnek:
+     .assets.register.map/oda1/################\n#..............#\n################
+
+5. .assets.load.map/<harita_adi>
+   Açıklama: Kaydedilmiş haritayı aktif sahneye yükler.
+   Parametre: <harita_adi>
+   Örnek:
+     .assets.load.map/zindan_kat1
+
+6. .image.play.anim/<anim_adi>/<x>/<y>/<dongu>
+   Açıklama: Belirtilen koordinatta 2D animasyon oynatır.
+   Parametreler: <anim_adi>, <x>, <y>, <dongu: true/false>
+   Örnek:
+     .image.play.anim/yurume/20/15/true
+
+7. .image.draw.text/<x>/<y>/<metin>/<renk>
+   Açıklama: Ekrana belirli koordinatta renkli yazı çizer.
+   Parametreler: <x>, <y>, <metin>, <renk>
+   Örnek:
+     .image.draw.text/5/2/SKOR: 1500/yellow
+
+8. .image.draw.box/<x>/<y>/<genislik>/<yukseklik>/<dolgu_karakteri>/<renk>
+   Açıklama: Belirtilen koordinat ve boyutta çerçeveli kutu çizer.
+   Parametreler: <x>, <y>, <genislik>, <yukseklik>, <dolgu_karakteri>, <renk>
+   Örnek:
+     .image.draw.box/10/5/30/10/ /cyan
+
+9. .image.draw.bar/<x>/<y>/<mevcut>/<maks>/<genislik>/<dolu_renk>/<bos_renk>
+   Açıklama: Can, mana veya yükleme ilerleme çubuğu çizer.
+   Parametreler: <x>, <y>, <mevcut>, <maks>, <genislik>, <dolu_renk>, <bos_renk>
+   Örnek:
+     .image.draw.bar/2/1/75/100/20/green/red
+
+10. .image.set.scale/<nesne_adi>/<olcek>
+    Açıklama: Görselin ölçeğini çarpar.
+    Parametreler: <nesne_adi>, <olcek>
+    Örnek:
+      .image.set.scale/logo/1.5
+
+11. .image.set.opacity/<nesne_adi>/<saydamlik>
+    Açıklama: Görselin saydamlık derecesini ayarlar.
+    Parametreler: <nesne_adi>, <saydamlik: 0.0 - 1.0>
+    Örnek:
+      .image.set.opacity/hayalet/0.6
+
+
+--------------------------------------------------------------------------------
+2.6. SES VE 3D SPATIAL SES (.audio.* & .music.*)
+Ses efektleri (SFX), arka plan müziği (BGM) ve 3 boyutlu konumsal ses.
+--------------------------------------------------------------------------------
+
+1. .music.play.sfx/<ses_adi>/<ses_seviyesi>
+   Açıklama: Anlık ses efekti çalar.
+   Parametreler: <ses_adi>, <ses_seviyesi: 0-100>
+   Örnek:
+     .music.play.sfx/sword_slash/85
+
+2. .music.play.bgm/<muzik_adi>/<dongu_mu>
+   Açıklama: Arka plan müziği başlatır.
+   Parametreler: <muzik_adi>, <dongu_mu: true/false>
+   Örnek:
+     .music.play.bgm/epic_battle/true
+
+3. .music.stop.bgm
+   Açıklama: Çalmakta olan arka plan müziğini durdurur.
+   Örnek:
+     .music.stop.bgm
+
+4. .music.fade.bgm/<hedef_seviye>/<sure_saniye>
+   Açıklama: Müziği yavaşça kısar veya açar (Fade in / Fade out).
+   Parametreler: <hedef_seviye: 0-100>, <sure_saniye>
+   Örnek:
+     .music.fade.bgm/0/3.0
+
+5. .music.set.volume/<seviye>
+   Açıklama: Genel müzik ses seviyesini ayarlar.
+   Parametre: <seviye: 0-100>
+   Örnek:
+     .music.set.volume/70
+
+6. .audio.play.3dsfx/<ses_adi>/<x>/<y>/<z>/<maks_mesafe>
+   Açıklama: 3D uzayda konumsal (Spatial) ses çalar. Karakter yaklaştıkça artar.
+   Parametreler: <ses_adi>, <x>, <y>, <z>, <maks_mesafe>
+   Örnek:
+     .audio.play.3dsfx/waterfall/15/0/20/35.0
+
+7. .audio.birds/<dongu_mu>
+   Açıklama: Doğa/kuş sesleri atmosferini başlatır.
+   Parametre: <dongu_mu: true/false>
+   Örnek:
+     .audio.birds/true
+
+8. .music.beep/<frekans>/<sure_ms>
+   Açıklama: Donanımsal retro bip sesi üretir.
+   Parametreler: <frekans_hz>, <sure_ms>
+   Örnek:
+     .music.beep/440/200
+
+
+--------------------------------------------------------------------------------
+2.7. DÜŞMAN VE YAPAY ZEKA KOMUTLARI (.enemy.*, .ai.*, .boss.*, .unit.*)
+A* yol bulma, devriye yolları, görüş alanı (FOV), boss savaşları ve takım birimleri.
+--------------------------------------------------------------------------------
+
+1. .enemy.spawn/<tur>/<x>/<y>/<can>/<hiz>/<saldiri_gucu>
+   Açıklama: Belirtilen niteliklerde yeni bir düşman oluşturur.
+   Parametreler: <tur>, <x>, <y>, <can>, <hiz>, <saldiri_gucu>
+   Örnek:
+     .enemy.spawn/ork_savascisi/50/20/120/3/15
+
+2. .enemy.set.fov/<dusman_id>/<gorus_acisi>/<gorus_mesafesi>
+   Açıklama: Düşmanın görüş konisini ayarlar (Gizlilik oyunları için).
+   Parametreler: <dusman_id>, <gorus_acisi_derece>, <gorus_mesafesi>
+   Örnek:
+     .enemy.set.fov/ork_1/75/18.0
+
+3. .enemy.set.patrol/<dusman_id>/<x1>/<y1>/<x2>/<y2>
+   Açıklama: Düşmana iki koordinat arasında devriye gezme emri verir.
+   Parametreler: <dusman_id>, <x1>, <y1>, <x2>, <y2>
+   Örnek:
+     .enemy.set.patrol/ork_1/20/10/40/10
+
+4. .enemy.set.aggro/<dusman_id>/<hedef_id>
+   Açıklama: Düşmanın öfkesini (aggro) doğrudan belirtilen hedefe odaklar.
+   Parametreler: <dusman_id>, <hedef_id>
+   Örnek:
+     .enemy.set.aggro/ork_1/player
+
+5. .enemy.remove/<dusman_id>
+   Açıklama: Düşmanı oyundan kaldırır.
+   Parametre: <dusman_id>
+   Örnek:
+     .enemy.remove/ork_1
+
+6. .ai.set.navmesh/<izgara_genisligi>/<izgara_yuksekligi>
+   Açıklama: A* yol bulma sistemi için navigasyon ızgarası (NavMesh) oluşturur.
+   Parametreler: <izgara_genisligi>, <izgara_yuksekligi>
+   Örnek:
+     .ai.set.navmesh/100/100
+
+7. .ai.move_to/<ajan_id>/<hedef_x>/<hedef_y>
+   Açıklama: Yapay zeka ajanını engellerin etrafından dolandırarak hedefe yürütür.
+   Parametreler: <ajan_id>, <hedef_x>, <hedef_y>
+   Örnek:
+     .ai.move_to/yoldas_elf/35/60
+
+8. .ai.status/<hedef_degisken>
+   Açıklama: Yapay zeka motorunun sağlayıcı ve aktiflik durumunu değişkene kaydeder.
+   Parametreler: <hedef_degisken>
+   Örnek:
+     .ai.status/ai_durum
+
+9. .ai.npc.set_personality/<npc_id>/<kisilik_metni>
+   Açıklama: NPC için sistem talimatı / kişilik profili belirler.
+   Parametreler: <npc_id>, <kisilik_metni>
+   Örnek:
+     .ai.npc.set_personality/asistan/"Sen SuraScript oyun motorunun bilge asistanısın."
+
+10. .ai.npc.say/<npc_id>/<mesaj>/<hedef_degisken>
+    Açıklama: NPC'ye mesaj gönderir ve hafızalı Türkçe yanıtını değişkene yazar.
+    Parametreler: <npc_id>, <mesaj>, <hedef_degisken>
+    Örnek:
+      .ai.npc.say/asistan/"Bana bir kılıç dövebilir misin?"/yanit
+
+11. .ai.chatbot
+    Açıklama: Konsolda canlı, çok turlu ve rol değiştirmeli Yapay Zeka Chatbot oturumu başlatır.
+    Parametreler: Opsiyonel <kisilik>, <npc_adi>
+    Örnek:
+      .ai.chatbot
+
+12. .system.input/<prompt_metni>/<hedef_degisken>
+    Açıklama: Konsoldan kullanıcı girdisi okur ve değişkene atar.
+    Parametreler: <prompt_metni>, <hedef_degisken>
+    Örnek:
+      .system.input/"Adınızı yazın: "/oyuncu_adi
+
+13. .boss.spawn/<boss_id>/<tur>/<x>/<y>/<can>/<faz_sayisi>
+   Açıklama: Çok fazlı (multi-phase) boss canavarı başlatır.
+   Parametreler: <boss_id>, <tur>, <x>, <y>, <can>, <faz_sayisi>
+   Örnek:
+     .boss.spawn/karanlik_lord/demon_lord/50/50/2500/3
+
+14. .unit.spawn/<birim_turu>/<x>/<y>/<takim>
+   Açıklama: Strateji oyunları için müttefik veya düşman birim üretir.
+   Parametreler: <birim_turu>, <x>, <y>, <takim: player|enemy|neutral>
+   Örnek:
+     .unit.spawn/okcu/25/15/player
+
+15. .unit.set.behavior/<birim_id>/<davranis_modu>
+    Açıklama: Birimin yapay zeka davranış modunu belirler.
+    Seçenekler: aggressive, defensive, follow_leader, guard
+    Örnek:
+      .unit.set.behavior/okcu_1/defensive
+
+
+--------------------------------------------------------------------------------
+2.8. GİRDİ VE KLAVYE-KONTROL SİSTEMİ (.input.*)
+Tuş atamaları, fare, oyun kolu (gamepad) ve soru-cevap diyalogları.
+--------------------------------------------------------------------------------
+
+1. .input.bind.key/<tus>/<hedef_etiket>
+   Açıklama: Klavyedeki bir tuşa basıldığında belirli bir etikete zıplar.
+   Parametreler: <tus>, <hedef_etiket>
+   Örnek:
+     .input.bind.key/SPACE/:zipla
+     .input.bind.key/E/:etkilesim
+     .input.bind.key/I/:envanter_ac
+
+2. .input.bind.mouse/<buton>/<hedef_etiket>
+   Açıklama: Fare butonuna basıldığında etiketi tetikler.
+   Parametreler: <buton: left|right|middle>, <hedef_etiket>
+   Örnek:
+     .input.bind.mouse/left/:ates_et
+     .input.bind.mouse/right/:durbun_ac
+
+3. .input.bind.gamepad/<buton>/<hedef_etiket>
+   Açıklama: Gamepad butonunu (A, B, X, Y, RB, LB) etikete bağlar.
+   Parametreler: <buton>, <hedef_etiket>
+   Örnek:
+     .input.bind.gamepad/A/:zipla
+     .input.bind.gamepad/X/:saldir
+
+4. .input.clear.keys
+   Açıklama: Önceden atanmış tüm tuş bağlamalarını sıfırlar.
+   Örnek:
+     .input.clear.keys
+
+5. .input.question/<soru_id>/<soru_metni>
+   Açıklama: Ekrana oyuncudan yanıt bekleyen bir soru kartı çıkarır.
+   Parametreler: <soru_id>, <soru_metni>
+   Örnek:
+     .input.question/kapi_secim/Zindana hangi kapidan gireceksiniz?
+
+6. .input.answer/<cevap_id>/<soru_id>/<cevap_metni>/<hedef_etiket>
+   Açıklama: Soruya bir seçenek ekler ve tıklandığında gidilecek etiketi belirtir.
+   Parametreler: <cevap_id>, <soru_id>, <cevap_metni>, <hedef_etiket>
+   Örnek:
+     .input.answer/c1/kapi_secim/Demir Kapi/:demir_kapi_rotasi
+     .input.answer/c2/kapi_secim/Gizli Tunel/:tunel_rotasi
+
+
+--------------------------------------------------------------------------------
+2.9. MOBİL VE DOKUNMATİK KONTROLLER (.mobile.*)
+Sanal D-Pad, joystick, dokunmatik düğmeler, yönlendirme ve haptik titreşim.
+--------------------------------------------------------------------------------
+
+1. .mobile.controls.enable/<aktif_mi>
+   Açıklama: Ekranda sanal dokunmatik mobil kontrolleri gösterir veya gizler.
+   Parametre: <aktif_mi: true/false>
+   Örnek:
+     .mobile.controls.enable/true
+
+2. .mobile.controls.layout/<mod>
+   Açıklama: Mobil kontrol şablonunu oyun türüne göre seçer.
+   Seçenekler: dpad_actions, dual_stick, platformer, simple_tap
+   Örnek:
+     .mobile.controls.layout/dpad_actions
+     .mobile.controls.layout/dual_stick
+
+3. .mobile.controls.opacity/<saydamlik>
+   Açıklama: Sanal düğmelerin şeffaflık seviyesini ayarlar.
+   Parametre: <saydamlik: 0.1 - 1.0>
+   Örnek:
+     .mobile.controls.opacity/0.75
+
+4. .mobile.orientation/<yon>
+   Açıklama: Ekran yönünü kilitler veya serbest bırakır.
+   Seçenekler: landscape, portrait, auto
+   Örnek:
+     .mobile.orientation/landscape
+
+5. .mobile.vibrate/<sure_ms>
+   Açıklama: Mobil cihazda haptik titreşim motorunu çalıştırır.
+   Parametre: <sure_ms> (Milisaniye)
+   Örnek:
+     .mobile.vibrate/60
+     .mobile.vibrate/200
+
+6. .mobile.touch.simulate/<x>/<y>/<aksiyon>
+   Açıklama: Ekranda dokunma hareketini simüle eder (Test Engine & Botlar için).
+   Parametreler: <x>, <y>, <aksiyon: down|up|move>
+   Örnek:
+     .mobile.touch.simulate/150/400/down
+
+
+--------------------------------------------------------------------------------
+2.10. FİZİK, ÇARPIŞMA VE HAREKET (.physics.* & .move.*)
+Hitbox sınırları, çarpışma algılama, geri tepme kuvveti, ragdoll ve akrobatik hareketler.
+--------------------------------------------------------------------------------
+
+1. .physics.hitbox.box/<nesne_id>/<genislik>/<yukseklik>
+   Açıklama: Nesneye dikdörtgen çarpışma kutusu (AABB Hitbox) atar.
+   Parametreler: <nesne_id>, <genislik>, <yukseklik>
+   Örnek:
+     .physics.hitbox.box/player/32/64
+
+2. .physics.hitbox.circle/<nesne_id>/<yaricap>
+   Açıklama: Nesneye dairesel çarpışma alanı (Radius Hitbox) atar.
+   Parametreler: <nesne_id>, <yaricap>
+   Örnek:
+     .physics.hitbox.circle/ates_topu/16
+
+3. .physics.enable.collision/<nesne1>/<nesne2>
+   Açıklama: İki nesne grubu arasında fiziksel katı çarpışmayı (solid body) etkinleştirir.
+   Parametreler: <nesne1>, <nesne2>
+   Örnek:
+     .physics.enable.collision/player/duvarlar
+
+4. .physics.on_hit/<nesne1>/<nesne2>/<hedef_etiket>
+   Açıklama: İki nesne birbirine değdiği anda belirli bir etiketi tetikler.
+   Parametreler: <nesne1>, <nesne2>, <hedef_etiket>
+   Örnek:
+     .physics.on_hit/mermi/dusman/:dusman_vuruldu
+
+5. .physics.push/<nesne_id>/<kuvvet_x>/<kuvvet_y>/<siddet>
+   Açıklama: Nesneye anlık darbe itme kuvveti (Impulse force) uygular.
+   Parametreler: <nesne_id>, <kuvvet_x>, <kuvvet_y>, <siddet>
+   Örnek:
+     .physics.push/dusman_1/-1/0/75.0
+
+6. .physics.set.gravity/<yercekimi_degeri>
+   Açıklama: Dünyanın yerçekimi ivmesini ayarlar (9.8 standart, 2.0 uzay/ay).
+   Parametre: <yercekimi_degeri>
+   Örnek:
+     .physics.set.gravity/9.8
+
+7. .physics.set.mass/<nesne_id>/<kutle>
+   Açıklama: Nesnenin kütlesini ayarlar. Kütlesi büyük olan nesneler daha zor itilir.
+   Parametreler: <nesne_id>, <kutle>
+   Örnek:
+     .physics.set.mass/demir_sandik/150
+
+8. .physics.set.jump_force/<nesne_id>/<ziplama_gucu>
+   Açıklama: Karakterin yukarı sıçrama kuvvetini ayarlar.
+   Parametreler: <nesne_id>, <ziplama_gucu>
+   Örnek:
+     .physics.set.jump_force/player/14.0
+
+9. .physics.ragdoll/<nesne_id>
+   Açıklama: Karakter öldüğünde kemik fiziğini serbest bırakıp ragdoll yapar.
+   Parametre: <nesne_id>
+   Örnek:
+     .physics.ragdoll/dusman_1
+
+10. .move.dash/<mesafe>/<yon>
+    Açıklama: Karakteri aniden ileri veya belirtilen yöne doğru atlatır (Dash).
+    Parametreler: <mesafe>, <yon: forward|backward|left|right>
+    Örnek:
+      .move.dash/12/forward
+
+11. .move.slide/<sure>/<hiz_kaybi>
+    Açıklama: Karakterin kayma (Slide) mekaniğini başlatır.
+    Parametreler: <sure_saniye>, <hiz_kaybi>
+    Örnek:
+      .move.slide/1.2/0.1
+
+12. .move.wall_jump/<kuvvet_x>/<kuvvet_y>
+    Açıklama: Duvara tırmanıp duvardan sekerek zıplama kuvveti uygular.
+    Parametreler: <kuvvet_x>, <kuvvet_y>
+    Örnek:
+      .move.wall_jump/8.0/12.0
+
+13. .move.grapple/<hedef_x>/<hedef_y>/<cekme_hizi>
+    Açıklama: Kanca atarak belirtilen noktaya hızla çekilme mekaniği.
+    Parametreler: <hedef_x>, <hedef_y>, <cekme_hizi>
+    Örnek:
+      .move.grapple/150/80/25.0
+
+
+--------------------------------------------------------------------------------
+2.11. VURUŞ HİSSİ, FPS VE SİLAH MEKANİKLERİ (.fps.* & .weapon.*)
+Silah üretimi, şarjör, ADS nişan, dağılma, geri tepme, mermi düşüşü ve zırh delme.
+--------------------------------------------------------------------------------
+
+1. .weapon.create/<silah_id>/<hasar>/<menzil>/<ates_orani>/<tur>
+   Açıklama: Yeni bir silah tanımlar.
+   Parametreler: <silah_id>, <hasar>, <menzil>, <ates_orani>, <tur: hitscan|projectile|melee>
+   Örnek:
+     .weapon.create/ak47/35/150/0.1/hitscan
+
+2. .weapon.set.type/<silah_id>/<tur>
+   Açıklama: Silahın mermi tipini günceller.
+   Seçenekler: hitscan, projectile, melee, laser
+   Örnek:
+     .weapon.set.type/ak47/hitscan
+
+3. .weapon.set.ammo/<silah_id>/<sarjor>/<yedek>
+   Açıklama: Silahın şarjör ve yedek cephane miktarını ayarlar.
+   Parametreler: <silah_id>, <sarjor>, <yedek>
+   Örnek:
+     .weapon.set.ammo/ak47/30/120
+
+4. .weapon.reload/<silah_id>/<sure_saniye>
+   Açıklama: Silahı yeniden doldurur (Reload).
+   Parametreler: <silah_id>, <sure_saniye>
+   Örnek:
+     .weapon.reload/ak47/2.2
+
+5. .weapon.scope/<silah_id>/<durbun_olcegi>
+   Açıklama: Silaha optik dürbün takar veya büyütme oranını ayarlar.
+   Parametreler: <silah_id>, <durbun_olcegi: 1.0 - 8.0>
+   Örnek:
+     .weapon.scope/sniper_rifle/4.0
+
+6. .fps.aim.ads/<silah_id>/<zoom_seviyesi>/<gecis_suresi>
+   Açıklama: Dürbün açma (Aim Down Sights - ADS) moduna geçer.
+   Parametreler: <silah_id>, <zoom_seviyesi>, <gecis_suresi>
+   Örnek:
+     .fps.aim.ads/ak47/1.3/0.2
+
+7. .fps.recoil.set/<silah_id>/<dikey>/<yatay>/<toparlanma>
+   Açıklama: Ateş edildiğinde oluşan namlu sekme (Recoil) profilini ayarlar.
+   Parametreler: <silah_id>, <dikey>, <yatay>, <toparlanma_hizi>
+   Örnek:
+     .fps.recoil.set/ak47/2.4/0.8/5.0
+
+8. .fps.spread.set/<silah_id>/<taban_dagilma>/<harekette_artis>
+   Açıklama: Mermi dağılım konisi açısını belirler.
+   Parametreler: <silah_id>, <taban_dagilma>, <harekette_artis>
+   Örnek:
+     .fps.spread.set/ak47/1.2/3.0
+
+9. .fps.ballistics.drop/<silah_id>/<dusme_miktari>
+   Açıklama: Merminin mesafeye bağlı yerçekimi düşüş (Bullet Drop) katsayısı.
+   Parametreler: <silah_id>, <dusme_miktari>
+   Örnek:
+     .fps.ballistics.drop/sniper_rifle/0.05
+
+10. .fps.ballistics.penetration/<silah_id>/<delme_kalinligi>
+    Açıklama: Merminin ahşap/duvar içinden geçebilme kalınlığı (Penetration).
+    Parametreler: <silah_id>, <delme_kalinligi_cm>
+    Örnek:
+      .fps.ballistics.penetration/sniper_rifle/30.0
+
+11. .fps.crosshair.style/<stil>/<renk>/<dinamik_mi>
+    Açıklama: Nişangahın (Crosshair) şeklini ve rengini ayarlar.
+    Parametreler: <stil: cross|dot|circle>, <renk>, <dinamik_mi: true/false>
+    Örnek:
+      .fps.crosshair.style/cross/green/true
+
+12. .fps.camera.bobbing/<siddet>/<hiz>
+    Açıklama: Karakter yürürken kameranın kafa sallama (Head Bobbing) efekti.
+    Parametreler: <siddet>, <hiz>
+    Örnek:
+      .fps.camera.bobbing/1.0/1.2
+
+13. .fps.damage.indicator/<aktif_mi>/<sure>
+    Açıklama: Hasar alındığında ekranda kırmızı yön göstergesi (Hit Direction) çıkarır.
+    Parametreler: <aktif_mi: true/false>, <sure_saniye>
+    Örnek:
+      .fps.damage.indicator/true/0.8
+
+14. .fps.hitbox.multiplier/<bolge>/<carpan>
+    Açıklama: Vücut bölgelerine göre hasar çarpanlarını ayarlar.
+    Parametreler: <bolge: head|torso|limbs>, <carpan>
+    Örnek:
+      .fps.hitbox.multiplier/head/2.5
+      .fps.hitbox.multiplier/limbs/0.75
+
+
+--------------------------------------------------------------------------------
+2.12. SINIRSIZ DÜNYA VE VOKSEL SİSTEMİ (.chunk.*)
+Chunk üretimi, biyomlar, su seviyesi, görüş mesafesi ve 60+ FPS culling.
+--------------------------------------------------------------------------------
+
+1. .chunk.create/<chunk_id>/<x>/<y>/<z>
+   Açıklama: Belirtilen 3D koordinatta yeni bir voksel arazi chunk'ı oluşturur.
+   Parametreler: <chunk_id>, <x>, <y>, <z>
+   Örnek:
+     .chunk.create/c_0_0/0/0/0
+
+2. .chunk.set.biome/<chunk_id>/<biyom>
+   Açıklama: Chunk'ın iklim ve zemin türünü belirler.
+   Seçenekler: meadow, plains, desert, snow, volcanic, ocean, forest, tundra
+   Örnek:
+     .chunk.set.biome/c_0_0/desert
+
+3. .chunk.set.water_level/<chunk_id>/<su_seviyesi>
+   Açıklama: Chunk içerisindeki deniz/göl su tablası yüksekliğini ayarlar.
+   Parametreler: <chunk_id>, <su_seviyesi>
+   Örnek:
+     .chunk.set.water_level/c_0_0/12.0
+
+4. .chunk.set.render_distance/<chunk_id>/<mesafe>
+   Açıklama: Chunk'ın görünürlük mesafesini sınırlandırır.
+   Parametreler: <chunk_id>, <mesafe_blok>
+   Örnek:
+     .chunk.set.render_distance/c_0_0/64
+
+5. .chunk.generate.features/<chunk_id>/<agaclar>/<cicekler>/<nehirler>
+   Açıklama: Biyoma uygun ağaç, bitki örtüsü ve nehir yapılarını otomatik üretir.
+   Parametreler: <chunk_id>, <agaclar: true/false>, <cicekler>, <nehirler>
+   Örnek:
+     .chunk.generate.features/c_0_0/true/true/true
+
+6. .chunk.optimize.fps/<chunk_id>/<mesafe>/<agresiflik>
+   Açıklama: Görüş alanı dışındaki voksel bloklarını GPU'dan çıkararak 60+ FPS korur (Frustum Culling).
+   Parametreler: <chunk_id>, <mesafe>, <agresiflik: normal|aggressive>
+   Örnek:
+     .chunk.optimize.fps/c_0_0/32/aggressive
+
+7. .chunk.info/<chunk_id>
+   Açıklama: Chunk'ın bellek boyutu ve poligon sayısı hakkında bilgi döndürür.
+   Parametre: <chunk_id>
+   Örnek:
+     .chunk.info/c_0_0
+
+
+--------------------------------------------------------------------------------
+2.13. GÜVENLİK, VERİ VE SHADOW MEMORY (.data.*, .encrypt.*, .decrypt.*, .json.*, .array.*, .var.*)
+Bellek koruması, XOR DRM şifreleme, JSON ayrıştırma, diziler ve bayraklar.
+--------------------------------------------------------------------------------
+
+1. .data.memory.secure/<anahtar>/<deger>/<parola>
+   Açıklama: Değeri RAM üzerinde XOR şifrelemesi ve Shadow Memory ile hile programlarına
+             (Cheat Engine vb.) karşı korumalı olarak saklar.
+   Parametreler: <anahtar>, <deger>, <parola>
+   Örnek:
+     .data.memory.secure/high_score/99999/GizliSifre2027
+
+2. .data.encrypt.write/<dosya_yolu>/<icerik>/<parola>
+   Açıklama: Veriyi güçlü şifreleme ile dosyaya kaydeder.
+   Parametreler: <dosya_yolu>, <icerik>, <parola>
+   Örnek:
+     .data.encrypt.write/saves/slot1.sav/$kayit_verisi/SuraMasterPass
+
+3. .data.decrypt.read/<dosya_yolu>/<hedef_degisken>/<parola>
+   Açıklama: Şifreli dosyayı çözer ve içeriğini belirtilen değişkene aktarır.
+   Parametreler: <dosya_yolu>, <hedef_degisken>, <parola>
+   Örnek:
+     .data.decrypt.read/saves/slot1.sav/yuklenen_veri/SuraMasterPass
+
+4. .data.json.parse/<json_metni_veya_dosya>/<hedef_anahtar>
+   Açıklama: JSON nesnesini ayrıştırarak alanlarını değişkenlere böler.
+   Parametreler: <json_kaynagi>, <hedef_anahtar>
+   Örnek:
+     .data.json.parse/{"can":100, "ad":"Kahraman"}/oyuncu
+
+5. .data.flag.set/<bayrak_adi>/<deger>
+   Açıklama: Global sistem bayrağını ayarlar.
+   Parametreler: <bayrak_adi>, <deger>
+   Örnek:
+     .data.flag.set/oyun_bitti/0
+
+6. .data.flag.check/<bayrak_adi>/<beklenen_deger>/<hedef_etiket>
+   Açıklama: Bayrak değeri beklenen değere eşitse belirtilen etikete atlar.
+   Parametreler: <bayrak_adi>, <beklenen_deger>, <hedef_etiket>
+   Örnek:
+     .data.flag.check/oyun_bitti/1/:zafer_ekrani
+
+7. .array.create/<dizi_adi>
+   Açıklama: Boş bir veri dizisi (liste) oluşturur.
+   Parametre: <dizi_adi>
+   Örnek:
+     .array.create/envanter_listesi
+
+8. .array.push/<dizi_adi>/<eleman>
+   Açıklama: Diziye yeni bir eleman ekler.
+   Parametreler: <dizi_adi>, <eleman>
+   Örnek:
+     .array.push/envanter_listesi/Demir_Kalkan
+     .array.push/envanter_listesi/Ates_Iksiri
+
+9. .array.remove/<dizi_adi>/<eleman>
+   Açıklama: Belirtilen elemanı diziden siler.
+   Parametreler: <dizi_adi>, <eleman>
+   Örnek:
+     .array.remove/envanter_listesi/Demir_Kalkan
+
+10. .var.set/<degisken_adi>/<deger>
+    Açıklama: Değişkene doğrudan değer atar (Alternatif: $var = deger).
+    Parametreler: <degisken_adi>, <deger>
+    Örnek:
+      .var.set/seviye/5
+
+11. .var.get/<degisken_adi>
+    Açıklama: Değişkenin değerini okur ve konsola yazdırır.
+    Parametre: <degisken_adi>
+    Örnek:
+      .var.get/seviye
+
+12. .var.add/<degisken_adi>/<artis_miktari>
+    Açıklama: Sayısal değişkenin değerini belirtilen miktar kadar artırır.
+    Parametreler: <degisken_adi>, <artis_miktari>
+    Örnek:
+      .var.add/seviye/1
+
+
+--------------------------------------------------------------------------------
+2.14. KULLANICI ARAYÜZÜ (UI) VE PENCERE KOMUTLARI (.ui.* & .app.*)
+Daktilo diyalogları, bildirim pencereleri, envanter paneli, butonlar ve girdi kutuları.
+--------------------------------------------------------------------------------
+
+1. .ui.typewriter.text/<metin>/<hiz_ms>/<renk>
+   Açıklama: Harf harf daktilo efektiyle ekrana yazı yazar.
+   Parametreler: <metin>, <hiz_ms>, <renk>
+   Örnek:
+     .ui.typewriter.text/Karanlik ormana hos geldin maceraci.../40/yellow
+
+2. .ui.dialogue.show/<konusan>/<mesaj>
+   Açıklama: Karakter portresi ve konuşma kutusunu ekrana getirir.
+   Parametreler: <konusan>, <mesaj>
+   Örnek:
+     .ui.dialogue.show/Yasli Bilge/Bu kilic yalnizca layik olanlarca kaldirilabilir.
+
+3. .ui.dialogue.choice/<secenek1>/<etiket1>/<secenek2>/<etiket2>
+   Açıklama: Oyuncuya iki seçenek sunar ve seçime göre etikete zıplatır.
+   Parametreler: <secenek1>, <etiket1>, <secenek2>, <etiket2>
+   Örnek:
+     .ui.dialogue.choice/Kilici Al/:kilic_alindi/Geri Cekil/:kacis
+
+4. .ui.show.notification/<baslik>/<mesaj>/<sure_saniye>
+   Açıklama: Ekranın sağ üst köşesinde zarif bildirim rozeti gösterir.
+   Parametreler: <baslik>, <mesaj>, <sure_saniye>
+   Örnek:
+     .ui.show.notification/Basarim Kazandin!/Ilk Zindan Temizlendi/4
+
+5. .ui.show.inventory
+   Açıklama: Görsel envanter ızgara arayüzünü açar.
+   Örnek:
+     .ui.show.inventory
+
+6. .ui.draw.hud
+   Açıklama: Oyuncu canı, mermi sayısı ve mini harita gibi HUD katmanını çizer.
+   Örnek:
+     .ui.draw.hud
+
+7. .ui.shake.screen/<siddet>/<sure>
+   Açıklama: Tüm UI arayüzünü sarsar.
+   Parametreler: <siddet>, <sure_saniye>
+   Örnek:
+     .ui.shake.screen/10/0.5
+
+8. .app.window.title/<baslik>
+   Açıklama: İşletim sistemi pencere başlığını değiştirir.
+   Parametre: <baslik>
+   Örnek:
+     .app.window.title/SuraScript Destansi Macera v1.0
+
+9. .app.window.mode/<mod>
+   Açıklama: Pencere ekran modunu değiştirir.
+   Seçenekler: windowed, fullscreen, borderless
+   Örnek:
+     .app.window.mode/fullscreen
+
+10. .app.window.opacity/<saydamlik>
+    Açıklama: Pencerenin saydamlığını ayarlar (Arka plan masaüstünü gösterir).
+    Parametre: <saydamlik: 0.1 - 1.0>
+    Örnek:
+      .app.window.opacity/0.9
+
+11. .app.ui.button/<buton_id>/<metin>/<x>/<y>/<tiklama_etiketi>
+    Açıklama: Ekrana tıklanabilir bir GUI butonu yerleştirir.
+    Parametreler: <buton_id>, <metin>, <x>, <y>, <tiklama_etiketi>
+    Örnek:
+      .app.ui.button/btn_basla/Oyuna Basla/300/200/:oyun_baslasin
+
+12. .app.ui.input_box/<kutu_id>/<x>/<y>/<genislik>/<varsayilan>
+    Açıklama: Kullanıcıdan metin girişi alan bir girdi kutusu açar.
+    Parametreler: <kutu_id>, <x>, <y>, <genislik>, <varsayilan>
+    Örnek:
+      .app.ui.input_box/inp_isim/300/250/200/Kahraman
+
+13. .app.ui.checkbox/<kutu_id>/<metin>/<x>/<y>/<secili_mi>
+    Açıklama: İşaretlenebilir onay kutusu yerleştirir.
+    Parametreler: <kutu_id>, <metin>, <x>, <y>, <secili_mi: true/false>
+    Örnek:
+      .app.ui.checkbox/chk_muzik/Muzik Acik/300/300/true
+
+14. .app.dialog.open_file/<filtre>/<hedef_degisken>
+    Açıklama: İşletim sistemi dosya seçme penceresini açar.
+    Parametreler: <filtre>, <hedef_degisken>
+    Örnek:
+      .app.dialog.open_file/*.png/*.jpg/secilen_resim
+
+15. .app.clipboard.copy/<metin>
+    Açıklama: Metni işletim sistemi panosuna kopyalar.
+    Parametre: <metin>
+    Örnek:
+      .app.clipboard.copy/https://surascript.org
+
+
+--------------------------------------------------------------------------------
+2.15. ZAMAN VE ZAMAN YOLCULUĞU (.time.* & .sleep)
+Ağır çekim (Bullet-Time), zamanı geriye sarma (Rewind) ve hayalet kayıt.
+--------------------------------------------------------------------------------
+
+1. .time.scale/<carpan>
+   Açıklama: Oyunun akış hızını çarpar.
+   Değerler: 0.1 = Ağır çekim (Matrix), 1.0 = Normal, 2.0 = Çift hız
+   Örnek:
+     .time.scale/0.25
+
+2. .time.rewind/<saniye>
+   Açıklama: Son kaydedilen pozisyon ve durumları geriye sarar (Braid mekaniği).
+   Parametre: <saniye>
+   Örnek:
+     .time.rewind/3.0
+
+3. .time.ghost.record/<kayit_adi>/<sure_saniye>
+   Açıklama: Karakterin hareketlerini hayalet (Ghost) olarak kaydeder (Yarış oyunları).
+   Parametreler: <kayit_adi>, <sure_saniye>
+   Örnek:
+     .time.ghost.record/tur_rekoru/60
+
+4. .time.ghost.play/<kayit_adi>
+   Açıklama: Kaydedilmiş hayalet hareketini sahnede şeffaf olarak oynatır.
+   Parametre: <kayit_adi>
+   Örnek:
+     .time.ghost.play/tur_rekoru
+
+5. .time.sleep/<ms> veya SLEEP <ms>
+   Açıklama: Betik yürütümünü belirtilen milisaniye kadar duraklatır.
+   Parametre: <ms> (Milisaniye)
+   Örnek:
+     .time.sleep/500
+     SLEEP 1000
+
+
+--------------------------------------------------------------------------------
+2.16. AĞ VE ÇOK OYUNCULU SİSTEMLER (.network.*)
+Sunucu kurma, bağlanma, lobi yönetimi, RPC çağrıları ve transform senkronizasyonu.
+--------------------------------------------------------------------------------
+
+1. .network.host/<port>
+   Açıklama: Çok oyunculu yerel veya internet sunucusu başlatır.
+   Parametre: <port> (varsayılan: 7777)
+   Örnek:
+     .network.host/7777
+
+2. .network.join/<ip_adresi>/<port>
+   Açıklama: Belirtilen sunucuya bağlanır.
+   Parametreler: <ip_adresi>, <port>
+   Örnek:
+     .network.join/127.0.0.1/7777
+
+3. .network.sync.transform/<obje_id>/<frekans_hz>
+   Açıklama: Nesnenin pozisyon ve rotasyonunu ağdaki tüm oyunculara senkronize eder.
+   Parametreler: <obje_id>, <frekans_hz>
+   Örnek:
+     .network.sync.transform/player/20
+
+4. .network.rpc.send/<hedef_oyuncu>/<fonksiyon>/<argumanlar>
+   Açıklama: Belirli bir oyuncuya uzaktan prosedür çağrısı (RPC) yollar.
+   Parametreler: <hedef_oyuncu>, <fonksiyon>, <argumanlar>
+   Örnek:
+     .network.rpc.send/player_2/hasar_al/25
+
+5. .network.rpc.broadcast/<fonksiyon>/<argumanlar>
+   Açıklama: Tüm bağlı oyunculara toplu RPC bildirimi yollar.
+   Parametreler: <fonksiyon>, <argumanlar>
+   Örnek:
+     .network.rpc.broadcast/duyuru_goster/Oyun_Basladi
+
+6. .network.lobby.create/<lobi_adi>/<maks_oyuncu>/<port>
+   Açıklama: Çok oyunculu bekleme odası (Lobi) oluşturur.
+   Parametreler: <lobi_adi>, <maks_oyuncu>, <port>
+   Örnek:
+     .network.lobby.create/Efsanevi_Arena/8/7777
+
+7. .network.lobby.start_draft/<sure_saniye>
+   Açıklama: Lobide karakter/harita seçim aşamasını başlatır.
+   Parametre: <sure_saniye>
+   Örnek:
+     .network.lobby.start_draft/30
+
+8. .network.authority_transfer/<nesne_id>/<yeni_sahip_id>
+   Açıklama: Nesnenin fizik ve hareket sahipliğini (network authority) başka oyuncuya devreder.
+   Parametreler: <nesne_id>, <yeni_sahip_id>
+   Örnek:
+     .network.authority_transfer/top_nesnesi/player_2
+
+
+--------------------------------------------------------------------------------
+2.17. DÖRDÜNCÜ DUVARI KIRAN ARG VE DONANIM (.breakwall.* & .hardware.*)
+Masaüstü pencere sallama, korku efektleri ve gerçek mikrofon dinleme.
+--------------------------------------------------------------------------------
+
+1. .breakwall.window.shake/<siddet>/<sure>
+   Açıklama: İşletim sistemindeki oyun penceresini masaüstünde fiziksel olarak sarsar.
+   Parametreler: <siddet>, <sure_saniye>
+   Örnek:
+     .breakwall.window.shake/15/0.8
+
+2. .breakwall.vhs_glitch/<yogunluk>
+   Açıklama: Ekranda korku oyunu bozulması ve parazit glitch efekti tetikler.
+   Parametre: <yogunluk: 0.1 - 1.0>
+   Örnek:
+     .breakwall.vhs_glitch/0.7
+
+3. .breakwall.fake.bsod/<sure_saniye>
+   Açıklama: Korku oyunları için geçici ve güvenli sahte mavi ekran (BSOD) şakası gösterir.
+   Parametre: <sure_saniye>
+   Örnek:
+     .breakwall.fake.bsod/2.5
+
+4. .breakwall.read.clipboard/<hedef_degisken>
+   Açıklama: Oyuncunun panodaki metnini okur (Dedektiflik ve ARG bulmacaları için).
+   Parametre: <hedef_degisken>
+   Örnek:
+     .breakwall.read.clipboard/pano_metni
+
+5. .breakwall.mouse.hijack/<hareket_tipi>/<sure>
+   Açıklama: Oyuncunun fare imlecini hafifçe titretir veya çeker (Korku atmosferi).
+   Parametreler: <hareket_tipi>, <sure_saniye>
+   Örnek:
+     .breakwall.mouse.hijack/drift/1.0
+
+6. .hardware.mic.listen/<esik_seviyesi>/<tetikleme_etiketi>
+   Açıklama: Mikrofonu dinler. Oyuncu gerçekte çığlık atarsa etikete zıplar!
+   Parametreler: <esik_seviyesi: 0-100>, <tetikleme_etiketi>
+   Örnek:
+     .hardware.mic.listen/75/:ciglik_algilandi
+
+7. .hardware.desktop.widget/<aktif_mi>
+   Açıklama: Oyunu masaüstünde serbest dolaşan şeffaf bir masaüstü karakterine dönüştürür.
+   Parametre: <aktif_mi: true/false>
+   Örnek:
+     .hardware.desktop.widget/true
+
+
+--------------------------------------------------------------------------------
+2.18. KENDİ KENDİNİ ONARAN MOTOR (.bugengine.*)
+Hatalı betikleri tarama, otomatik düzeltme ve çalışma zamanı güvenlik denetimi.
+--------------------------------------------------------------------------------
+
+1. .bugengine.scan/<dosya_yolu>
+   Açıklama: Betik dosyasını sözdizimi, eksik etiket ve tanımsız değişkenlere karşı tarar.
+   Parametre: <dosya_yolu>
+   Örnek:
+     .bugengine.scan/scripts/level1.sura
+
+2. .bugengine.heal/<dosya_yolu>
+   Açıklama: Dosyadaki yazım hatalarını ve eksik parametreleri otomatik onarır.
+   Parametre: <dosya_yolu>
+   Örnek:
+     .bugengine.heal/scripts/level1.sura
+
+3. .bugengine.audit
+   Açıklama: Çalışma zamanı bellek ve motor sağlığı raporu üretir.
+   Örnek:
+     .bugengine.audit
+
+4. .bugengine.autoheal/<aktif_mi>
+   Açıklama: Çalışma esnasında hatalı komut yazıldığında motorun oyunu çökertmeyip
+             akıllıca düzeltmesini açar/kapatır.
+   Parametre: <aktif_mi: true/false>
+   Örnek:
+     .bugengine.autoheal/true
+
+
+--------------------------------------------------------------------------------
+2.19. DİĞER ÖZELLEŞTİRİLMİŞ MEKANİK KOMUTLARI
+Hava durumu, simya, hayatta kalma ihtiyaçları, prosedürel zindan ve web.
+--------------------------------------------------------------------------------
+
+1. .weather.set/<hava_durumu>
+   Açıklama: Sahnenin dinamik hava durumunu ayarlar.
+   Seçenekler: clear, rain, storm, snow, fog, acid_rain
+   Örnek:
+     .weather.set/rain
+     .weather.set/storm
+
+2. .alchemy.brew/<iksir_adi>/<malzeme1>/<malzeme2>
+   Açıklama: İki malzemeyi karıştırarak yeni bir iksir veya büyü nesnesi üretir.
+   Parametreler: <iksir_adi>, <malzeme1>, <malzeme2>
+   Örnek:
+     .alchemy.brew/ates_direnci_iksiri/ates_cicegi/ejderha_pulu
+
+3. .needs.set/<ihtiyac_turu>/<deger>
+   Açıklama: Hayatta kalma oyunları için açlık, susuzluk, uyku veya akıl sağlığı ayarlar.
+   Seçenekler: hunger, thirst, sleep, sanity
+   Parametreler: <ihtiyac_turu>, <deger: 0-100>
+   Örnek:
+     .needs.set/hunger/80
+     .needs.set/thirst/60
+
+4. .needs.check_penalty/<ihtiyac_turu>/<ceza_etiketi>
+   Açıklama: İhtiyaç kritik seviyenin altına düştüğünde ceza etiketini tetikler.
+   Parametreler: <ihtiyac_turu>, <ceza_etiketi>
+   Örnek:
+     .needs.check_penalty/hunger/:acliktan_bayilma
+
+5. .procgen.dungeon.bsp/<genislik>/<yukseklik>/<oda_sayisi>/<tohum>
+   Açıklama: BSP (Binary Space Partitioning) algoritmasıyla rastgele zindan odaları ve koridorları üretir.
+   Parametreler: <genislik>, <yukseklik>, <oda_sayisi>, <tohum>
+   Örnek:
+     .procgen.dungeon.bsp/80/40/12/12345
+
+6. .room.claim/<oda_id>/<sahip_id>
+   Açıklama: Çok odalı zindanda odanın sahipliğini belirler.
+   Parametreler: <oda_id>, <sahip_id>
+   Örnek:
+     .room.claim/oda_3/player
+
+7. .room.set_heat/<oda_id>/<sicaklik>
+   Açıklama: Odanın ortam sıcaklığını belirler.
+   Parametreler: <oda_id>, <sicaklik>
+   Örnek:
+     .room.set_heat/oda_3/45.0
+
+8. .web.api.get/<url>/<hedef_degisken>
+   Açıklama: İnternet üzerinden REST API'ye GET isteği atar ve yanıtı değişkene yazar.
+   Parametreler: <url>, <hedef_degisken>
+   Örnek:
+     .web.api.get/https://api.oyun.com/liderlik_tablosu/liderler
+
+9. .web.download/<url>/<hedef_dosya>
+   Açıklama: İnternetten yama veya varlık dosyası indirir.
+   Parametreler: <url>, <hedef_dosya>
+   Örnek:
+     .web.download/https://oyun.com/patch1.pak/assets/patch1.pak
+
+10. .os.run_cmd/<komut>
+    Açıklama: Güvenli kum havuzunda (Security Sandbox) sistem komutu çalıştırır.
+    Parametre: <komut>
+    Örnek:
+      .os.run_cmd/echo SuraScript Aktif
+
+11. .os.get_sysinfo/<hedef_degisken>
+    Açıklama: CPU, RAM ve GPU bilgilerini alıp değişkene kaydeder.
+    Parametre: <hedef_degisken>
+    Örnek:
+      .os.get_sysinfo/sistem_raporu
+
+
+================================================================================
+BÖLÜM 3: TAM ÇALIŞIR EĞİTİCİ ÖRNEK BETİKLER
+================================================================================
+
+--------------------------------------------------------------------------------
+ÖRNEK 1: RPG KARAKTER VE DÖVÜŞ DÖNGÜSÜ (gameplay_demo.sura)
+--------------------------------------------------------------------------------
+// 1. Oyuncu Hazırlığı
+.gameplay.set.max_hp/100
+.gameplay.set.hp/100
+.gameplay.add.coin/50
+.gameplay.add.item/saglik_iksiri/Kucuk Can Iksiri/potion/3
+.quest.start/kurt_avi
+
+$kurt_sayisi = 3
+.ui.show.notification/Gorev Basladi!/3 Adet Kurt Avla/3
+
+:av_dongusu
+IF $kurt_sayisi <= 0 GOTO :gorev_tamam
+
+.ui.typewriter.text/Karsina vahsice hirlayan bir kurt cikti!/30/red
+.gameplay.take.damage/15
+.music.play.sfx/hit_sound/80
+
+// Oyuncu Sağlık Kontrolü
+IF $hp <= 30 GOTO :acil_iksir_ic
+GOTO :kurdu_yen
+
+:acil_iksir_ic
+.ui.show.notification/Uyari/Caniniz azaldi, iksir iciliyor!/2
+.gameplay.use.item/saglik_iksiri
+.gameplay.heal/40
+
+:kurdu_yen
+.music.play.sfx/sword_slash/90
+$kurt_sayisi = $kurt_sayisi - 1
+.gameplay.add.xp/150
+.gameplay.add.coin/20
+GOTO :av_dongusu
+
+:gorev_tamam
+.quest.complete/kurt_avi
+.ui.show.notification/Tebrikler/Gorev Tamamlandi! 500 Altin Kazandin/5
+.gameplay.add.coin/500
+EXIT
+
+
+--------------------------------------------------------------------------------
+ÖRNEK 2: 3D SURAGL SİNEMATİK SAHNE KURULUMU (suragl_scene.sura)
+--------------------------------------------------------------------------------
+// Grafik motorunu 1080p başlat
+.suragl.init/1920/1080/SuraGL 2027 Sinematik Dunya
+.suragl.set.scene_mode/pbr
+.suragl.set.skybox/sunset
+
+// PBR Materyaller
+.suragl.material.pbr/altin_heykel/0.15/0.95/#ffd700
+.suragl.material.pbr/zemin_mermer/0.40/0.10/#ecf0f1
+
+// Işıklandırma ve Post-FX
+.suragl.add.light/gunes_isigi/20/35/10/1.0/0.85/0.6/4.5/50.0
+.suragl.set.bloom/0.7/1.4/3.5
+.suragl.set.ssao/24/0.6/2.2
+.suragl.set.godrays/1.5/0.3
+.suragl.ssr.enable/64/60.0
+.suragl.volumetric.fog/0.3/0.7/15.0
+
+// 3D Modeller
+.surascript.3d.spawn.model/ana_tapinak/assets/models/temple.obj/0/0/0/1.0
+.surascript.3d.camera.pos/0/8/-20
+.surascript.3d.camera.look/ana_tapinak
+
+// Kamera süzülmesi ve döngü
+.suragl.run_loop/60
+
+
+--------------------------------------------------------------------------------
+ÖRNEK 3: FPS RECOIL VE BALİSTİK ATIŞ SİSTEMİ (fps_system.sura)
+--------------------------------------------------------------------------------
+// Saldırı Tüfeği Tanımlama
+.weapon.create/m4a1/32/200/0.09/hitscan
+.weapon.set.ammo/m4a1/30/150
+.weapon.scope/m4a1/1.5
+
+// Balistik ve Sekme Dinamikleri
+.fps.recoil.set/m4a1/2.0/0.5/6.0
+.fps.spread.set/m4a1/1.0/2.5
+.fps.ballistics.drop/m4a1/0.03
+.fps.ballistics.penetration/m4a1/25.0
+.fps.crosshair.style/cross/cyan/true
+.fps.hitbox.multiplier/head/2.5
+
+// Tuş Atamaları
+.input.bind.mouse/left/:ates_et
+.input.bind.mouse/right/:ads_ac
+.input.bind.key/R/:sarjor_degistir
+
+:ates_et
+.music.play.sfx/gun_fire_m4/100
+.camera.shake/3.0/0.1
+RETURN
+
+:ads_ac
+.fps.aim.ads/m4a1/2.0/0.18
+RETURN
+
+:sarjor_degistir
+.weapon.reload/m4a1/2.0
+.music.play.sfx/reload_click/80
+RETURN
+
+
+--------------------------------------------------------------------------------
+ÖRNEK 4: MOBİL DOKUNMATİK OYUN KURULUMU (mobile_game.sura)
+--------------------------------------------------------------------------------
+// Mobil Kontrolleri Aç
+.mobile.orientation/landscape
+.mobile.controls.enable/true
+.mobile.controls.layout/dpad_actions
+.mobile.controls.opacity/0.8
+
+// Dokunmatik Geri Bildirim
+.input.bind.key/BUTTON_A/:mobil_zipla
+.input.bind.key/BUTTON_B/:mobil_saldir
+
+:mobil_zipla
+.mobile.vibrate/40
+.physics.push/player/0/-1/60.0
+RETURN
+
+:mobil_saldir
+.mobile.vibrate/80
+.music.play.sfx/slash/85
+RETURN
+
+
+--------------------------------------------------------------------------------
+ÖRNEK 5: SHADOW MEMORY VE ŞİFRELİ VERİ SAKLAMA (secure_data.sura)
+--------------------------------------------------------------------------------
+// Hile korumalı (Anti-Cheat) değişken
+.data.memory.secure/kullanici_altin/50000/GizliAnahtar2027
+
+// Oyun ilerlemesini şifreleyerek dosyaya yaz
+$kayit_metni = "SEVIYE:45|ALTIN:50000|ZIRH:EFSANEVI"
+.data.encrypt.write/saves/slot_pro.sav/$kayit_metni/SupraSecureKey2027
+.ui.show.notification/Kaydedildi/Oyun guvenle sifrelendi/3
+
+// İlerlemeyi güvenle geri oku
+.data.decrypt.read/saves/slot_pro.sav/okunan_veri/SupraSecureKey2027
+.ui.typewriter.text/Karakter bilgileri basariyla dogrulandi./20/green
+
+================================================================================
+SON NOTLAR:
+- SuraScript büyük/küçük harf duyarsızdır (IF, if, GOTO, goto aynı çalışır).
+- Sayısal değişkenler AST güvenli matematik motoruyla sıfır güvenlik açığıyla çözülür.
+- BugEngine motoru aktif olduğunda ufak yazım hataları (.gameplay.set_hp yerine
+  .gameplay.set.hp gibi) otomatik olarak algılanır ve onarılır.
+- Tüm mimari ve tasarım Supra tarafından geliştirilmiştir.
+================================================================================
