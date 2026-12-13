@@ -1,0 +1,112 @@
+{
+  "general": {
+    "theme": "Dark Studio",
+    "editor_font_family": "Consolas",
+    "editor_font_size": 12,
+    "editor_tab_size": 4,
+    "editor_line_numbers": true,
+    "editor_highlight_active_line": true,
+    "auto_save_interval_sec": 60,
+    "console_max_lines": 500,
+    "start_screen": "editor",
+    "show_splash_on_startup": true,
+    "assets_panel_dock": "right",
+    "_autosave_enabled_ui": true
+  },
+  "graphics": {
+    "target_fps": 0,
+    "vsync": true,
+    "msaa_samples": 4,
+    "ssao_enabled": true,
+    "bloom_enabled": true,
+    "god_rays_enabled": true,
+    "default_lut": "dungeon_amber",
+    "shadow_quality": "Ultra",
+    "fov": 75,
+    "render_scale": 1.0,
+    "hdr_tone_mapping": "ACES Filmic"
+  },
+  "audio": {
+    "master_volume": 85,
+    "sfx_volume": 90,
+    "music_volume": 75,
+    "spatial_audio_3d": true,
+    "birds_ambience_default": true,
+    "audio_sample_rate": 44100
+  },
+  "mobile": {
+    "default_orientation": "landscape",
+    "virtual_touch_controls": true,
+    "touch_controls_opacity": 0.7,
+    "haptic_feedback_enabled": true,
+    "haptic_duration_ms": 35,
+    "apk_fullscreen_mode": true,
+    "apk_compression": "Deflate Ultra"
+  },
+  "security": {
+    "shadow_memory_active_checks": true,
+    "auto_seal_drm_on_export": false,
+    "sandbox_strict_mode": true,
+    "prevent_memory_tampering": true,
+    "memory_rollback_buffer_frames": 60
+  },
+  "experimental": {
+    "exp_raytraced_reflections": true,
+    "exp_multithreaded_physics": true,
+    "exp_greedy_voxel_meshing": true,
+    "exp_dynamic_weather": false,
+    "exp_hot_reload": true,
+    "exp_webassembly_export": false,
+    "exp_directx12_vulkan_backend": false,
+    "exp_subsurface_scattering": false,
+    "exp_mesh_shader_pipeline": false,
+    "exp_spatial_hrtf_audio": true,
+    "exp_quantum_state_rollback": true,
+    "exp_fluid_dynamics_2d_3d": false,
+    "exp_nanite_virtual_geometry": false,
+    "exp_low_latency_reflex_mode": true,
+    "exp_procedural_dungeon_infinite": true,
+    "exp_voice_chat_dsp_denoise": true,
+    "exp_vulkan_spirv_transpiler": false
+  },
+  "optional": {
+    "opt_retro_crt_shader": false,
+    "opt_gamepad_directinput": true,
+    "opt_auto_backup_on_run": true,
+    "opt_extended_autocomplete": true,
+    "opt_blender_live_sync": true,
+    "opt_high_dpi_scaling": true,
+    "opt_memory_inspector_overlay": false,
+    "opt_auto_import_companion_assets": true,
+    "opt_vibration_mobile_haptics": true,
+    "opt_syntax_bracket_pair_colorizer": true,
+    "opt_auto_format_on_save": true,
+    "opt_screen_shake_accessibility": false,
+    "opt_pixel_perfect_integer_scaling": true,
+    "opt_smart_code_snippets_toolbar": true,
+    "opt_discord_rich_presence": true,
+    "opt_lossless_audio_compression": true,
+    "opt_drag_and_drop_code_insertion": true
+  },
+  "ai": {
+    "ai_enabled": true,
+    "ai_provider": "evren",
+    "ai_api_key": "",
+    "ai_model": "gemma-4-31b",
+    "ai_base_url": "https://evren-llmapi.ssyz.org.tr/v1",
+    "ai_max_tokens": 128,
+    "ai_temperature": 0.7,
+    "ai_timeout_sec": 15,
+    "ai_npc_system_prompt": "Sen bir oyun NPC'sisin. Kısa, karakterine uygun ve oyun dünyasıyla tutarlı cevaplar ver.",
+    "ai_enemy_system_prompt": "Sen bir oyun düşmanısın. Taktiksel ve tehdit edici, kısa cevaplar ver.",
+    "ai_response_cache_enabled": true,
+    "ai_fallback_on_error": true
+  },
+  "appearance": {
+    "mode": "Dark",
+    "accent_color": "#64A8F4",
+    "ui_scale": 1.0,
+    "animations_enabled": true,
+    "glass_transparency": 0.25
+  }
+}

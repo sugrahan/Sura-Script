@@ -1,0 +1,53 @@
+{
+  "count": 12,
+  "assets": [
+    {
+      "path": "assets\\audio\\birds_ambient.wav",
+      "size": 882044
+    },
+    {
+      "path": "assets\\images\\logo.png",
+      "size": 131860
+    },
+    {
+      "path": "assets\\images\\splash.png",
+      "size": 1560974
+    },
+    {
+      "path": "projects\\araba\\assets\\sprites\\bos.png",
+      "size": 5839
+    },
+    {
+      "path": "projects\\araba\\assets\\sprites\\car rakip.png",
+      "size": 310
+    },
+    {
+      "path": "projects\\araba\\assets\\sprites\\car.png",
+      "size": 320
+    },
+    {
+      "path": "projects\\araba\\assets\\sprites\\car_rakip.png",
+      "size": 310
+    },
+    {
+      "path": "projects\\araba\\assets\\sprites\\map.png",
+      "size": 835
+    },
+    {
+      "path": "surascript\\assets\\splash.png",
+      "size": 1560974
+    },
+    {
+      "path": "surascript\\editor\\assets\\logo.png",
+      "size": 131860
+    },
+    {
+      "path": "surascript\\editor\\assets\\splash.png",
+      "size": 1560974
+    },
+    {
+      "path": "surascript\\editor\\assets\\sura_floating_syntax.png",
+      "size": 9011
+    }
+  ]
+}
