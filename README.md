@@ -1,6 +1,6 @@
-# SuraScript: Pure Python 2D Text-Based Game Engine & Scripting Language
+# SuraScript: Pure Python 2D/3D Text-Based Game Engine & Scripting Language
 
-Metin tabanlı 2D oyun geliştirmede kullanılan mevcut dillerin (Twine, Inform 7, ChoiceScript veya curses/rich) kronik eksikliklerini (ekran titremesi, bloke eden girdi, ses eksikliği, zor yol bulma) gideren, **tamamen saf Python** tabanlı modüler oyun motoru ve script dilidir.
+Metin tabanlı 2D/3D oyun geliştirmede kullanılan mevcut dillerin (Twine, Inform 7, ChoiceScript veya curses/rich) kronik eksikliklerini (ekran titremesi, bloke eden girdi, ses eksikliği, zor yol bulma) gideren, **tamamen saf Python** tabanlı modüler oyun motoru ve script dilidir.
 
 ---
 
