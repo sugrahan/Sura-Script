@@ -1372,3 +1372,329 @@
 {"ts": "2026-12-08 18:40:17", "epoch": 1796744417.632, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmps8bq1qlt\\proj_3d\\main.ss"}}
 {"ts": "2026-12-08 18:40:30", "epoch": 1796744430.908, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
 {"ts": "2026-12-08 18:40:30", "epoch": 1796744430.91, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 17:29:09", "epoch": 1797431349.775, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:29:10", "epoch": 1797431350.535, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:29:10", "epoch": 1797431350.753, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_xbtiwbt7\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:29:11", "epoch": 1797431351.221, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_1fa66227f1", "warnings": 0}}
+{"ts": "2026-12-16 17:29:11", "epoch": 1797431351.224, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_xbtiwbt7\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:31:22", "epoch": 1797431482.142, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:31:22", "epoch": 1797431482.853, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:31:23", "epoch": 1797431483.087, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_z8mqee8p\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:31:23", "epoch": 1797431483.464, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_337b146395", "warnings": 0}}
+{"ts": "2026-12-16 17:31:23", "epoch": 1797431483.467, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_z8mqee8p\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:31:35", "epoch": 1797431495.437, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.638, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.639, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.828, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_wr42mmuw\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.842, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_8d2c82afa5", "warnings": 0}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.844, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_8d2c82afa5", "warnings": 0}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.848, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_wr42mmuw\\runtime"}}
+{"ts": "2026-12-16 17:31:36", "epoch": 1797431496.856, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_4ebuzlw9\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 17:31:39", "epoch": 1797431499.214, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_4ebuzlw9\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 17:31:39", "epoch": 1797431499.233, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_841743f632", "warnings": 0}}
+{"ts": "2026-12-16 17:31:39", "epoch": 1797431499.233, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 17:31:40", "epoch": 1797431500.304, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_841743f632", "warnings": 0}}
+{"ts": "2026-12-16 17:31:40", "epoch": 1797431500.306, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_4ebuzlw9\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:31:40", "epoch": 1797431500.308, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 17:32:00", "epoch": 1797431520.776, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpd0nwo0h0\\test_game\\behaviors\\goblin.sart", "meta": {"nodes": 2}}
+{"ts": "2026-12-16 17:32:01", "epoch": 1797431521.596, "level": "INFO", "category": "SART", "message": "SART derlendi: PatrolAndAlert (2 düğüm)", "meta": {"tree_id": "sart_78aada5e9c", "warnings": 0}}
+{"ts": "2026-12-16 17:32:04", "epoch": 1797431524.081, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (1280x720, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:05", "epoch": 1797431525.288, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:32:05", "epoch": 1797431525.289, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 17:32:05", "epoch": 1797431525.384, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:32:07", "epoch": 1797431527.081, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:32:07", "epoch": 1797431527.111, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:32:07", "epoch": 1797431527.159, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 17:32:13", "epoch": 1797431533.225, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:14", "epoch": 1797431534.599, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:32:14", "epoch": 1797431534.6, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 17:32:14", "epoch": 1797431534.601, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:32:19", "epoch": 1797431539.94, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:24", "epoch": 1797431544.609, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:32:24", "epoch": 1797431544.656, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:32:24", "epoch": 1797431544.687, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:32:24", "epoch": 1797431544.725, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 17:32:29", "epoch": 1797431549.179, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: LegendOfHero.ss.vault", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpmhjqomhz\\LegendOfHero.ss.vault"}}
+{"ts": "2026-12-16 17:32:29", "epoch": 1797431549.589, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:30", "epoch": 1797431550.844, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:32:31", "epoch": 1797431551.64, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:32:33", "epoch": 1797431553.47, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:34", "epoch": 1797431554.907, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.156, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.157, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.158, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.158, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.159, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.165, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:32:36", "epoch": 1797431556.199, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:37", "epoch": 1797431557.452, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> blank", "meta": {}}
+{"ts": "2026-12-16 17:32:37", "epoch": 1797431557.454, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:32:37", "epoch": 1797431557.475, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:38", "epoch": 1797431558.731, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:32:38", "epoch": 1797431558.749, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:32:40", "epoch": 1797431560.027, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:32:50", "epoch": 1797431570.27, "level": "INFO", "category": "PLAYTEST", "message": "_on_playtest_world tetiklendi (mod=3d, host_cb=False)", "meta": {"code_len": 1167}}
+{"ts": "2026-12-16 17:32:50", "epoch": 1797431570.272, "level": "INFO", "category": "PLAYTEST", "message": "World Builder canlı test başlatıldı (3D SuraGL)", "meta": {"temp_script": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpfnr4f2mc.ss", "mode": "3d", "preview_lines": ["// ==============================================================================", "// SuraScript 3D World Builder Çıktısı: Karacabey, Bursa", "// Biyom: meadow | Gökyüzü: day | Obje Sayısı: 4", "// ==============================================================================", "", ".suragl.init/1280/720/\"Karacabey, Bursa\"", ".suragl.set.scene_mode/custom_world", ".suragl.set.skybox/day"]}}
+{"ts": "2026-12-16 17:32:55", "epoch": 1797431575.214, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:32:55", "epoch": 1797431575.773, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:32:55", "epoch": 1797431575.954, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_q4kh8w7d\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:32:57", "epoch": 1797431577.42, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_c7b4796be4", "warnings": 0}}
+{"ts": "2026-12-16 17:32:57", "epoch": 1797431577.427, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_q4kh8w7d\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:33:06", "epoch": 1797431586.324, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.693, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.693, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.743, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_wrt_uape\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.76, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_eb0c310c07", "warnings": 0}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.763, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_eb0c310c07", "warnings": 0}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.773, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_wrt_uape\\runtime"}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.78, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_lcs0_t40\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.795, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_lcs0_t40\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.823, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_7d8d1f0501", "warnings": 0}}
+{"ts": "2026-12-16 17:33:07", "epoch": 1797431587.824, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 17:33:08", "epoch": 1797431588.216, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_7d8d1f0501", "warnings": 0}}
+{"ts": "2026-12-16 17:33:08", "epoch": 1797431588.22, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_lcs0_t40\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:33:08", "epoch": 1797431588.221, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 17:33:13", "epoch": 1797431593.477, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpt0axkwcl\\proj_2d\\main.ss"}}
+{"ts": "2026-12-16 17:33:16", "epoch": 1797431596.206, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpt0axkwcl\\proj_3d\\main.ss"}}
+{"ts": "2026-12-16 17:33:31", "epoch": 1797431611.741, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 17:33:31", "epoch": 1797431611.746, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 17:45:25", "epoch": 1797432325.587, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:45:27", "epoch": 1797432327.326, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:45:27", "epoch": 1797432327.479, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_xmmlr4f9\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:45:27", "epoch": 1797432327.977, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_19b73ac0e1", "warnings": 0}}
+{"ts": "2026-12-16 17:45:27", "epoch": 1797432327.985, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_xmmlr4f9\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:45:42", "epoch": 1797432342.463, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:45:43", "epoch": 1797432343.54, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 17:45:43", "epoch": 1797432343.541, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.104, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_z1cnw55q\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.139, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_b939b5fbc4", "warnings": 0}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.148, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_b939b5fbc4", "warnings": 0}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.153, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_z1cnw55q\\runtime"}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.16, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_cgvwhpwl\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.337, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_cgvwhpwl\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.356, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_6f5aee7606", "warnings": 0}}
+{"ts": "2026-12-16 17:45:44", "epoch": 1797432344.357, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 17:45:46", "epoch": 1797432346.112, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_6f5aee7606", "warnings": 0}}
+{"ts": "2026-12-16 17:45:46", "epoch": 1797432346.18, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_cgvwhpwl\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:45:46", "epoch": 1797432346.181, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 17:46:39", "epoch": 1797432399.076, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:46:39", "epoch": 1797432399.656, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:46:39", "epoch": 1797432399.801, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_gop3r9x0\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:46:40", "epoch": 1797432400.14, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_fd44be9922", "warnings": 0}}
+{"ts": "2026-12-16 17:46:40", "epoch": 1797432400.146, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_gop3r9x0\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:46:49", "epoch": 1797432409.143, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.446, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.447, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.503, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_7m430r3e\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.517, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_a89932eb00", "warnings": 0}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.519, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_a89932eb00", "warnings": 0}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.523, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_7m430r3e\\runtime"}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.53, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_tja476a0\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.588, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_tja476a0\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.611, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_14262032e9", "warnings": 0}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.613, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.917, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_14262032e9", "warnings": 0}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.924, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_tja476a0\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:46:50", "epoch": 1797432410.925, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 17:47:13", "epoch": 1797432433.722, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\tmprsjci4m1\\test_game\\behaviors\\goblin.sart", "meta": {"nodes": 2}}
+{"ts": "2026-12-16 17:47:13", "epoch": 1797432433.754, "level": "INFO", "category": "SART", "message": "SART derlendi: PatrolAndAlert (2 düğüm)", "meta": {"tree_id": "sart_927e47e2b2", "warnings": 0}}
+{"ts": "2026-12-16 17:47:14", "epoch": 1797432434.052, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (1280x720, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:15", "epoch": 1797432435.243, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:47:15", "epoch": 1797432435.245, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 17:47:15", "epoch": 1797432435.312, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:47:16", "epoch": 1797432436.986, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:47:17", "epoch": 1797432437.013, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:47:17", "epoch": 1797432437.065, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 17:47:23", "epoch": 1797432443.168, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:24", "epoch": 1797432444.592, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:47:24", "epoch": 1797432444.595, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 17:47:24", "epoch": 1797432444.596, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:47:29", "epoch": 1797432449.236, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:30", "epoch": 1797432450.924, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:47:30", "epoch": 1797432450.94, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 17:47:30", "epoch": 1797432450.956, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 17:47:31", "epoch": 1797432451.003, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 17:47:34", "epoch": 1797432454.836, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: LegendOfHero.ss.vault", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpz79bxcwp\\LegendOfHero.ss.vault"}}
+{"ts": "2026-12-16 17:47:35", "epoch": 1797432455.219, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:36", "epoch": 1797432456.605, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:47:37", "epoch": 1797432457.206, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:47:39", "epoch": 1797432459.025, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:40", "epoch": 1797432460.469, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.798, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.799, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.799, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.8, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.801, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.805, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:47:41", "epoch": 1797432461.836, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:43", "epoch": 1797432463.192, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> blank", "meta": {}}
+{"ts": "2026-12-16 17:47:43", "epoch": 1797432463.194, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 17:47:43", "epoch": 1797432463.216, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:44", "epoch": 1797432464.506, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 17:47:44", "epoch": 1797432464.521, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:47:45", "epoch": 1797432465.996, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 17:47:56", "epoch": 1797432476.475, "level": "INFO", "category": "PLAYTEST", "message": "_on_playtest_world tetiklendi (mod=3d, host_cb=False)", "meta": {"code_len": 1167}}
+{"ts": "2026-12-16 17:47:56", "epoch": 1797432476.481, "level": "INFO", "category": "PLAYTEST", "message": "World Builder canlı test başlatıldı (3D SuraGL)", "meta": {"temp_script": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmp02n1y3_k.ss", "mode": "3d", "preview_lines": ["// ==============================================================================", "// SuraScript 3D World Builder Çıktısı: Karacabey, Bursa", "// Biyom: meadow | Gökyüzü: day | Obje Sayısı: 4", "// ==============================================================================", "", ".suragl.init/1280/720/\"Karacabey, Bursa\"", ".suragl.set.scene_mode/custom_world", ".suragl.set.skybox/day"]}}
+{"ts": "2026-12-16 17:48:03", "epoch": 1797432483.561, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 17:48:04", "epoch": 1797432484.14, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 17:48:04", "epoch": 1797432484.303, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_vmyf_pd5\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 17:48:04", "epoch": 1797432484.655, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_eafc744526", "warnings": 0}}
+{"ts": "2026-12-16 17:48:04", "epoch": 1797432484.66, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_vmyf_pd5\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:48:14", "epoch": 1797432494.164, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.416, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.417, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.472, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_ziwcaxis\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.497, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_79000b6b35", "warnings": 0}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.5, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_79000b6b35", "warnings": 0}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.504, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_ziwcaxis\\runtime"}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.513, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_rnx30ptw\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.53, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_rnx30ptw\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.555, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_6351cdaf08", "warnings": 0}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.556, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.915, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_6351cdaf08", "warnings": 0}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.921, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_rnx30ptw\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 17:48:15", "epoch": 1797432495.921, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 17:48:21", "epoch": 1797432501.052, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpcraepz4b\\proj_2d\\main.ss"}}
+{"ts": "2026-12-16 17:48:23", "epoch": 1797432503.638, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpcraepz4b\\proj_3d\\main.ss"}}
+{"ts": "2026-12-16 17:48:38", "epoch": 1797432518.911, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 17:48:38", "epoch": 1797432518.913, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 18:26:21", "epoch": 1797434781.221, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_8eq0ahp_\\proj_2d\\behaviors\\guard.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 18:26:21", "epoch": 1797434781.312, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardAI (0 düğüm)", "meta": {"tree_id": "sart_78a1578651", "warnings": 0}}
+{"ts": "2026-12-16 18:26:21", "epoch": 1797434781.315, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_8eq0ahp_\\dist\\YildizSavascisi_SwiftPM\\Assets\\sart_runtime"}}
+{"ts": "2026-12-16 18:27:31", "epoch": 1797434851.984, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_vxz89d_v\\proj_2d\\behaviors\\guard.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 18:27:32", "epoch": 1797434852.051, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardAI (0 düğüm)", "meta": {"tree_id": "sart_84fb03e39f", "warnings": 0}}
+{"ts": "2026-12-16 18:27:32", "epoch": 1797434852.057, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_vxz89d_v\\dist\\YildizSavascisi_SwiftPM\\Assets\\sart_runtime"}}
+{"ts": "2026-12-16 18:27:55", "epoch": 1797434875.849, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpn5g0m3el\\test_game\\behaviors\\goblin.sart", "meta": {"nodes": 2}}
+{"ts": "2026-12-16 18:27:55", "epoch": 1797434875.891, "level": "INFO", "category": "SART", "message": "SART derlendi: PatrolAndAlert (2 düğüm)", "meta": {"tree_id": "sart_fbc5236ca2", "warnings": 0}}
+{"ts": "2026-12-16 18:27:56", "epoch": 1797434876.213, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (1280x720, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:27:57", "epoch": 1797434877.531, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 18:27:57", "epoch": 1797434877.532, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 18:27:57", "epoch": 1797434877.616, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 18:27:59", "epoch": 1797434879.311, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 18:27:59", "epoch": 1797434879.339, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 18:27:59", "epoch": 1797434879.376, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 18:28:04", "epoch": 1797434884.91, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:06", "epoch": 1797434886.125, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 18:28:06", "epoch": 1797434886.127, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 18:28:06", "epoch": 1797434886.128, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:10", "epoch": 1797434890.935, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:12", "epoch": 1797434892.416, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 18:28:12", "epoch": 1797434892.433, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-16 18:28:12", "epoch": 1797434892.462, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-16 18:28:12", "epoch": 1797434892.491, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-16 18:28:16", "epoch": 1797434896.912, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: LegendOfHero.ss.vault", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmp9wb1d16g\\LegendOfHero.ss.vault"}}
+{"ts": "2026-12-16 18:28:17", "epoch": 1797434897.311, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:18", "epoch": 1797434898.478, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:19", "epoch": 1797434899.099, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 18:28:20", "epoch": 1797434900.39, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:21", "epoch": 1797434901.572, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.67, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.671, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.672, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.672, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.673, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.684, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:22", "epoch": 1797434902.711, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:23", "epoch": 1797434903.839, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> blank", "meta": {}}
+{"ts": "2026-12-16 18:28:23", "epoch": 1797434903.84, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-16 18:28:23", "epoch": 1797434903.86, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:25", "epoch": 1797434905.078, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:25", "epoch": 1797434905.099, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 18:28:26", "epoch": 1797434906.236, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-16 18:28:35", "epoch": 1797434915.933, "level": "INFO", "category": "PLAYTEST", "message": "_on_playtest_world tetiklendi (mod=3d, host_cb=False)", "meta": {"code_len": 1167}}
+{"ts": "2026-12-16 18:28:35", "epoch": 1797434915.937, "level": "INFO", "category": "PLAYTEST", "message": "World Builder canlı test başlatıldı (3D SuraGL)", "meta": {"temp_script": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpxuidn9_3.ss", "mode": "3d", "preview_lines": ["// ==============================================================================", "// SuraScript 3D World Builder Çıktısı: Karacabey, Bursa", "// Biyom: meadow | Gökyüzü: day | Obje Sayısı: 4", "// ==============================================================================", "", ".suragl.init/1280/720/\"Karacabey, Bursa\"", ".suragl.set.scene_mode/custom_world", ".suragl.set.skybox/day"]}}
+{"ts": "2026-12-16 18:28:42", "epoch": 1797434922.697, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-16 18:28:43", "epoch": 1797434923.278, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-16 18:28:43", "epoch": 1797434923.463, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_0wbgeggv\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 18:28:43", "epoch": 1797434923.781, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_35aff0b687", "warnings": 0}}
+{"ts": "2026-12-16 18:28:43", "epoch": 1797434923.787, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_0wbgeggv\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 18:28:52", "epoch": 1797434932.425, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.512, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.512, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.579, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_yoc7rfc7\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.62, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_5c1d9040e9", "warnings": 0}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.623, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_5c1d9040e9", "warnings": 0}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.628, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_yoc7rfc7\\runtime"}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.645, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_ke2bpr1r\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.655, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_ke2bpr1r\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.684, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_2dde0215ec", "warnings": 0}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.685, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.974, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_2dde0215ec", "warnings": 0}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.976, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_ke2bpr1r\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-16 18:28:53", "epoch": 1797434933.977, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-16 18:28:58", "epoch": 1797434938.711, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmp87tis7wj\\proj_2d\\main.ss"}}
+{"ts": "2026-12-16 18:29:00", "epoch": 1797434940.946, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmp87tis7wj\\proj_3d\\main.ss"}}
+{"ts": "2026-12-16 18:29:14", "epoch": 1797434954.47, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 18:29:14", "epoch": 1797434954.472, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-16 18:29:33", "epoch": 1797434973.457, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_8ao06nxk\\proj_2d\\behaviors\\guard.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-16 18:29:33", "epoch": 1797434973.49, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardAI (0 düğüm)", "meta": {"tree_id": "sart_541402d9ce", "warnings": 0}}
+{"ts": "2026-12-16 18:29:33", "epoch": 1797434973.494, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_8ao06nxk\\dist\\YildizSavascisi_SwiftPM\\Assets\\sart_runtime"}}
+{"ts": "2026-12-28 19:45:57", "epoch": 1798476357.176, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: game.ss", "meta": {"path": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\surascript_project\\examples\\game.ss"}}
+{"ts": "2026-12-28 20:00:23", "epoch": 1798477223.337, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: game.ss", "meta": {"path": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\surascript_project\\examples\\game.ss"}}
+{"ts": "2026-12-28 20:02:22", "epoch": 1798477342.584, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: game.ss", "meta": {"path": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\surascript_project\\examples\\game.ss"}}
+{"ts": "2026-12-28 20:02:42", "epoch": 1798477362.27, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\tmptffo9daw\\test_game\\behaviors\\goblin.sart", "meta": {"nodes": 2}}
+{"ts": "2026-12-28 20:02:42", "epoch": 1798477362.317, "level": "INFO", "category": "SART", "message": "SART derlendi: PatrolAndAlert (2 düğüm)", "meta": {"tree_id": "sart_51c6572310", "warnings": 0}}
+{"ts": "2026-12-28 20:02:42", "epoch": 1798477362.606, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (1280x720, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:02:43", "epoch": 1798477363.892, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-28 20:02:43", "epoch": 1798477363.892, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-28 20:02:43", "epoch": 1798477363.962, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-28 20:02:45", "epoch": 1798477365.651, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-28 20:02:45", "epoch": 1798477365.678, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-28 20:02:45", "epoch": 1798477365.715, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-28 20:02:51", "epoch": 1798477371.335, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:02:52", "epoch": 1798477372.529, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-28 20:02:52", "epoch": 1798477372.53, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-28 20:02:52", "epoch": 1798477372.531, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-28 20:02:56", "epoch": 1798477376.741, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (800x600, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:02:58", "epoch": 1798477378.218, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-28 20:02:58", "epoch": 1798477378.233, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> cyberpunk", "meta": {}}
+{"ts": "2026-12-28 20:02:58", "epoch": 1798477378.249, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> dungeon", "meta": {}}
+{"ts": "2026-12-28 20:02:58", "epoch": 1798477378.277, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> island", "meta": {}}
+{"ts": "2026-12-28 20:03:02", "epoch": 1798477382.922, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: LegendOfHero.ss.vault", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpw2lcqkl6\\LegendOfHero.ss.vault"}}
+{"ts": "2026-12-28 20:03:03", "epoch": 1798477383.263, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:03:04", "epoch": 1798477384.418, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-28 20:03:05", "epoch": 1798477385.063, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-28 20:03:06", "epoch": 1798477386.331, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:03:07", "epoch": 1798477387.494, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.663, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.664, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.665, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 1 (cyberpunk)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.666, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 0 (dungeon)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.667, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.685, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-28 20:03:08", "epoch": 1798477388.716, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:03:09", "epoch": 1798477389.879, "level": "INFO", "category": "SURAGL", "message": "cmd_suragl_set_scene_mode -> blank", "meta": {}}
+{"ts": "2026-12-28 20:03:09", "epoch": 1798477389.88, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 3 (blank)", "meta": {}}
+{"ts": "2026-12-28 20:03:09", "epoch": 1798477389.897, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:03:11", "epoch": 1798477391.147, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 2 (infinite_world)", "meta": {}}
+{"ts": "2026-12-28 20:03:11", "epoch": 1798477391.161, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-28 20:03:12", "epoch": 1798477392.329, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=True)", "meta": {}}
+{"ts": "2026-12-28 20:03:21", "epoch": 1798477401.649, "level": "INFO", "category": "PLAYTEST", "message": "_on_playtest_world tetiklendi (mod=3d, host_cb=False)", "meta": {"code_len": 1167}}
+{"ts": "2026-12-28 20:03:21", "epoch": 1798477401.651, "level": "INFO", "category": "PLAYTEST", "message": "World Builder canlı test başlatıldı (3D SuraGL)", "meta": {"temp_script": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmp_6jprzec.ss", "mode": "3d", "preview_lines": ["// ==============================================================================", "// SuraScript 3D World Builder Çıktısı: Karacabey, Bursa", "// Biyom: meadow | Gökyüzü: day | Obje Sayısı: 4", "// ==============================================================================", "", ".suragl.init/1280/720/\"Karacabey, Bursa\"", ".suragl.set.scene_mode/custom_world", ".suragl.set.skybox/day"]}}
+{"ts": "2026-12-28 20:03:22", "epoch": 1798477402.815, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: game.ss", "meta": {"path": "C:\\Users\\Asus\\.gemini\\antigravity\\scratch\\surascript_project\\examples\\game.ss"}}
+{"ts": "2026-12-28 20:03:31", "epoch": 1798477411.841, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: EXE / APK Öncesi Tam Kalite Kapısı (6/6 adım)", "meta": {}}
+{"ts": "2026-12-28 20:03:32", "epoch": 1798477412.4, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon tamamlandı: BugEngine ile otomatik onarım (2/2 adım)", "meta": {}}
+{"ts": "2026-12-28 20:03:32", "epoch": 1798477412.531, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_eb8w0pbz\\linux_proj\\behaviors\\npc.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-28 20:03:32", "epoch": 1798477412.803, "level": "INFO", "category": "SART", "message": "SART derlendi: LinuxNPC (0 düğüm)", "meta": {"tree_id": "sart_69e394974c", "warnings": 0}}
+{"ts": "2026-12-28 20:03:32", "epoch": 1798477412.807, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_linux_test_eb8w0pbz\\out\\TestLinuxApp_Linux_AppDir\\assets\\sart_runtime"}}
+{"ts": "2026-12-28 20:03:40", "epoch": 1798477420.952, "level": "INFO", "category": "SURAGL", "message": "SuraGLEngine init (320x240, visible=False)", "meta": {}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.032, "level": "INFO", "category": "SURAGL", "message": "Sahne modu değişti -> 4 (custom_world)", "meta": {}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.034, "level": "INFO", "category": "SURAGL", "message": "Özel 3D arazi yüklendi (8x8, 80.0x80.0m)", "meta": {}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.082, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test__13ynvjs\\guard_patrol.sart", "meta": {"nodes": 3}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.093, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_8887e3a01e", "warnings": 0}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.096, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardPatrolSART (3 düğüm)", "meta": {"tree_id": "sart_8887e3a01e", "warnings": 0}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.099, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test__13ynvjs\\runtime"}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.103, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_51aob_x3\\my_sart_game\\behaviors\\bot.sart", "meta": {"nodes": 1}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.111, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_51aob_x3\\my_sart_game\\main.ss"}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.128, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_a1d564ae52", "warnings": 0}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.129, "level": "INFO", "category": "SART", "message": "SART yüklendi: bot_ai (1 düğüm)", "meta": {}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.429, "level": "INFO", "category": "SART", "message": "SART derlendi: BotTree (1 düğüm)", "meta": {"tree_id": "sart_a1d564ae52", "warnings": 0}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.434, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\sura_sart_test_51aob_x3\\_stage_cli_com.supra.sartgame\\assets\\assets\\sart_runtime"}}
+{"ts": "2026-12-28 20:03:42", "epoch": 1798477422.436, "level": "INFO", "category": "BUILD", "message": "APK için 2 SART runtime dosyası derlendi", "meta": {}}
+{"ts": "2026-12-28 20:03:47", "epoch": 1798477427.025, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpr6xqe806\\proj_2d\\main.ss"}}
+{"ts": "2026-12-28 20:03:49", "epoch": 1798477429.234, "level": "INFO", "category": "ENGINE", "message": "Script başlatılıyor: main.ss", "meta": {"path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\tmpr6xqe806\\proj_3d\\main.ss"}}
+{"ts": "2026-12-28 20:04:02", "epoch": 1798477442.35, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-28 20:04:02", "epoch": 1798477442.353, "level": "INFO", "category": "AUTOMATION", "message": "Otomasyon hata ile bitti: atk (0/1 adım)", "meta": {}}
+{"ts": "2026-12-28 20:04:21", "epoch": 1798477461.542, "level": "INFO", "category": "SART", "message": "SART proje dosyası kaydedildi: C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_5m2qxo8l\\proj_2d\\behaviors\\guard.sart", "meta": {"nodes": 0}}
+{"ts": "2026-12-28 20:04:21", "epoch": 1798477461.589, "level": "INFO", "category": "SART", "message": "SART derlendi: GuardAI (0 düğüm)", "meta": {"tree_id": "sart_fa1d81cc47", "warnings": 0}}
+{"ts": "2026-12-28 20:04:21", "epoch": 1798477461.595, "level": "INFO", "category": "SART", "message": "Proje SART paketi derlendi (1 ağaç)", "meta": {"out_dir": "C:\\Users\\Asus\\AppData\\Local\\Temp\\surascript_swift_test_5m2qxo8l\\dist\\YildizSavascisi_SwiftPM\\Assets\\sart_runtime"}}

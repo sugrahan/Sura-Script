@@ -37,8 +37,15 @@
    - 6.25. [Zindan, Bulmaca ve Simya (.procgen BSP, .puzzle Şalter, .alchemy Zanaat, .boss Çok Fazlı Elebaşı)](#625-zindan-bulmaca-ve-simya)
    - 6.26. [Esnek Sözdizimi, Çok Biçimli (Overloaded) Argümanlar ve Uyum](#626-esnek-sözdizimi-ve-uyum)
    - 6.27. [Deterministik Bug Engine (.bugengine Sıfır Yapay Zeka - Kendi Kendini ve Projeleri Onaran Motor)](#627-deterministik-bug-engine)
+   - 6.28. [3D Gerçekçi Işıklandırma, Gölgeler & Kuş Sesleri](#628-3d-gerçekçi-ışıklandırma-düzey-gölgeler-hareket-eden-yapraklar-ve-kuş-sesleri)
+   - 6.29. [3D Model ve İskelet/Keyframe Animasyonlu Modeller](#629-3d-model-ve-iskeletkeyframe-animasyonlu-modeller-model-modelanim)
+   - 6.30. [Sura File Format Registry & Sura File Studio (8+2 Resmî Format)](#630-sura-file-format-registry--sura-file-studio-82-resmî-format)
+   - 6.31. [Sura Shield Kurumsal Güvenlik Çerçevesi (SSA v1.0 & Harici IDE Engeli)](#631-sura-shield-kurumsal-güvenlik-çerçevesi-ssa-v10--harici-ide-engeli)
+   - 6.32. [Custom Tema, Yumuşatma (Smoothing) ve Canlı 2D/3D Mod Yalıtımı](#632-custom-tema-yumuşatma-smoothing-ve-canlı-2d3d-mod-yalıtımı)
+   - 6.33. [Swift 6.x ve Apple / Çapraz Platform SwiftPM Uyumluluğu](#633-swift-6x-ve-apple--çapraz-platform-swiftpm-uyumluluğu)
+   - 6.34. [Legacy (`KATEGORI:KOMUT`) Uyumluluk Güvencesi](#634-legacy-kategorikomut-uyumluluk-güvencesi)
 7. [6 Farklı Türde Amiral Gemisi Oyun Örnekleri Koleksiyonu](#7-6-farklı-türde-amiral-gemisi-oyun-örnekleri-koleksiyonu)
-8. [Komut Satırı (CLI), Bug Engine Doktoru, Test Doğrulama ve EXE Paketleme Rehberi](#8-komut-satırı-cli-test-doğrulama-ve-standalone-exe-paketleme-rehberi)
+8. [Komut Satırı (CLI), Bug Engine Doktoru, Test Doğrulama ve Çoklu Platform Paketleme Rehberi](#8-komut-satırı-cli-test-doğrulama-ve-standalone-exe-paketleme-rehberi)
 
 ---
 
@@ -205,6 +212,56 @@ SuraScript, popüler 3D model formatlarını (Wavefront OBJ, MTL, glTF 2.0 JSON 
   - `.model.anim.get.current/örnek_id/hedef_degisken`: Çalan animasyonun adını alır.
 - **Hazır Prosedürel Karakter Desteği:** Harici model dosyası olmasa bile `.model.spawn/hero1/hero/0/1/0` komutuyla 5 farklı hazır animasyonu (`idle`, `walk`, `run`, `attack`, `jump`) olan tam teşekküllü karakter anında sahneye gelir!
 
+### 6.30. Sura File Format Registry & Sura File Studio (8+2 Resmî Format)
+SuraScript 2027.01, her 2D ve 3D projenin kendi yerel geliştirme ve analiz dosya ailesine sahip olması için **`surascript/engine/file_registry.py`** çekirdeği üzerinde 10 formatlık standart kayıt defteri kullanır:
+- **Geliştirme Formatları:** `.ss` (Kaynak Kod), `.sart` (Sura Artificial Runtime Tree davranış ağacı), `.sproj` (Sura Project — proje merkezi).
+- **Hata Ayıklama, Profil & Analiz Formatları (Proje Bütünlüğü İçin 8/8 Zorunlu):**
+  - `.sproj` (Sura Project) — ana yapılandırma ve bağımlılık manifestosu
+  - `.sreplay` (Sura Replay) — oturum kayıt/tekrar oynatma *(SURABIN1 ikili blok destekli)*
+  - `.sprof` (Sura Profiler) — performans örneklemeleri *(SURABIN1 ikili blok destekli)*
+  - `.strace` (Sura Trace) — komut ve sistem izleme günlükleri
+  - `.sdiag` (Sura Diagnostics) — teşhis ve güvenlik/sağlık raporları
+  - `.sbench` (Sura Benchmark) — sürüm/motor performans kıyaslamaları
+  - `.sassert` (Sura Assertions) — otomatik proje doğrulama kuralları
+  - `.ssnap` (Sura Snapshot) — proje ve çalışma zamanı anlık görüntüleri *(SURABIN1 ikili blok destekli)*
+- **Ortak Başlık & Ekosistem Kilidi:** Tüm formatlar ortak Sura başlığı (`"format"`, `"extension"`, `"format_version": "1.0"`, `"engine": "Sura Script"`, `"engine_version": "1.0.0"`), özel `SURAEXCL1:` ikili kilidi (harici IDE'lerin projeyi açmasını engeller) ve çalışma zamanı öncesinde eksik dosya olursa hata fırlatan **8/8 bütünlük denetimi** (`verify_project_ecosystem_integrity`) içerir.
+- **Sura File Studio (`file_studio.py`):** Tüm bu dosyaları tek pencereden açma, şema doğrulama, düzenleme, JSON ↔ `SURABIN1` dönüştürme ve analiz etme arayüzüdür (`python surascript/main.py filestudio`).
+
+### 6.31. Sura Shield Kurumsal Güvenlik Çerçevesi (SSA v1.0 & Harici IDE Engeli)
+`surascript/security_shield/` altında 9 bağımsız modül ile koruma sağlar:
+- **Sura Security Core (`core.py`):** Default-deny güvenlik politikası, rol/izin denetimi ve denetim günlüğü.
+- **Sura Vault (`vault.py`):** `AES-256-GCM` kimlik doğrulamalı şifreleme, `Argon2id` parola türetme, `HKDF-SHA-256` anahtar ayrıştırma ve `Ed25519` dijital imzalar (`SURAVAULT1` bloklu kapsayıcı, anahtar rotasyonu ve yedek kurtarma).
+- **Sura Hardware Security Bridge (`hardware_bridge.py`):** Windows (DPAPI, CNG, TPM 2.0 yoklaması), macOS (Keychain, `codesign`), Android (Keystore/TEE/StrongBox) ve Linux (`secret-tool`) yeteneklerini **gerçek zamanlı** algılar; simülasyonu donanım güvenliği olarak göstermez.
+- **Sura File Guard (`file_guard.py`), Trust Manager (`trust_manager.py`), Runtime Guard (`runtime_guard.py`) & AI Gate (`ai_gate.py`):** 10 Sura formatında AEAD bütünlük koruması, Ed25519 yayıncı doğrulama, yalıtılmış alt süreç eklenti sandbox'ı ve AI ajanları için en az ayrıcalık + sır maskeleme (redaction) katmanı.
+- **Harici IDE Koruyucu (`ide_guard.py`):** `SURAEXCL1:` kilidi ve `verify_project_ecosystem_integrity` ile VS Code / harici IDE açma girişimlerini reddeder; yalnızca SuraScript Studio içinde şifre/yetki doğrulamasıyla açar.
+- **Sura Security Center (`security_center.py`) & Security Lab (`security_lab.py`):** Tüm korumaların canlı yönetim arayüzü (`python surascript/main.py shield`) ve kriptografik regresyon sınama paketi (`python surascript/main.py security-lab`).
+
+### 6.32. Custom Tema, Yumuşatma (Smoothing) ve Canlı 2D/3D Mod Yalıtımı
+- **Temalar ve Custom Tema Stüdyosu (`apple_theme.py` & `settings_dialog.py`):**
+  - Desteklenen modlar: `Sura Frost`, `Light`, `Dark`, `System`, `Custom` (ayrıca `Dark Studio`, `Midnight Obsidian`, `Classic Slate`).
+  - **Custom Tema & Yumuşatma (`custom_smoothing` `0.0–1.0`):** `Velvet Dusk`, `Nordic Frost`, `Emerald Midnight`, `Sakura Silk`, `Cyber Amber` hazır şablonları veya 8 bağımsız renk seçicisiyle kendi temanızı tasarlarken, yumuşatma kaydırıcısı keskin kenarlıkları/cam yüzeyleri harmanlar ve `_contrast_ratio >= 4.5` WCAG okunabilirlik korumasını garanti eder.
+  - **Akıcı Geçiş (`smooth_transition_ms` `0–500 ms`):** `animate_palette_transition()` tema değişimlerini kübik easing ile yumuşak crossfade olarak uygular.
+- **Katı 2D / 3D Mod Yalıtımı & Canlı Ön İzleme (`code_editor.py` & `live_preview.py`):**
+  - Her projede aktif moda (`2D` veya `3D`) göre yalnızca ilgili araçlar ve canlı ön izleme görünür; 2D modunda 3D SuraGL/SuraMesh kalıntıları, 3D modunda 2D araç kalıntıları gizlenir.
+  - Kod yazdığınız anda **Canlı Ekran Ön İzleme Paneli** hem `.dot-notation` hem de `KATEGORI:KOMUT` satırlarını anında ayrıştırıp sahneyi günceller.
+
+### 6.33. Swift 6.x ve Apple / Çapraz Platform SwiftPM Uyumluluğu
+`surascript/platform_swift.py` ve `surascript/editor/swift_builder.py`:
+- **Araç Zinciri Denetimi (`get_swift_support_report`):** Yerel `swift` / `swiftc` (ör. Swift `6.4.x`), Windows SDK (`ucrt/stdlib.h`), `Android.platform` ve macOS `xcodebuild` durumunu dürüstçe raporlar.
+- **SwiftPM 6.0 Paket Üretimi (`package_swift_project`):**
+  - `// swift-tools-version:6.0` uyumlu `Package.swift` (`.macOS(.v13)`, `.iOS(.v16)`)
+  - Çapraz platform saf Swift `SuraRuntimeCore` yorumlayıcısı + `@_cdecl` C ABI + `SuraNativeC` (`suranative.h` + `module.modulemap`)
+  - Otomatik `XCTest` birim testi (`SuraRuntimeCoreTests`) ve CLI `--json` raporu
+  - Apple uygulamaları için 2D modda **`SwiftUI` + `SpriteKit` (`Metal`)**, 3D modda kullanımdan kaldırılmış SceneKit yerine modern **`RealityKit` + `Metal`** kaynak kodları ve `Info.plist`.
+- **Doğrulama:** `swiftc -parse` sözdizimi doğrulaması (`verify_swift_syntax`) ve destekleyen sistemlerde doğrudan `swift build` / `swift test` çalıştırma desteği.
+
+### 6.34. Legacy (`KATEGORI:KOMUT`) Uyumluluk Güvencesi
+Eski SuraScript v1.x sözdizimi (`GAMEPLAY:SET_HP 100`, `GAMEPLAY:ADD_GOLD 50`, `ASSETS:REGISTER_MAP`, `IMAGE:DRAW_TEXT`, `ENGINE2D:RENDER`, `SURAGL:INIT` vb.) motorun 4 katmanında da tam korumalıdır:
+1. **`commands_hub` (80 Resmî Legacy Alias):** `GAMEPLAY:ADD_COIN`, `GAMEPLAY:ADD_GOLD`, `SURAGL:SET_SKYBOX`, `UI:TYPEWRITER`, `UI:TYPEWRITER_TEXT` dahil tüm 80 eşleme kayıtlıdır ve büyük/küçük harf duyarsız çözülür.
+2. **`SuraScriptRunner`:** `IF <koşul> GOTO <etiket>`, `CALL`/`RETURN`, `:etiket`, `LABEL` ve `CATEGORY:COMMAND` satırlarını sorunsuz yürütür.
+3. **`BugEngine 2.0`:** Alıntı-farkındalıklı (`_split_slash_outside_quotes` / `_has_unquoted_slash`) ayrıştırma sayesinde `"W / A / S / D"` gibi tırnak içi bölü işaretlerini bozmaz ve legacy komutları `.kategori.eylem/...` standardına kayıpsız yükseltebilir.
+4. **Canlı Ön İzleme & Swift Runtime:** Hem IDE canlı ön izleme paneli hem de üretilen Swift `SuraScriptRuntime` sınıfı legacy komutları doğrudan tanır.
+
 ---
 
 ## 7. 6 Farklı Türde Amiral Gemisi Oyun Örnekleri Koleksiyonu
@@ -274,9 +331,14 @@ python -m unittest -v tests/test_engines.py
 - **SuraScript Studio Kod Editöründe:** Araç çubuğundaki **🛠 Hata Onar** butonuna veya üst menüden **Araçlar -> 🛠 Bug Engine (Hata Onarıcı)** seçeneğine tıklayın.
 - **Proje Yöneticisinde (Project Hub):** Listeden istediğiniz projeyi seçip sağ paneldeki **🛠 Projeyi Onar (Bug Engine)** butonuna basarak tüm projeyi tek hamlede onarın.
 
-### 6. Bağımsız EXE Paketleme (Standalone Distribution)
-- Stüdyo veya Proje Yöneticisinden "📦 EXE Olarak Dışa Aktar" butonuna basın.
-- Oyun adı, sürüm, geliştirici ve isteğe bağlı `.ico` simgenizi belirleyin.
-- DRM Passcode şifresiyle koruma altına alın.
-- "🚀 EXE Olarak Derle" butonuna tıklayarak tek parçalı `dist/<oyun_adi>.exe` oluşturun!
+### 6. Çoklu Platform Paketleme (Windows EXE, Android APK, Linux AppDir & Swift 6.x)
+- **Windows EXE:** Stüdyo veya Proje Yöneticisinden **"📦 EXE Olarak Dışa Aktar"** (`python surascript/main.py export`) — oyun adı, sürüm, geliştirici, `.ico` simgesi ve DRM Passcode desteğiyle tek dosya `.exe` üretir.
+- **Android APK:** **"📱 Mobil APK Olarak Aktar"** (`python surascript/main.py apk`) — Android Studio / Gradle kaynak projesi, çok yoğunluklu mipmap ikonlar ve imzalı `.apk` oluşturur.
+- **Linux AppDir & XDG:** `python surascript/main.py linux-check`, `linux-desktop` ve `build-linux <proje>` ile taşınabilir Linux paketi ve `.desktop` başlatıcısı üretir.
+- **Swift 6.x / Apple SwiftPM:** **"🕊 Swift 6.x / Apple Paketle"** (`python surascript/main.py swift-check`, `swift-builder`, `build-swift <proje> [--compile] [--test]`) ile SwiftPM 6.0 + Apple SwiftUI (`SpriteKit` 2D / `RealityKit` 3D) paketi oluşturur.
+
+### 7. Sura File Studio & Sura Security Center
+- `python surascript/main.py filestudio` — Tüm 10 Sura formatını açar, şemayı doğrular ve JSON ↔ `SURABIN1` dönüştürmesi yapar.
+- `python surascript/main.py shield` & `python surascript/main.py security-lab` — Sura Vault, Hardware Security Bridge, AI Gate ve eklenti sandbox'ını yönetir ve test eder.
+- `python surascript/main.py ide-check <proje>` — 8/8 ekosistem bütünlüğü ve yetkili IDE denetimi yapar.
 

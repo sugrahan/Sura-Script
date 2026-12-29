@@ -1,0 +1,26 @@
+{"instruction":"SuraGL 3D motorunu nasıl başlatırım?","response":".suragl.init\nEXIT"}
+{"instruction":"SuraGL'de kamera nasıl ayarlanır?","response":".suragl.set.camera/ana_kamera\n.surascript.3d.camera.pos/0/10/25\n.surascript.3d.camera.look/0/0/0\nEXIT"}
+{"instruction":"SuraGL'de ışık nasıl eklenir ve rengi nasıl değiştirilir?","response":".suragl.add.light/gunes/10/20/30\n.suragl.light.set.color/gunes/255/255/255\nEXIT"}
+{"instruction":"SuraGL'de PBR malzeme nasıl uygulanır?","response":".suragl.material.pbr/kutu_01/0.0/1.0\nEXIT"}
+{"instruction":"SuraGL'de emissive (kendine ait ışık) nasıl ayarlanır?","response":".suragl.material.emission/neon_tableta/0.8\nEXIT"}
+{"instruction":"SuraGL'de bloom ve SSAO nasıl etkinleştirilir?","response":".suragl.set.bloom/0.8\n.suragl.set.ssao/true\nEXIT"}
+{"instruction":"SuraGL'de gökyüzü ve sahne modu nasıl ayarlanır?","response":".suragl.set.skybox/gecelik\n.suragl.set.scene_mode/dungeon\nEXIT"}
+{"instruction":"SuraGL'de sis (fog) nasıl ayarlanır?","response":".suragl.set.fog/5/100\nEXIT"}
+{"instruction":"SuraGL'de gölge yumuşaklığı nasıl ayarlanır?","response":".suragl.shadow.softness/0.5\nEXIT"}
+{"instruction":"SuraGL'de 3D model nasıl yüklenir ve spawn edilir?","response":".model.import/karakter.obj\n.model.spawn/karakter_01\nEXIT"}
+{"instruction":"SuraGL'de 3D nesne nasıl hareket ettirilir ve döndürülür?","response":".surascript.3d.move/kutu_01/0/0/0\n.surascript.3d.rotate/kutu_01/0/45/0\n.surascript.3d.scale/kutu_01/2/2/2\nEXIT"}
+{"instruction":"SuraGL'de animasyon nasıl oynatılır?","response":".model.anim.play/karakter_01/koşu\n.model.anim.speed/karakter_01/1.2\n.model.anim.crossfade/0.3\nEXIT"}
+{"instruction":"SuraGL'de render döngüsü nasıl başlatılır?","response":".suragl.render.frame\n.suragl.run.loop/60\nEXIT"}
+{"instruction":"SuraGL'de kalite ve render ölçeği nasıl ayarlanır?","response":".suragl.set.quality/ultra\n.suragl.set.render_scale/1.0\nEXIT"}
+{"instruction":"SuraGL'de volumetric sis ve ışık nasıl etkinleştirilir?","response":".suragl.volumetric.fog/true\n.suragl.volumetric.light/true\nEXIT"}
+{"instruction":"SuraGL'de shader enjeksiyonu nasıl yapılır?","response":".suragl.shader.inject/cell_shading\n.suragl.shader.ascii_mode/false\nEXIT"}
+{"instruction":"SuraGL'de global illumination nasıl açılır?","response":".suragl.gi.enable/true\nEXIT"}
+{"instruction":"SuraGL'de SSR (ekran uzayı yansımaları) nasıl açılır?","response":".suragl.ssr.enable/true\nEXIT"}
+{"instruction":"SuraGL'de VHS glitch efekti nasıl uygulanır?","response":".suragl.post.vhs_glitch/0.3\nEXIT"}
+{"instruction":"SuraGL'de sıvı havzası (kan havzası) nasıl eklenir?","response":".suragl.fluid.blood_pool/0/0\nEXIT"}
+{"instruction":"SuraGL'de kamera takibi nasıl ayarlanır?","response":".camera2d.follow/oyuncu,5,8\nEXIT"}
+{"instruction":"SuraGL'de derinlik alanı (depth of field) nasıl açılır?","response":".suragl.post.depth_of_field/true\nEXIT"}
+{"instruction":"SuraGL'de lens flare nasıl açılır?","response":".suragl.post.lens_flare/true\nEXIT"}
+{"instruction":"SuraGL'de LUT renk tablosu nasıl seçilir?","response":".suragl.set.lut/dungeon_amber\nEXIT"}
+{"instruction":"SuraGL'de tam bir 3D sahne nasıl kurulur (init → kamera → ışık → malzeme → render)?","response":".suragl.init\n.suragl.set.camera/ana_kamera\n.surascript.3d.camera.pos/0/10/25\n.surascript.3d.camera.look/0/0/0\n.suragl.add.light/gunes/10/20/30\n.suragl.light.set.color/gunes/255/255/255\n.suragl.material.pbr/kutu_01/0.0/1.0\n.suragl.set.bloom/0.5\n.suragl.set.ssao/true\n.suragl.set.quality/high\n.suragl.render.frame\n.suragl.run.loop/60\nEXIT"}
+{"instruction":"SuraGL'de kategori hiyerarjisi nasıl takip edilir?","response":"# Veri → Oyun → Dünya → SuraGL → UI → Runtime\n.data.coin/50\n.gameplay.set.hp/100\n.world.load.2d/maze_01\n.suragl.init\n.suragl.render.frame\n.ui.show_message/Merhaba\n.runtime.loop/60\nEXIT"}

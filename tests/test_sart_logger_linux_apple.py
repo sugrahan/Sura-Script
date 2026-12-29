@@ -10,6 +10,7 @@ Verification tests for:
 import os
 import sys
 import json
+import time
 import zipfile
 import tempfile
 import shutil
@@ -199,9 +200,17 @@ class TestLinuxSupportAndAppleUI(unittest.TestCase):
         self.assertGreaterEqual(res["compiled_sart_count"], 1)
 
     def test_apple_theme_across_uis(self):
+        from surascript.config import settings_mgr
+        orig_mode = settings_mgr.get("appearance", "mode", "Sura Frost")
+        orig_gen = settings_mgr.get("general", "theme", "Sura Frost")
+        orig_accent = settings_mgr.get("appearance", "accent_color", "#64A8F4")
+
         root = tk.Tk()
         root.withdraw()
         try:
+            settings_mgr.set("appearance", "mode", "Sura Frost")
+            settings_mgr.set("general", "theme", "Sura Frost")
+            settings_mgr.set("appearance", "accent_color", "#64A8F4")
             st = configure_apple_ttk_styles(root)
             self.assertIsNotNone(st)
             from surascript.editor.code_editor import SuraScriptCodeEditor
@@ -215,9 +224,18 @@ class TestLinuxSupportAndAppleUI(unittest.TestCase):
             self.assertGreaterEqual(len(sdoc.visual_tree["nodes"]), 1)
             npc.root.destroy()
         finally:
+            settings_mgr.set("appearance", "mode", orig_mode)
+            settings_mgr.set("general", "theme", orig_gen)
+            settings_mgr.set("appearance", "accent_color", orig_accent)
+            settings_mgr.save()
             root.destroy()
 
     def test_tahoe_redesign_palettes_home_minimap_and_settings(self):
+        from surascript.config import settings_mgr
+        orig_mode = settings_mgr.get("appearance", "mode", "Sura Frost")
+        orig_gen = settings_mgr.get("general", "theme", "Sura Frost")
+        orig_accent = settings_mgr.get("appearance", "accent_color", "#64A8F4")
+
         frost = get_tahoe_palette("Sura Frost")
         dark = get_tahoe_palette("Dark")
         light = get_tahoe_palette("Light")
@@ -230,6 +248,9 @@ class TestLinuxSupportAndAppleUI(unittest.TestCase):
         root = tk.Tk()
         root.withdraw()
         try:
+            settings_mgr.set("appearance", "mode", "Sura Frost")
+            settings_mgr.set("general", "theme", "Sura Frost")
+            settings_mgr.set("appearance", "accent_color", "#64A8F4")
             from surascript.editor.code_editor import SuraScriptCodeEditor
             from surascript.editor.settings_dialog import SuraScriptSettingsDialog
             from surascript.editor.sprite_studio import SpriteStudioGUI
@@ -299,6 +320,184 @@ class TestLinuxSupportAndAppleUI(unittest.TestCase):
 
             open_log_viewer(root)
         finally:
+            settings_mgr.set("appearance", "mode", orig_mode)
+            settings_mgr.set("general", "theme", orig_gen)
+            settings_mgr.set("appearance", "accent_color", orig_accent)
+            settings_mgr.save()
+            root.destroy()
+
+    def test_live_theme_switching_sync_and_accent(self):
+        from surascript.config import settings_mgr
+        from surascript.editor.apple_theme import (
+            SURA_FROST,
+            TAHOE_DARK,
+            TAHOE_LIGHT,
+            get_tahoe_palette,
+        )
+        from surascript.editor.code_editor import SuraScriptCodeEditor
+        from surascript.editor.settings_dialog import SuraScriptSettingsDialog
+
+        orig_mode = settings_mgr.get("appearance", "mode", "Sura Frost")
+        orig_gen = settings_mgr.get("general", "theme", "Sura Frost")
+        orig_accent = settings_mgr.get("appearance", "accent_color", "#64A8F4")
+
+        # 1. Verify palette resolution across all supported theme names & accents
+        self.assertEqual(get_tahoe_palette("Dark Studio")["bg_primary"], TAHOE_DARK["bg_primary"])
+        self.assertEqual(get_tahoe_palette("Midnight Obsidian")["bg_primary"], "#09090D")
+        self.assertEqual(get_tahoe_palette("Classic Slate")["bg_primary"], "#E2E6EE")
+        self.assertEqual(get_tahoe_palette("Light")["bg_primary"], TAHOE_LIGHT["bg_primary"])
+        tinted = get_tahoe_palette("Dark", accent="#34C759")
+        self.assertEqual(tinted["accent_primary"], "#34C759")
+        self.assertEqual(tinted["accent_secondary"], "#34C759")
+        self.assertIn(get_tahoe_palette("System")["bg_primary"], (SURA_FROST["bg_primary"], TAHOE_DARK["bg_primary"]))
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            settings_mgr.set("appearance", "mode", "Sura Frost")
+            settings_mgr.set("general", "theme", "Sura Frost")
+            ed = SuraScriptCodeEditor(root)
+
+            # 2. _toggle_tahoe_theme cycles live Sura Frost -> Light -> Dark -> Custom -> Sura Frost
+            ed._toggle_tahoe_theme()
+            self.assertEqual(settings_mgr.get("appearance", "mode"), "Light")
+            self.assertEqual(ed.tahoe_pal["bg_primary"], TAHOE_LIGHT["bg_primary"])
+            self.assertEqual(ed.text_area.cget("bg"), TAHOE_LIGHT["code_bg"])
+
+            ed._toggle_tahoe_theme()
+            self.assertEqual(settings_mgr.get("appearance", "mode"), "Dark")
+            self.assertEqual(ed.tahoe_pal["bg_primary"], TAHOE_DARK["bg_primary"])
+            self.assertEqual(ed.text_area.cget("bg"), TAHOE_DARK["code_bg"])
+            self.assertEqual(ed.console.cget("bg"), TAHOE_DARK["terminal_bg"])
+
+            ed._toggle_tahoe_theme()
+            self.assertEqual(settings_mgr.get("appearance", "mode"), "Custom")
+            self.assertEqual(ed.tahoe_pal["bg_primary"], ed.root.cget("bg"))
+
+            ed._toggle_tahoe_theme()
+            self.assertEqual(settings_mgr.get("appearance", "mode"), "Sura Frost")
+            self.assertEqual(ed.tahoe_pal["bg_primary"], SURA_FROST["bg_primary"])
+
+            # 3. Settings dialog syncs general.theme <-> appearance.mode and saves/applies live
+            dlg = SuraScriptSettingsDialog(root, initial_tab=8, on_saved=ed._on_settings_applied)
+            dlg.working_vars["general.theme"].set("Sura Frost")
+            dlg._sync_theme_vars("general.theme")
+            self.assertEqual(dlg.working_vars["appearance.mode"].get(), "Sura Frost")
+            dlg.working_vars["appearance.accent_color"].set("#9B7BFF")
+            dlg._on_save()
+            self.assertEqual(ed.tahoe_pal["bg_primary"], SURA_FROST["bg_primary"])
+            self.assertEqual(ed.tahoe_pal["accent_secondary"], "#9B7BFF")
+        finally:
+            settings_mgr.set("appearance", "mode", orig_mode)
+            settings_mgr.set("general", "theme", orig_gen)
+            settings_mgr.set("appearance", "accent_color", orig_accent)
+            settings_mgr.save()
+            root.destroy()
+
+    def test_custom_theme_and_smoothing(self):
+        from surascript.config import settings_mgr
+        from surascript.editor.apple_theme import (
+            TAHOE_DARK,
+            TAHOE_LIGHT,
+            CUSTOM_THEME_PRESETS,
+            _contrast_ratio,
+            _hex_to_rgb,
+            animate_palette_transition,
+            build_custom_palette,
+            get_tahoe_palette,
+            normalize_theme_mode,
+            smooth_palette,
+        )
+        from surascript.editor.code_editor import SuraScriptCodeEditor
+        from surascript.editor.settings_dialog import SuraScriptSettingsDialog
+
+        self.assertEqual(normalize_theme_mode("Custom"), "Custom")
+        self.assertEqual(normalize_theme_mode("Özel Tema"), "Custom")
+
+        # Smoothing blends sharp custom colors harmoniously toward canvas while keeping WCAG contrast
+        sharp_colors = {
+            "bg_primary": "#10121A",
+            "bg_secondary": "#202434",
+            "bg_sidebar": "#181C2C",
+            "bg_topbar": "#1A1E2E",
+            "code_bg": "#0D1018",
+            "code_fg": "#E8EEF8",
+            "text_primary": "#F4F7FC",
+            "accent_color": "#FF4D8D",
+        }
+        raw_pal = build_custom_palette(sharp_colors, smoothing=0.0)
+        soft_pal = build_custom_palette(sharp_colors, smoothing=0.9)
+        self.assertNotEqual(raw_pal["border"], soft_pal["border"])
+        self.assertNotEqual(raw_pal["bg_sidebar"], soft_pal["bg_sidebar"])
+        # Border at high smoothing moves closer in RGB distance to bg_primary
+        def _dist(a: str, b: str) -> float:
+            r1, g1, b1 = _hex_to_rgb(a)
+            r2, g2, b2 = _hex_to_rgb(b)
+            return ((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2) ** 0.5
+        self.assertLess(_dist(soft_pal["border"], soft_pal["bg_primary"]), _dist(raw_pal["border"], raw_pal["bg_primary"]))
+        # Contrast guard prevents unreadable low-contrast combinations even on bad user input
+        bad_pal = build_custom_palette(
+            {
+                "bg_primary": "#F2F5FA",
+                "bg_secondary": "#FFFFFF",
+                "bg_sidebar": "#E6ECF5",
+                "bg_topbar": "#EDF2F8",
+                "code_bg": "#FFFFFF",
+                "code_fg": "#F5F5F5",
+                "text_primary": "#FFFFFF",
+                "accent_color": "#3B82F6",
+            },
+            smoothing=0.85,
+        )
+        self.assertGreaterEqual(_contrast_ratio(bad_pal["text_primary"], bad_pal["bg_secondary"]), 4.5)
+        self.assertGreaterEqual(_contrast_ratio(bad_pal["code_fg"], bad_pal["code_bg"]), 4.5)
+
+        orig_mode = settings_mgr.get("appearance", "mode", "Sura Frost")
+        orig_gen = settings_mgr.get("general", "theme", "Sura Frost")
+        orig_smooth = settings_mgr.get("appearance", "custom_smoothing", 0.65)
+        orig_ms = settings_mgr.get("appearance", "smooth_transition_ms", 240)
+        orig_cc = dict(settings_mgr.get("appearance", "custom_colors", {}) or {})
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            # Verify smooth animated transition steps complete cleanly
+            frames = []
+            animate_palette_transition(
+                root, TAHOE_LIGHT, TAHOE_DARK, duration_ms=60, steps=3,
+                on_step=lambda pal, is_final: frames.append((pal["bg_primary"], is_final)),
+                force_animate=True,
+            )
+            t_end = time.time() + 2.0
+            while len(frames) < 3 and time.time() < t_end:
+                root.update()
+                time.sleep(0.01)
+            self.assertEqual(len(frames), 3)
+            self.assertTrue(frames[-1][1])
+            self.assertEqual(frames[-1][0], TAHOE_DARK["bg_primary"])
+
+            # Verify SettingsDialog preset + smoothing save updates editor live
+            ed = SuraScriptCodeEditor(root)
+            dlg = SuraScriptSettingsDialog(root, initial_tab=8, on_saved=ed._on_settings_applied)
+            dlg._apply_custom_preset("Emerald Midnight")
+            dlg.working_vars["appearance.custom_smoothing"].set(0.85)
+            dlg.working_vars["appearance.smooth_transition_ms"].set(200)
+            dlg._on_save()
+
+            self.assertEqual(settings_mgr.get("appearance", "mode"), "Custom")
+            self.assertEqual(settings_mgr.get("general", "theme"), "Custom")
+            self.assertAlmostEqual(float(settings_mgr.get("appearance", "custom_smoothing")), 0.85, places=2)
+            self.assertEqual(ed.tahoe_pal["bg_primary"], CUSTOM_THEME_PRESETS["Emerald Midnight"]["colors"]["bg_primary"])
+            self.assertEqual(ed.text_area.cget("bg"), ed.tahoe_pal["code_bg"])
+            expected_soft = get_tahoe_palette("Custom", smoothing=0.85, custom_colors=CUSTOM_THEME_PRESETS["Emerald Midnight"]["colors"])
+            self.assertEqual(ed.tahoe_pal["border"], expected_soft["border"])
+        finally:
+            settings_mgr.set("appearance", "mode", orig_mode)
+            settings_mgr.set("general", "theme", orig_gen)
+            settings_mgr.set("appearance", "custom_smoothing", orig_smooth)
+            settings_mgr.set("appearance", "smooth_transition_ms", orig_ms)
+            settings_mgr.set("appearance", "custom_colors", orig_cc)
+            settings_mgr.save()
             root.destroy()
 
     def test_contrast_guard_and_3d_floating_syntax_backdrop(self):

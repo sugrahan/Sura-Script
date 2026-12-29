@@ -1,0 +1,9 @@
+# Sura Script AI büyük dosyalar - Git LFS
+telefon_sura_script_ai/*.npz filter=lfs diff=lfs merge=lfs -text
+telefon_sura_script_ai/corpus_chunk_*.json filter=lfs diff=lfs merge=lfs -text
+telefon_sura_script_ai/SuraScript_Model_Klasoru/model/*.npz filter=lfs diff=lfs merge=lfs -text
+telefon_sura_script_ai/SuraScript_Model_Klasoru/veri/corpus_chunk_*.json filter=lfs diff=lfs merge=lfs -text
+
+# Büyük derleme çıktıları
+dist/*.exe filter=lfs diff=lfs merge=lfs -text
+dist/*.apk filter=lfs diff=lfs merge=lfs -text

@@ -32,12 +32,18 @@
   - [2.18. Dördüncü Duvar ARG ve Donanım (.breakwall.* & .hardware.*)](#218-dördüncü-duvar-arg-ve-donanım-breakwall--hardware)
   - [2.19. BugEngine Kendi Kendini Onaran Motor (.bugengine.*)](#219-bugengine-kendi-kendini-onaran-motor-bugengine)
   - [2.20. Hava Durumu, Simya, İhtiyaçlar ve Diğerleri](#220-hava-durumu-simya-ihtiyaçlar-ve-diğerleri)
+  - [2.21. Engine2D Pro Donanım Fizik, Işık & Post-Process (.engine2d.*)](#221-engine2d-pro-donanım-fizik-ışık--post-process-engine2d)
+  - [2.22. SART Davranış Ağaçları (.sart.* & .behavior.*)](#222-sart-davranış-ağaçları-sart--behavior)
+  - [2.23. World Building & SUPER Game Altyapısı (.world.* & .super.*)](#223-world-building--super-game-altyapısı-world--super)
+  - [2.24. Gelişmiş 3D Animasyon & VRoid/Blender Ek Komutları (.anim.*)](#224-gelişmiş-3d-animasyon--ek-komutlar-anim)
+  - [2.25. Legacy (`KATEGORI:KOMUT`) Geriye Dönük Uyumluluk Matrisi (Tüm 80 Eşleme)](#225-legacy-kategorikomut-geriye-dönük-uyumluluk-matrisi-tüm-80-eşleme)
 - [3. Tam Çalışır Eğitici Örnek Betikler](#3-tam-çalışır-eğitici-örnek-betikler)
   - [Örnek 1: RPG Karakter & Görev Döngüsü](#örnek-1-rpg-karakter--görev-döngüsü)
   - [Örnek 2: 3D SuraGL Sinematik Sahne Kurulumu](#örnek-2-3d-suragl-sinematik-sahne-kurulumu)
   - [Örnek 3: FPS Recoil ve Balistik Atış Mekaniği](#örnek-3-fps-recoil-ve-balistik-atış-mekaniği)
   - [Örnek 4: Mobil Dokunmatik Kontroller](#örnek-4-mobil-dokunmatik-kontroller)
   - [Örnek 5: Shadow Memory & Şifreli Kayıt](#örnek-5-shadow-memory--şifreli-kayıt)
+  - [Örnek 6: Legacy ve Modern Karışık Uyumluluk Betiği](#örnek-6-legacy-ve-modern-karışık-uyumluluk-betiği)
 
 ---
 
@@ -576,6 +582,172 @@ Hatalı betikleri tarama, yazım hatalarını otomatik düzeltme ve çalışma z
 
 ---
 
+### 2.21. Engine2D Pro Donanım Fizik, Işık & Post-Process (.engine2d.*)
+Gelişmiş 2D fizik eklemleri, ışın atışı (raycast), gölge engelleyiciler, tween animasyonları, hitstop ve GPU ekran sonrası efektleri.
+
+| Komut | Parametreler | Açıklama | Örnek |
+| :--- | :--- | :--- | :--- |
+| `.engine2d.physics.gravity` | `gx`, `gy` | 2D fizik dünyası yerçekimi vektörünü ayarlar. | `.engine2d.physics.gravity/0/980` |
+| `.engine2d.physics.body.add` | `id`, `x`, `y`, `w`, `h`, `kutle`, `statik` | Dikdörtgen fizik gövdesi ekler. | `.engine2d.physics.body.add/kutu/200/100/40/40/1.0/false` |
+| `.engine2d.physics.circle.add` | `id`, `x`, `y`, `yaricap`, `kutle` | Dairesel fizik gövdesi ekler. | `.engine2d.physics.circle.add/top/300/120/16/1.0` |
+| `.engine2d.physics.pin_joint` | `id`, `body_a`, `body_b`, `x`, `y` | İki 2D fizik gövdesini menteşe eklemiyle bağlar. | `.engine2d.physics.pin_joint/ek1/k1/k2/200/150` |
+| `.engine2d.physics.spring_joint` | `id`, `body_a`, `body_b`, `uzunluk`, `sertlik` | Yay bağlantısı oluşturur. | `.engine2d.physics.spring_joint/yay1/k1/k2/80/0.6` |
+| `.engine2d.physics.impulse` | `body_id`, `ix`, `iy` | Fizik gövdesine anlık itki uygular. | `.engine2d.physics.impulse/kutu/150/-300` |
+| `.engine2d.physics.raycast` | `x1`, `y1`, `x2`, `y2`, `hedef_var` | 2D ışın atıp çarpan ilk nesne bilgisini döndürür. | `.engine2d.physics.raycast/0/0/400/200/hit` |
+| `.engine2d.light.ambient` | `renk`, `alfa` | Ortam aydınlatma düzeyini ayarlar. | `.engine2d.light.ambient/#0a0e18/0.78` |
+| `.engine2d.light.add` | `id`, `x`, `y`, `yaricap`, `renk`, `guc` | Dinamik 2D ışık kaynağı ekler. | `.engine2d.light.add/fener/400/300/220/#ffd27f/1.0` |
+| `.engine2d.light.occluder` | `id`, `x`, `y`, `w`, `h` | Gerçekçi gölge kesen engel kutusu ekler. | `.engine2d.light.occluder/duvar1/300/200/60/120` |
+| `.engine2d.postprocess.bloom` | `aktif`, `esik`, `guc` | 2D parlama (Bloom) efektini açar/ayarlar. | `.engine2d.postprocess.bloom/true/0.65/1.2` |
+| `.engine2d.postprocess.vignette` | `aktif`, `guc` | Kenar karartma (Vignette) efekti ekler. | `.engine2d.postprocess.vignette/true/0.35` |
+| `.engine2d.postprocess.crt` | `aktif`, `tarama_cizgisi` | Retro CRT tarama çizgisi filtresi uygular. | `.engine2d.postprocess.crt/true/0.4` |
+| `.engine2d.postprocess.chromatic` | `aktif`, `kayma` | Renk sapması (Chromatic Aberration) uygular. | `.engine2d.postprocess.chromatic/true/2.0` |
+| `.engine2d.tween.to` | `hedef`, `ozellik`, `deger`, `sure_sn` | Özellikler arasında akıcı eğri geçişi başlatır. | `.engine2d.tween.to/kutu/x/500/0.6` |
+| `.engine2d.hitstop` | `sure_sn` | Darbe anı dondurma (Hitstop) uygular. | `.engine2d.hitstop/0.06` |
+| `.engine2d.world.generate.dungeon` | `id`, `kolon`, `satir`, `tohum` | Prosedürel 2D zindan katmanı oluşturur. | `.engine2d.world.generate.dungeon/d1/48/32/42` |
+| `.engine2d.benchmark.run` | *(Opsiyonel)* | 10 testlik 2D Engine Benchmark Center'ı çalıştırır. | `.engine2d.benchmark.run` |
+| `.engine2d.diagnostic.audit` | *(Opsiyonel)* | 2D Diagnostic Center sağlık raporunu çıkarır. | `.engine2d.diagnostic.audit` |
+
+---
+
+### 2.22. SART Davranış Ağaçları (.sart.* & .behavior.*)
+Sura Artificial Runtime Tree (`.sart`) dosyalarını yükleme, derleme, varlıklara bağlama, kara tahta (Blackboard) okuma/yazma ve çalışma zamanında tick etme.
+
+| Komut | Parametreler | Açıklama | Örnek |
+| :--- | :--- | :--- | :--- |
+| `.sart.load` | `dosya_yolu`, `[takma_ad]` | `.sart` belgesini yükler ve derlenmiş ağacı önbelleğe alır. | `.sart.load/behaviors/muhafiz.sart/muhafiz` |
+| `.sart.compile` | `kaynak_sart`, `[hedef_sartc_json]` | `.sart` dosyasını çalışma zamanı `.sartc.json` biçimine derler. | `.sart.compile/behaviors/muhafiz.sart` |
+| `.sart.bind` | `varlik_id`, `agac_veya_yol` | NPC/düşmana davranış ağacını bağlar. | `.sart.bind/npc_1/muhafiz` |
+| `.sart.emit_event` | `olay_adi` | SART olay kancasını tetikler. | `.sart.emit_event/player_spotted` |
+| `.behavior.tree.bind` | `varlik_id`, `agac_yolu` | Varlığa davranış ağacı bağlar. | `.behavior.tree.bind/enemy_1/behaviors/patrol.sart` |
+| `.behavior.tree.tick` | `varlik_id` | Bağlı davranış ağacını bir adım yürütür. | `.behavior.tree.tick/enemy_1` |
+| `.behavior.tree.tick_all` | *(Parametresiz)* | Sahnede bağlı tüm davranış ağaçlarını günceller. | `.behavior.tree.tick_all` |
+| `.behavior.tree.set_blackboard` | `varlik_id`, `anahtar`, `deger` | Davranış ağacı kara tahtasına değer yazar. | `.behavior.tree.set_blackboard/enemy_1/alert/true` |
+| `.behavior.tree.get_blackboard` | `varlik_id`, `anahtar`, `hedef_var` | Kara tahta anahtarını değişkene okur. | `.behavior.tree.get_blackboard/enemy_1/alert/alarm_var` |
+
+---
+
+### 2.23. World Building & SUPER Game Altyapısı (.world.* & .super.*)
+Gerçek dünya şehir/harita içe aktarma, metrik GeoOrigin koordinatları, araç fiziği, dinamik hava-zaman döngüsü ve performans profili.
+
+| Komut | Parametreler | Açıklama | Örnek |
+| :--- | :--- | :--- | :--- |
+| `.world.import.city` | `sehir_adi`, `yaricap_km`, `mod` (`2d`/`3d`) | Gerçek şehir haritasını 2D karo veya 3D sahne olarak yükler. | `.world.import.city/Karacabey/1.2/3d` |
+| `.world.load.2d` | `harita_yolu` | World Building 2D proje dosyasını sahneye yükler. | `.world.load.2d/maps/sehir_2d.json` |
+| `.world.load.3d` | `harita_yolu` | World Building 3D proje dosyasını sahneye yükler. | `.world.load.3d/maps/sehir_3d.json` |
+| `.world.procgen.island` | `tohum`, `boyut` | Prosedürel ada arazisi oluşturur. | `.world.procgen.island/777/128` |
+| `.super.world.set_origin` | `enlem`, `boylam`, `rakim_m` | Metrik UTM/GeoOrigin dünya çapası kurar. | `.super.world.set_origin/40.2159/28.3590/38.0` |
+| `.super.vehicle.spawn` | `arac_id`, `x`, `y`, `z` | Fizik tabanlı araç nesnesi doğurur. | `.super.vehicle.spawn/car1/0/0/0` |
+| `.super.env.set_weather` | `hava`, `saat` | Dinamik atmosfer + gün ışığı saatini SuraGL ile eşitler. | `.super.env.set_weather/rain/14.5` |
+| `.super.perf.report` | `hedef_var` | FPS ve kare süresi özetini değişkene yazar. | `.super.perf.report/perf_rapor` |
+| `.suragl.world.set_terrain` | `kolon`, `satir`, `gen`, `der`, `su`, `b64` | Heykel/şehir özel arazi yüksekliğini SuraGL GPU shader'ına yükler. | *(World Builder otomatik üretir)* |
+
+---
+
+### 2.24. Gelişmiş 3D Animasyon & Ek Komutlar (.anim.*)
+
+| Komut | Parametreler | Açıklama | Örnek |
+| :--- | :--- | :--- | :--- |
+| `.anim.model.play` | `ornek_id`, `anim`, `dongu`, `hiz` | 3D model animasyonunu oynatır (`.model.anim.play` eşleniği). | `.anim.model.play/hero/walk/true/1.0` |
+| `.anim.model.crossfade` | `ornek_id`, `hedef_anim`, `sure` | İki animasyon arasında yumuşak geçiş yapar. | `.anim.model.crossfade/hero/run/0.25` |
+| `.anim.model.speed` | `ornek_id`, `hiz` | Animasyon oynatma hızını değiştirir. | `.anim.model.speed/hero/1.5` |
+| `.anim.model.pause` / `resume` / `stop` | `ornek_id` | Animasyonu duraklatır, devam ettirir veya sıfırlar. | `.anim.model.pause/hero` |
+| `.anim.model.list` | `ornek_id`, `hedef_var` | Modeldeki tüm animasyon kliplerini değişkene yazar. | `.anim.model.list/hero/klipler` |
+| `.anim.model.get.current` | `ornek_id`, `hedef_var` | Etkin animasyon adını okur. | `.anim.model.get.current/hero/aktif_anim` |
+
+---
+
+### 2.25. Legacy (`KATEGORI:KOMUT`) Geriye Dönük Uyumluluk Matrisi (Tüm 80 Eşleme)
+
+SuraScript 2027.01, v1.x dönemindeki `KATEGORI:EYLEM arg1, arg2` biçimini **hem doğrudan çalışma zamanında** (`SuraScriptRunner`, `commands_hub`, `LivePreview`, `Swift SuraScriptRuntime`) **hem de BugEngine 2.0 otomatik modernizasyonunda** eksiksiz destekler:
+- **Büyük/küçük harf duyarsızlığı:** `GAMEPLAY:SET_HP 100` veya `gameplay:set_hp 100` aynı şekilde çalışır.
+- **Tırnak koruması:** `"• W / A / S / D"` veya `"Merhaba, dünya"` gibi metin içindeki `/` ve `,` karakterleri argüman ayracına dönüşmez; tırnaklar ve değişkenler (`$skor`) korunur.
+- **İki Yönlü Yürütme:** Eski projeleri değiştirmeden doğrudan çalıştırabilir veya `BugEngine` (`python surascript/main.py fix <dosya>`) ile tek komutta modern `.kategori.eylem/...` sözdizimine yükseltebilirsiniz.
+
+| Legacy Komut | Modern Dot-Notation Karşılığı | Parametre İmzası |
+| :--- | :--- | :--- |
+| `ASSETS:LOAD_MAP` | `.assets.load.map` | `name` |
+| `ASSETS:REGISTER_ANIMATION` | `.assets.register.animation` | `name, frames_data, fps_ticks=10, color='white'` |
+| `ASSETS:REGISTER_MAP` | `.assets.register.map` | `name, map_text` |
+| `ASSETS:REGISTER_SPRITE` | `.assets.register.sprite` | `name, path_or_lines, *args, color='white'` |
+| `CAMERA2D:FOLLOW` | `.camera2d.follow` | `target_x, target_y, lerp=0.1` |
+| `CAMERA2D:POS` | `.camera2d.pos` | `x, y` |
+| `CAMERA2D:SHAKE` | `.camera2d.shake` | `intensity=8.0, duration=0.3` |
+| `CAMERA2D:ZOOM` | `.camera2d.zoom` | `factor=1.0, immediate=False` |
+| `DRAW2D:CIRCLE` | `.draw2d.circle` | `x, y, r, color='white', fill=True` |
+| `DRAW2D:LINE` | `.draw2d.line` | `x1, y1, x2, y2, color='white', width=1` |
+| `DRAW2D:RECT` | `.draw2d.rect` | `x, y, w, h, color='white', fill=True, radius=0` |
+| `DRAW2D:TEXT` | `.draw2d.text` | `x, y, text, size=18, color='white', shadow=None` |
+| `ENEMY:REMOVE` | `.enemy.remove` | `e_id` |
+| `ENEMY:SPAWN` | `.enemy.spawn` | `*args` |
+| `ENEMY:UPDATE_AI` | `.enemy.update.ai` | *(parametresiz)* |
+| `ENGINE2D:CLEAR` | `.engine2d.clear` | `color='#10141e'` |
+| `ENGINE2D:CLEAR_SCREEN` | `.surascriptengine.clear.screen` | *(parametresiz)* |
+| `ENGINE2D:INIT` | `.engine2d.init` | `width=1280, height=720, title='SuraScript 2D Studio'` |
+| `ENGINE2D:INIT_SCREEN` | `.surascriptengine.init.screen` | `width=80, height=24` |
+| `ENGINE2D:MOVE_PLAYER` | `.surascriptengine.move.player` | `dx, dy` |
+| `ENGINE2D:RENDER` | `.surascriptengine.render` | *(parametresiz)* |
+| `ENGINE2D:SET_CAMERA` | `.surascriptengine.set.camera` | `x, y, z=None` |
+| `ENGINE2D:SPAWN_TILE` | `.surascriptengine.spawn.tile` | `x, y, char, color='white', solid=False` |
+| `GAMEPLAY:ADD_COIN` | `.gameplay.add.coin` | `amount` |
+| `GAMEPLAY:ADD_GOLD` | `.gameplay.add.coin` | `amount` |
+| `GAMEPLAY:ADD_ITEM` | `.gameplay.add.item` | `item_id, name='', item_type='misc', qty=1` |
+| `GAMEPLAY:ADD_XP` | `.gameplay.add.xp` | `amount` |
+| `GAMEPLAY:COMPLETE_QUEST` | `.gameplay.complete.quest` | `q_id` |
+| `GAMEPLAY:HEAL` | `.gameplay.heal` | `amount` |
+| `GAMEPLAY:LOAD_STATE` | `.gameplay.load.save` | `filepath='savegame.json'` |
+| `GAMEPLAY:LOG` | `.gameplay.log` | `msg` |
+| `GAMEPLAY:REMOVE_ITEM` | `.gameplay.remove.item` | `item_id, qty=1` |
+| `GAMEPLAY:SAVE_STATE` | `.gameplay.save` | `filepath='savegame.json'` |
+| `GAMEPLAY:SET_FLAG` | `.gameplay.set.flag` | `key, value` |
+| `GAMEPLAY:SET_HP` | `.gameplay.set.hp` | `value` |
+| `GAMEPLAY:SET_MAX_HP` | `.gameplay.set.max.hp` | `value` |
+| `GAMEPLAY:START_QUEST` | `.gameplay.start.quest` | `q_id, title='', target=1` |
+| `GAMEPLAY:TAKE_DAMAGE` | `.gameplay.take.damage` | `amount` |
+| `GAMEPLAY:USE_ITEM` | `.gameplay.use.item` | `item_id` |
+| `IMAGE:DRAW_BAR` | `.image.draw.bar` | `x, y, width, current, maximum, color='bright_green', label=''` |
+| `IMAGE:DRAW_BOX` | `.image.draw.box` | `x, y, w, h, title='', fg='white'` |
+| `IMAGE:DRAW_TEXT` | `.image.draw.text` | `x, y, text, fg='white'` |
+| `INPUT:BIND_KEY` | `.input.bind.key` | `key, action` |
+| `INPUT:CLEAR_KEYS` | `.input.clear.keys` | *(parametresiz)* |
+| `LIGHT2D:AMBIENT` | `.light2d.ambient` | `color='#0e111a', alpha=0.85` |
+| `LIGHT2D:CLEAR` | `.light2d.clear` | *(parametresiz)* |
+| `LIGHT2D:POINT` | `.light2d.point` | `x, y, radius=140, color='#ffd27f', intensity=1.0, flicker=False` |
+| `MUSIC:BEEP` | `.music.beep` | `freq=440, duration_ms=100` |
+| `MUSIC:PLAY_BGM` | `.music.play.bgm` | `bgm_name` |
+| `MUSIC:PLAY_SFX` | `.music.play.sfx` | `sfx_name` |
+| `MUSIC:SET_VOLUME` | `.music.set.volume` | `volume` |
+| `MUSIC:STOP_BGM` | `.music.stop.bgm` | *(parametresiz)* |
+| `PARTICLE:CLEAR` | `.particle.clear` | *(parametresiz)* |
+| `PARTICLE:DRAW` | `.particle.draw` | *(parametresiz)* |
+| `PARTICLE:EMIT` | `.particle.emit` | `preset, x, y, count=25` |
+| `PARTICLE:UPDATE` | `.particle.update` | `dt=0.016` |
+| `SPRITE:ANIM` | `.sprite.anim` | `sheet_id, anim_name, frames_str, fps=10, loop=True` |
+| `SPRITE:CREATE` | `.sprite.create` | `sprite_id, width, height, color='white'` |
+| `SPRITE:DRAW` | `.sprite.draw` | `sprite_id, x, y, scale=1.0, rot=0.0, alpha=1.0, flip_x=False, flip_y=False` |
+| `SPRITE:DRAW_WORLD` | `.sprite.draw_world` | `sprite_id, x, y, scale=1.0, rot=0.0, alpha=1.0, flip_x=False, flip_y=False` |
+| `SPRITE:LOAD` | `.sprite.load` | `sprite_id, file_path` |
+| `SPRITE:SHEET` | `.sprite.sheet` | `sheet_id, file_path, frame_w, frame_h, spacing=0, margin=0` |
+| `SURAGL:ADD_LIGHT` | `.suragl.add.light` | `l_id, x, y, z, r=1.0, g=0.7, b=0.3, intensity=3.5, radius=12.0` |
+| `SURAGL:INIT` | `.suragl.init` | `width=1280, height=720, title='SuraGL 3D Hybrid Engine'` |
+| `SURAGL:RENDER_FRAME` | `.suragl.render.frame` | *(parametresiz)* |
+| `SURAGL:RUN_LOOP` | `.suragl.run.loop` | *(parametresiz)* |
+| `SURAGL:SET_CAMERA` | `.suragl.set.camera` | `x, y, z, pitch=-5.0, yaw=-90.0` |
+| `SURAGL:SET_LUT` | `.suragl.set.lut` | `theme` |
+| `SURAGL:SET_POST` | `.suragl.set.post` | `bloom=1, godrays=1, ssao=1, ascii_hybrid=1` |
+| `SURAGL:SET_SKYBOX` | `.suragl.set.skybox` | `theme='day'` |
+| `TILEMAP:CREATE` | `.tilemap.create` | `tilemap_id, cols=60, rows=40, tile_size=32` |
+| `TILEMAP:DRAW` | `.tilemap.draw` | `tilemap_id` |
+| `TILEMAP:FROM_ASCII` | `.tilemap.from_ascii` | `tilemap_id, ascii_str, tile_size=32` |
+| `TILEMAP:SET_SOLID` | `.tilemap.set_solid` | `tilemap_id, tile_id, is_solid=True` |
+| `TILEMAP:SET_TILE` | `.tilemap.set_tile` | `tilemap_id, layer_name, col, row, tile_id` |
+| `TIME:SLEEP` | `.time.sleep` | `ms=100` |
+| `UI:DRAW_HUD` | `.ui.draw.hud` | *(parametresiz)* |
+| `UI:SHOW_DIALOGUE` | `.ui.show.dialogue` | `speaker, message` |
+| `UI:TYPEWRITER` | `.ui.typewriter.text` | `x, y, text, fg='white', delay_ms=25` |
+| `UI:TYPEWRITER_TEXT` | `.ui.typewriter.text` | `x, y, text, fg='white', delay_ms=25` |
+
+---
+
 ## 3. Tam Çalışır Eğitici Örnek Betikler
 
 ### Örnek 1: RPG Karakter & Görev Döngüsü
@@ -728,6 +900,24 @@ $kayit_metni = "SEVIYE:45|ALTIN:50000|ZIRH:EFSANEVI"
 // İlerlemeyi Güvenle Geri Çöz ve Oku
 .data.decrypt.read/saves/slot_pro.sav/okunan_veri/SupraSecureKey2027
 .ui.typewriter.text/Karakter bilgileri basariyla dogrulandi./20/green
+```
+
+---
+
+### Örnek 6: Legacy ve Modern Karışık Uyumluluk Betiği
+```sura
+// Kademe 1 & 2: Legacy ve Modern komutlar aynı projede güvenle bir arada çalışır
+$baslangic_altin = 120
+GAMEPLAY:SET_HP 100
+GAMEPLAY:ADD_GOLD $baslangic_altin
+.gameplay.add.xp/250
+
+// Harita ve görseller (tırnak içindeki '/' ayracı korunur)
+ASSETS:REGISTER_MAP mini_oda, "#####\n#@.$#\n#####"
+ASSETS:LOAD_MAP mini_oda
+IMAGE:DRAW_BOX 4, 2, 46, 8, "SURASCRIPT LEGACY OK", "bright_cyan"
+IMAGE:DRAW_TEXT 6, 5, "Kontroller: W / A / S / D | H: Iksir", "bright_yellow"
+ENGINE2D:RENDER
 ```
 
 ---

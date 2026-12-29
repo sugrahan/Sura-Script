@@ -1,0 +1,46 @@
+{"instruction":"Sura Script'te bir oyuncunun canını nasıl 100 yaparım?","response":".gameplay.set.hp/100\nEXIT"}
+{"instruction":"Sura Script'te değişken nasıl tanımlanır?","response":"VAR $isim = değer\nÖrnek: VAR $can = 100\nVAR $altin = 50"}
+{"instruction":"Sura Script'te sonsuz döngü nasıl yazılır ve nasıl durdurulur?","response":"LABEL dongu\nSLEEP 1000\nGOTO dongu\n# Durdurmak için: EXIT"}
+{"instruction":"Sura Script'te kategori hiyerarşisi nedir ve sıralama nasıl olmalı?","response":"10 kademe vardır: data(1) → gameplay(2) → assets(3) → world(4) → audio(5) → input(6) → physics(7) → ai(8) → ui(9) → runtime(10). Yüksek kademeden düşüğe geçiş serbesttir."}
+{"instruction":"Sura Script'te bir düşman nasıl oluşturulur?","response":".ai.enemy.spawn/orc,30,40\n.ai.enemy.set_behavior/orc,patrol\nEXIT"}
+{"instruction":"Sura Script'te NPC nasıl oluşturulup konuşturulur?","response":".ai.npc.spawn/goblin,10,20\n.ai.npc.say/goblin,Merhaba!\n.ai.npc.set_personality/goblin,macera_sever\nEXIT"}
+{"instruction":"Sura Script'te arka plan müziği nasıl oynatılır?","response":".audio.play.bgm/ana_tezahürat\n.music.set.volume/0.6\nEXIT"}
+{"instruction":"Sura Script'te ses efekti nasıl oynatılır?","response":".audio.play.sfx/zil\n.audio.set.volume/0.7\nEXIT"}
+{"instruction":"Sura Script'te bir harita nasıl yüklenir ve parçalara bölünür?","response":".world.load.2d/maze_01\n.chunk.create/0,0\n.chunk.generate.features/0,0\nEXIT"}
+{"instruction":"Sura Script'te UI paneli nasıl gösterilir ve metin güncellenir?","response":".ui.show_panel/hud\n.ui.set_text/can_label,$hp\n.ui.show_message/Merhaba!\nEXIT"}
+{"instruction":"Sura Script'te can 0'a düğünde oyun bitiş nasıl yapılır?","response":"IF $can <= 0 GOTO ölüm\nLABEL ölüm\n.ui.show_message/Oyun Bitti!\n.audio.play.sfx/ölüm_sesi\nEXIT"}
+{"instruction":"Sura Script'te bir görev nasıl başlatılır ve tamamlanır?","response":".data.quest/maze_01,başladı\n.gameplay.start.quest/maze_01\n.data.quest/maze_01,tamamlandı\n.gameplay.complete.quest/maze_01\nEXIT"}
+{"instruction":"Sura Script'te para nasıl eklenir?","response":".data.coin/100\nveya\n.gameplay.add.coin/100\nEXIT"}
+{"instruction":"Sura Script'te envantere eşya nasıl eklenir?","response":".data.item/kılıç\n.gameplay.add.item/kılıç\nEXIT"}
+{"instruction":"Sura Script'te 3D sahne nasıl başlatılır?","response":".suragl.init\n.suragl.set.camera/ana_kamera\n.suragl.add.light/ana,10,20,30\n.suragl.render.frame\n.suragl.run.loop/60\nEXIT"}
+{"instruction":"Sura Script'te kamera nasıl konumlandırılır?","response":".surascript.3d.camera.pos/0,10,0\n.surascript.3d.camera.look/0,0,0\nEXIT"}
+{"instruction":"Sura Script'te fizik ağırlığı nasıl ayarlanır?","response":".physics.set.gravity/9.8\nEXIT"}
+{"instruction":"Sura Script'te çarpışma nasıl etkinleştirilir?","response":".physics.enable.collision/nesne\nEXIT"}
+{"instruction":"Sura Script'te veriyi nasıl şifreler ve şifresini çözerim?","response":".data.encrypt.write/dosya,veri\n.data.decrypt.read/dosya\nEXIT"}
+{"instruction":"Sura Script'te JSON nasıl çözümlenir?","response":".data.json.parse/$json_dizesi\nEXIT"}
+{"instruction":"Sura Script'te diziler (array) nasıl kullanılır?","response":".data.array.create/$liste\n.data.array.push/$liste,eleman\n.data.array.remove/$liste,0\nEXIT"}
+{"instruction":"Sura Script'te IF koşulu nasıl yazılır?","response":"IF $can <= 0 GOTO ölüm\n# Tek satırda, GOTO ile bitmeli"}
+{"instruction":"Sura Script'te etiket ve GOTO nasıl kullanılır?","response":"LABEL başla\nGOTO başla\nLABEL bitir\nEXIT"}
+{"instruction":"Sura Script'te ekran sallama efekti nasıl yapılır?","response":".ui.shake.screen/şiddet,8\nEXIT"}
+{"instruction":"Sura Script'te makine yazısı (typewriter) efekti nasıl yapılır?","response":".ui.typewriter.text/Sistem hazır...\nEXIT"}
+{"instruction":"Sura Script'te bildirim nasıl gösterilir?","response":".ui.show.notification/Yeni eşya elde edildi!\nEXIT"}
+{"instruction":"Sura Script'te envanter nasıl gösterilir?","response":".ui.show.inventory\nEXIT"}
+{"instruction":"Sura Script'te söyleşi nasıl başlatılır?","response":".ui.dialogue.show/köylü_01,Merhaba!\n.ui.dialogue.choice/Evet,Hayır\nEXIT"}
+{"instruction":"Sura Script'te mobil kontroller nasıl etkinleştirilir?","response":".mobile.controls.enable\n.mobile.touch.enable\n.mobile.haptic/hafif\nEXIT"}
+{"instruction":"Sura Script'te klavyeden tuş nasıl bağlanır?","response":".input.bind.key/w,ileri\n.input.bind.key/a,sol\nEXIT"}
+{"instruction":"Sura Script'te zaman nasıl geri alınır (rewind)?","response":".time.rewind/3\nEXIT"}
+{"instruction":"Sura Script'te zaman ölçeği nasıl ayarlanır?","response":".time.scale/0.5\nEXIT"}
+{"instruction":"Sura Script'te ekran görüntüsü nasıl alınır?","response":".engine2d.screenshot/kayit.png\nEXIT"}
+{"instruction":"Sura Script'te ışık nasıl eklenir?","response":".suragl.add.light/ana,10,20,30\n.suragl.light.set.color/ana,255,255,255\nEXIT"}
+{"instruction":"Sura Script'te malzeme (PBR) nasıl ayarlanır?","response":".suragl.material.pbr/nesne,metalik\n.suragl.material.emission/nesne,0.2\nEXIT"}
+{"instruction":"Sura Script'te部分 ekran çubuğu (can barı) nasıl çizilir?","response":".image.draw.bar/10,10,100,20,$hp\n.ui.draw.hud\nEXIT"}
+{"instruction":"Sura Script'te sprite nasıl yüklenip çizilir?","response":".assets.load.sprite/kahraman,karakter.png\n.sprite.create/kahraman,10,20\n.sprite.draw/kahraman\nEXIT"}
+{"instruction":"Sura Script'te animasyon nasıl oynatılır?","response":".sprite.anim/kahraman,koşu\n.image.play.anim/kahraman\nEXIT"}
+{"instruction":"Sura Script'te partikül emisörü nasıl oluşturulur?","response":".particle.create.emitter/ates,0,0\n.particle.emit/ates,50\nEXIT"}
+{"instruction":"Sura Script'te tilemap nasıl oluşturulur?","response":".tilemap.create/harita_01\n.tilemap.from_ascii/harita_01,harita.txt\n.tilemap.set_tile/harita_01,0,0,yer\n.tilemap.set_solid/harita_01,0,0,true\nEXIT"}
+{"instruction":"Sura Script'te web API isteği nasıl yapılır?","response":".web.api.get/https://api.example.com/veri\nEXIT"}
+{"instruction":"Sura Script'te dosya nasıl oluşturulur ve yazılır?","response":".file.create.folder/kayitlar\n.file.write.json/kayitlar/veri.json,$veri\nEXIT"}
+{"instruction":"Sura Script'te işletim sistemi bilgisi nasıl alınır?","response":".os.get.sysinfo\nEXIT"}
+{"instruction":"Sura Script'te hava durumu nasıl ayarlanır?","response":".weather.set/güneşli\nEXIT"}
+{"instruction":"Sura Script'te silah nasıl oluşturulur ve mermi ayarlanır?","response":".weapon.create/ak47\n.weapon.set.ammo/ak47,30\n.weapon.reload/ak47\nEXIT"}
+{"instruction":"Sura Script'te başlangıçtan bitişe tam bir oyun döngüsü nasıl yazılır?","response":"# Veri → Oyun → Dünya → Ses → Girdi → Fizik → AI → UI → Çalışma zamanı\n.data.coin/50\n.gameplay.set.hp/100\n.world.load.2d/maze_01\n.audio.play.bgm/ana_tezahürat\n.input.enable/keyboard\n.physics.enable_gravity/9.8\n.ai.npc.spawn/goblin,10,20\n.ui.show_panel/hud\n.runtime.loop/60\nEXIT"}

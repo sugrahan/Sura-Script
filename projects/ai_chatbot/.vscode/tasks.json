@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Sura Shield — Harici IDE Engeli",
+      "type": "shell",
+      "windows": {
+        "command": "powershell -NoProfile -Command \"Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('[SURA SHIELD HATA] 'ai_chatbot' projesi yalnizca Sura Script'e ozeldir! Baska IDE'ler tarafindan acilamaz veya duzenlenemez.', 'Sura Shield — Erişim Engellendi', 'OK', 'Error'); Write-Error '[SURA SHIELD HATA] 'ai_chatbot' projesi yalnizca Sura Script'e ozeldir! Baska IDE'ler tarafindan acilamaz veya duzenlenemez.'; exit 1\""
+      },
+      "linux": {
+        "command": "echo \"[SURA SHIELD HATA] 'ai_chatbot' projesi yalnizca Sura Script'e ozeldir! Baska IDE'ler tarafindan acilamaz veya duzenlenemez.\" >&2; exit 1"
+      },
+      "osx": {
+        "command": "osascript -e 'display alert \"Sura Shield Hata\" message \"[SURA SHIELD HATA] 'ai_chatbot' projesi yalnizca Sura Script'e ozeldir! Baska IDE'ler tarafindan acilamaz veya duzenlenemez.\" as critical'; exit 1"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

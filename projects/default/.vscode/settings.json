@@ -1,0 +1,30 @@
+{
+  "__sura_exclusive_guard__": true,
+  "files.exclude": {
+    "**/*.ss": true,
+    "**/*.sart": true,
+    "**/*.sproj": true,
+    "**/*.sreplay": true,
+    "**/*.sprof": true,
+    "**/*.strace": true,
+    "**/*.sdiag": true,
+    "**/*.sbench": true,
+    "**/*.sassert": true,
+    "**/*.ssnap": true,
+    "**/.sura_exclusive.lock": true,
+    "**/.idea": true
+  },
+  "search.exclude": {
+    "**/*.ss": true,
+    "**/*.s*": true
+  },
+  "files.readonlyInclude": {
+    "**/*": true
+  },
+  "task.allowAutomaticTasks": "on",
+  "security.workspace.trust.enabled": true,
+  "python.analysis.ignore": [
+    "**/*"
+  ],
+  "__sura_notice__": "HATA: Bu proje yalnizca Sura Script / Sura File Studio tarafindan acilabilir!"
+}

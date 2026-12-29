@@ -1,6 +1,6 @@
 {
   "general": {
-    "theme": "Dark Studio",
+    "theme": "Midnight Obsidian",
     "editor_font_family": "Consolas",
     "editor_font_size": 12,
     "editor_tab_size": 4,
@@ -103,10 +103,22 @@
     "ai_fallback_on_error": true
   },
   "appearance": {
-    "mode": "Dark",
+    "mode": "Midnight Obsidian",
     "accent_color": "#64A8F4",
     "ui_scale": 1.0,
     "animations_enabled": true,
-    "glass_transparency": 0.25
+    "glass_transparency": 0.25,
+    "custom_smoothing": 0.65,
+    "smooth_transition_ms": 240,
+    "custom_colors": {
+      "bg_primary": "#161B26",
+      "bg_secondary": "#1F2636",
+      "bg_sidebar": "#1A202E",
+      "bg_topbar": "#1D2434",
+      "code_bg": "#111622",
+      "code_fg": "#E6EDF7",
+      "text_primary": "#F2F6FC",
+      "accent_color": "#7C8CFF"
+    }
   }
 }

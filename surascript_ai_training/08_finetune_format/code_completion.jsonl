@@ -1,0 +1,26 @@
+{"prompt":"LABEL başla\nVAR $can = 100\n.gameplay.set.hp/","completion":"$can\n.ui.show_message/Can: $can\nEXIT"}
+{"prompt":"IF $can <= 0 ","completion":"GOTO ölüm\nLABEL ölüm\n.ui.show_message/Oyun Bitti!\nEXIT"}
+{"prompt":".audio.play.","completion":"bgm/ana_tezahürat\n.music.set.volume/0.6\nEXIT"}
+{"prompt":".ai.npc.spawn/","completion":"goblin,10,20\n.ai.npc.say/goblin,Merhaba!\nEXIT"}
+{"prompt":".world.load.","completion":"2d/maze_01\n.chunk.create/0,0\nEXIT"}
+{"prompt":".ui.show_","completion":"panel/hud\n.ui.set_text/can_label,$hp\nEXIT"}
+{"prompt":".data.coin/","completion":"100\n.gameplay.add.xp/50\nEXIT"}
+{"prompt":".suragl.","completion":"init\n.suragl.add.light/ana,10,20,30\n.suragl.render.frame\nEXIT"}
+{"prompt":".physics.set.","completion":"gravity/9.8\n.physics.enable.collision/nesne\nEXIT"}
+{"prompt":".ai.enemy.spawn/","completion":"orc,30,40\n.ai.enemy.set_behavior/orc,patrol\n.behavior.tree.run/orc_ai\nEXIT"}
+{"prompt":".data.encrypt.","completion":"write/gizli_dosya,veri\n.data.decrypt.read/gizli_dosya\nEXIT"}
+{"prompt":".input.bind.","completion":"key/w,ileri\n.input.bind.key/a,sol\nEXIT"}
+{"prompt":".npc.patrol.","completion":"add_waypoint/goblin,10,20\n.add_waypoint/goblin,100,20\nEXIT"}
+{"prompt":".image.draw.","completion":"bar/10,10,100,20,$hp\n.ui.draw.hud\nEXIT"}
+{"prompt":".time.","completion":"rewind/3\nEXIT"}
+{"prompt":".weather.","completion":"set/güneşli\nEXIT"}
+{"prompt":".weapon.","completion":"create/ak47\n.weapon.set.ammo/ak47,30\nEXIT"}
+{"prompt":".particle.","completion":"create.emitter/ates,0,0\n.particle.emit/ates,50\nEXIT"}
+{"prompt":".tilemap.","completion":"create/harita_01\n.tilemap.set_tile/harita_01,0,0,yer\nEXIT"}
+{"prompt":".web.","completion":"api.get/https://api.example.com/veri\nEXIT"}
+{"prompt":".os.","completion":"get.sysinfo\nEXIT"}
+{"prompt":".file.","completion":"write.json/kayitlar/veri.json,$veri\nEXIT"}
+{"prompt":".surascript.3d.","completion":"camera.pos/0,10,0\n.suragl.render.frame\nEXIT"}
+{"prompt":".ui.dialogue.","completion":"show/köylü_01,Merhaba!\n.ui.dialogue.choice/Evet,Hayır\nEXIT"}
+{"prompt":".mobile.controls.","completion":"enable\n.mobile.touch.enable\nEXIT"}
+{"prompt":".engine2d.","completion":"init\n.engine2d.render\n.runtime.loop/60\nEXIT"}
