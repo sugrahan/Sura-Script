@@ -1,0 +1,46 @@
+{"komut":".suragl.init","kategori":"suragl","aciklama":"SuraGL 3D motorunu başlatır","ornek":".suragl.init","not":"Her SuraGL komutundan önce çağrılmalıdır."}
+{"komut":".suragl.render.frame","kategori":"suragl","aciklama":"Tek bir 3D karesi render eder","ornek":".suragl.render.frame","not":"Her karede çağrılmalıdır."}
+{"komut":".suragl.run.loop","kategori":"suragl","aciklama":"Sürekli render döngüsü başlatır","ornek":".suragl.run.loop/60","not":"FPS değeri belirtilir."}
+{"komut":".suragl.set.camera","kategori":"kamera","aciklama":"Aktif kamerayı seçer","ornek":".suragl.set.camera/ana_kamera","not":"Kamera pozisyonu ayarlanmadan önce seçilmelidir."}
+{"komut":".surascript.3d.camera.pos","kategori":"kamera","aciklama":"Kamera pozisyonunu ayarlar","ornek":".surascript.3d.camera.pos/0/10/25","not":"x, y, z koordinatları gerekir."}
+{"komut":".surascript.3d.camera.look","kategori":"kamera","aciklama":"Kamera bakış yönünü ayarlar","ornek":".surascript.3d.camera.look/0/0/0","not":"Hedef noktası gerekir."}
+{"komut":".camera2d.follow","kategori":"kamera","aciklama":"Kamerayı nesneye bağlar","ornek":".camera2d.follow/oyuncu,5,8","not":"Ofset değerleri opsiyoneldir."}
+{"komut":".camera2d.zoom","kategori":"kamera","aciklama":"Yakınlaştırma oranını ayarlar","ornek":".camera2d.zoom/1.5","not":"1.0 normal, >1.0 yakınlaştırır."}
+{"komut":".camera2d.shake","kategori":"kamera","aciklama":"Kamera titreşimi ekler","ornek":".camera2d.shake/8/300","not":"Şiddet ve süre (ms) gerekir."}
+{"komut":".suragl.add.light","kategori":"isiklandirma","aciklama":"Yeni ışık kaynağı ekler","ornek":".suragl.add.light/gunes/10/20/30","not":"İsmi ve x,y,z koordinatı gerekir."}
+{"komut":".suragl.light.set.color","kategori":"isiklandirma","aciklama":"Işık rengini ayarlar","ornek":".suragl.light.set.color/gunes/255/255/255","not":"r,g,b değerleri 0-255 arasıdır."}
+{"komut":".surascript.3d.light.sun","kategori":"isiklandirma","aciklama":"Yönlü güneş ışığı ekler","ornek":".surascript.3d.light.sun/1/1/1","not":"x,y,z yön vektörüdür."}
+{"komut":".suragl.material.pbr","kategori":"malzeme","aciklama":"PBR malzeme ayarları","ornek":".suragl.material.pbr/kutu/0.0/1.0","not":"metaliklik ve puruztuluk 0.0-1.0 arasıdır."}
+{"komut":".suragl.material.emission","kategori":"malzeme","aciklama":"Kendine ait ışık gücü","ornek":".suragl.material.emission/neon/0.8","not":"0.0-1.0 arasıdır."}
+{"komut":".suragl.material.tessellation","kategori":"malzeme","aciklama":"Yüzey detay seviyesi","ornek":".suragl.material.tessellation/yuz/16","not":"1-16 arasıdır."}
+{"komut":".suragl.set.bloom","kategori":"post_isleme","aciklama":"Parlama gücünü ayarlar","ornek":".suragl.set.bloom/0.8","not":"0.0-2.0 arasıdır."}
+{"komut":".suragl.set.ssao","kategori":"post_isleme","aciklama":"Ambient oklüzyonu açar/kapar","ornek":".suragl.set.ssao/true","not":"true veya false değer alabilir."}
+{"komut":".suragl.set.godrays","kategori":"post_isleme","aciklama":"Işın ışığını açar/kapar","ornek":".suragl.set.godrays/true","not":"true veya false değer alabilir."}
+{"komut":".suragl.set.lut","kategori":"post_isleme","aciklama":"Renk tablosu seçer","ornek":".suragl.set.lut/dungeon_amber","not":"Seçenekler: dungeon_amber, natural, cyberpunk, noir, warm_sunset"}
+{"komut":".suragl.set.quality","kategori":"post_isleme","aciklama":"Render kalitesini ayarlar","ornek":".suragl.set.quality/ultra","not":"low, medium, high, ultra değerler alabilir."}
+{"komut":".suragl.set.render_scale","kategori":"post_isleme","aciklama":"Render çözünürlük oranını ayarlar","ornek":".suragl.set.render_scale/1.0","not":"1.0 yerel çözünürlük, 1.5 süper örnekleme."}
+{"komut":".suragl.set.skybox","kategori":"cevre","aciklama":"Gökyüzü tekstürünü seçer","ornek":".suragl.set.skybox/gecelik","not":"Seçenekler: gecelik, gunesli, bulutlu, magara, uzay"}
+{"komut":".suragl.set.scene_mode","kategori":"cevre","aciklama":"Sahne temas modunu seçer","ornek":".suragl.set.scene_mode/dungeon","not":"Seçenekler: dungeon, outdoor, indoor, cyberpunk, noir"}
+{"komut":".suragl.set.fog","kategori":"cevre","aciklama":"Sis mesafesi aralığını ayarlar","ornek":".suragl.set.fog/5/100","not":"baslangic ve bitis mesafesi gerekir."}
+{"komut":".suragl.shadow.softness","kategori":"cevre","aciklama":"Gölge yumuşaklığını ayarlar","ornek":".suragl.shadow.softness/0.6","not":"0.0-1.0 arasıdır."}
+{"komut":".suragl.ssr.enable","kategori":"golge_ysansma","aciklama":"Ekran uzayı yansiymalarini acapar","ornek":".suragl.ssr.enable/true","not":"true veya false degeri alabilir."}
+{"komut":".suragl.gi.enable","kategori":"golge_ysansma","aciklama":"Global ışinlandirmayi acapar","ornek":".suragl.gi.enable/true","not":"true veya false degeri alabilir."}
+{"komut":".suragl.post.vhs_glitch","kategori":"post_isleme","aciklama":"VHS bozulma efekti","ornek":".suragl.post.vhs_glitch/0.3","not":"0.0-1.0 arasi gucluk degeri alir."}
+{"komut":".suragl.shader.inject","kategori":"shader","aciklama":"Ozel shader yukler","ornek":".suragl.shader.inject/cell_shading","not":"Shader adi gerekir."}
+{"komut":".suragl.shader.ascii_mode","kategori":"shader","aciklama":"ASCII render modunu acapar","ornek":".suragl.shader.ascii_mode/true","not":"true veya false degeri alabilir."}
+{"komut":".suragl.volumetric.fog","kategori":"volumetrik","aciklama":"Hacimsel sisi acapar","ornek":".suragl.volumetric.fog/true","not":"true veya false degeri alabilir."}
+{"komut":".suragl.volumetric.light","kategori":"volumetrik","aciklama":"Hacimsel ışigi acapar","ornek":".suragl.volumetric.light/true","not":"true veya false degeri alabilir."}
+{"komut":".suragl.fluid.blood_pool","kategori":"volumetrik","aciklama":"Sivı havzasi ekler","ornek":".suragl.fluid.blood_pool/0/0","not":"x,y koordinati gerekir."}
+{"komut":".model.import","kategori":"model","aciklama":"3D model ice aktarir","ornek":".model.import/karakter.obj","not":"Dosya yolu gerekir."}
+{"komut":".model.spawn","kategori":"model","aciklama":"Model ornegi olusturur","ornek":".model.spawn/karakter_01","not":"Model adi gerekir."}
+{"komut":".surascript.3d.spawn.cube","kategori":"model","aciklama":"Kup olusturur","ornek":".surascript.3d.spawn.cube/kutu_01","not":"Kup adi gerekir."}
+{"komut":".surascript.3d.move","kategori":"model","aciklama":"Nesne pozisyonunu ayarlar","ornek":".surascript.3d.move/kutu_01/0/0/0","not":"x,y,z koordinati gerekir."}
+{"komut":".surascript.3d.rotate","kategori":"model","aciklama":"Nesne rotasyonunu ayarlar","ornek":".surascript.3d.rotate/kutu_01/0/45/0","not":"x,y,z aci gerekir."}
+{"komut":".surascript.3d.scale","kategori":"model","aciklama":"Nesne olcegini ayarlar","ornek":".surascript.3d.scale/kutu_01/2/2/2","not":"x,y,z olcek gerekir."}
+{"komut":".model.set.material","kategori":"model","aciklama":"Nesne malzemesini ayarlar","ornek":".model.set.material/karakter_01/metalik","not":"Malzeme adi gerekir."}
+{"komut":".model.set.color","kategori":"model","aciklama":"Nesne rengini ayarlar","ornek":".model.set.color/karakter_01/gri","not":"Renk adi gerekir."}
+{"komut":".model.anim.play","kategori":"animasyon","aciklama":"Nesne animasyonunu oynatir","ornek":".model.anim.play/karakter_01/kosu","not":"Nesne ve animasyon adi gerekir."}
+{"komut":".model.anim.pause","kategori":"animasyon","aciklama":"Nesne animasyonunu durdurur","ornek":".model.anim.pause/karakter_01","not":"Nesne adi gerekir."}
+{"komut":".model.anim.stop","kategori":"animasyon","aciklama":"Nesne animasyonunu tamamen durdurur","ornek":".model.anim.stop/karakter_01","not":"Nesne adi gerekir."}
+{"komut":".model.anim.crossfade","kategori":"animasyon","aciklama":"Animasyon gecis suresini ayarlar","ornek":".model.anim.crossfade/0.3","not":"Saniye cinsinden deger alir."}
+{"komut":".model.anim.speed","kategori":"animasyon","aciklama":"Nesne animasyon hizarini ayarlar","ornek":".model.anim.speed/karakter_01/1.2","not":"Oran degeri gerekir."}
